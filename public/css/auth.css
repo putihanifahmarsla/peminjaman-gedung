@@ -1,0 +1,46 @@
+body {
+    font-family: "Inter", sans-serif;
+    background-color: #f4f4f6;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    background: white;
+    max-width: 900px;
+    width: 100%;
+}
+
+.left-panel {
+    background-color: #276241;
+    /* Dark green */
+    color: white;
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.right-panel {
+    padding: 4rem;
+}
+
+.btn-orange {
+    background-color: #ea580c;
+    border-color: #ea580c;
+    color: white;
+    font-weight: 600;
+}
+
+.btn-orange:hover {
+    background-color: #c2410c;
+    border-color: #c2410c;
+    color: white;
+}

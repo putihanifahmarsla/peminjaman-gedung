@@ -1,0 +1,131 @@
+body {
+    font-family: "Inter", sans-serif;
+    background-color: #fcfcfc;
+    overflow-x: hidden;
+}
+
+#sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #276241;
+    color: white;
+    transition: all 0.3s;
+    z-index: 1000;
+}
+
+#content-wrapper {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    min-height: 100vh;
+    transition: all 0.3s;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    letter-spacing: 0.5px;
+}
+
+.sidebar-menu {
+    padding: 0.25rem 1rem;
+    list-style: none;
+    margin: 0;
+}
+
+.menu-item {
+    margin-bottom: 0.5rem;
+}
+
+.menu-link {
+    display: flex;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    padding: 0.85rem 1.25rem;
+    border-radius: 8px;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+}
+
+.menu-link i {
+    width: 24px;
+    margin-right: 12px;
+    font-size: 1.1rem;
+}
+
+.menu-link:hover {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.menu-link.active {
+    color: white;
+    background-color: #ea580c; /* Orange */
+    font-weight: 500;
+}
+
+.top-navbar {
+    background-color: white;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.page-content {
+    padding: 2.5rem;
+}
+
+.input-group .form-control:focus {
+    box-shadow: none;
+    border-color: #ced4da;
+}
+
+.input-group .input-group-text {
+    border-right: 0;
+}
+
+.input-group .form-control {
+    border-left: 0;
+}
+
+.breadcrumb-link {
+    color: #6c757d; /* warna default (abu-abu) */
+    transition: 0.2s ease;
+}
+
+.breadcrumb-link:hover {
+    color: #10b981; /* hijau saat hover */
+}
+
+/* Utility */
+.btn-green {
+    background-color: #276241;
+    color: white;
+    border-color: #276241;
+}
+.btn-green:hover {
+    background-color: #1e4d33;
+    color: white;
+    border-color: #1e4d33;
+}
+.text-green {
+    color: #276241;
+}
+.btn-outline-danger:hover {
+    color: #fff !important;
+}
+
+/* Datatables / Tables style */
+.table > :not(caption) > * > * {
+    padding: 1rem 0.75rem;
+    vertical-align: middle;
+}
