@@ -74,7 +74,7 @@
             </div>
 
             <div class="form-check">
-                <input class="form-check-input b_status" type="radio" name="status" value="maintenance">
+                <input class="form-check-input b_status" type="radio" name="status" value="inactive">
 
                 <label class="form-check-label small">
                     tidak aktif

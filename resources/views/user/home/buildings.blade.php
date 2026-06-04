@@ -39,7 +39,7 @@
                                                 class="fa-solid fa-check-circle me-1"></i> Aktif</span>
                                     @else
                                         <span class="badge bg-danger px-3 py-2 shadow-sm rounded-pill"><i
-                                                class="fa-solid fa-xmark-circle me-1"></i> Maintenance</span>
+                                                class="fa-solid fa-xmark-circle me-1"></i> Tidak Aktif</span>
                                     @endif
                                 </div>
                             </div>

@@ -18,6 +18,8 @@ class RecommendationLog extends Model
         'status',
         'reason_code',
         'recommendation_reason',
+        'priority_score',
+        'ranking',
     ];
 
     public function borrowing(): BelongsTo

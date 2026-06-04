@@ -29,7 +29,7 @@ class CspService
             0
         );
 
-        return $this->applySoftConstraints($validBuildings, $requestData);
+        return $this->applySoftConstraints($validBuildings, $requestData, $borrowingId);
     }
 
     /**
@@ -71,6 +71,15 @@ class CspService
     }
 
     /**
+     *(HC4) Pengajuan minimal H-3
+     */
+    public function isPreRequisiteValid(string $startDate): bool
+    {
+        return Carbon::now()->startOfDay()
+            ->diffInDays(Carbon::parse($startDate)->startOfDay(), false) >= 3;
+    }
+
+    /**
      * HARD CONSTRAINT CHECKER
      */
     private function checkHardConstraints(
@@ -80,7 +89,23 @@ class CspService
         int $step
     ): bool {
 
-        // HC1 - Capacity
+        // HC1 - Konflik jadwal
+        if (!$this->checkScheduleConflict($building, $requestData)) {
+
+            $this->logRecommendation(
+                $borrowingId,
+                $building->id,
+                $step,
+                'invalid',
+                'rejected',
+                'SCHEDULE_CONFLICT',
+                'Jadwal gedung bentrok (HC1)'
+            );
+
+            return false;
+        }
+
+        // HC2 - Kapasitas
         if ($building->capacity < (int)$requestData['participant_count']) {
 
             $this->logRecommendation(
@@ -96,28 +121,12 @@ class CspService
             return false;
         }
 
-        // HC2 - Schedule conflict
-        if (!$this->checkScheduleConflict($building, $requestData)) {
-
-            $this->logRecommendation(
-                $borrowingId,
-                $building->id,
-                $step,
-                'invalid',
-                'rejected',
-                'SCHEDULE_CONFLICT',
-                'Jadwal gedung bentrok (HC2)'
-            );
-
-            return false;
-        }
-
-        // HC3 - Gedung C restriction
+        // HC3 - Gedung C tidak untuk mahasiswa/ormawa
         if (str_contains(strtoupper($building->building_name), 'GEDUNG C')) {
 
             $borrowerType = strtoupper($requestData['borrowing_type'] ?? '');
 
-            if (in_array($borrowerType, ['MAHASISWA', 'ORMAWA'])) {
+            if (in_array($borrowerType, ['MAHASISWA'])) {
 
                 $this->logRecommendation(
                     $borrowingId,
@@ -133,7 +142,7 @@ class CspService
             }
         }
 
-        // HC4 - Weekend only
+        // HC5 - Gedung E dan F hanya akhir pekan
         $buildingName = strtoupper($building->building_name);
 
         if (str_contains($buildingName, 'GEDUNG F') || str_contains($buildingName, 'GEDUNG E')) {
@@ -159,7 +168,7 @@ class CspService
             }
         }
 
-        // HC5 - Public restriction
+        // HC6 - Peminjam umum hanya untuk PKM
         $borrowerType = strtoupper($requestData['borrowing_type'] ?? '');
 
         if ($borrowerType === 'UMUM' && !str_contains($buildingName, 'PKM')) {
@@ -175,6 +184,30 @@ class CspService
             );
 
             return false;
+        }
+
+        // HC7 - PKM minimal 300 peserta untuk mahasiswa/ormawa
+        if (str_contains($buildingName, 'PKM')) {
+
+            $borrowerType = strtoupper($requestData['borrowing_type'] ?? '');
+
+            if (
+                in_array($borrowerType, ['MAHASISWA']) &&
+                (int)$requestData['participant_count'] < 300
+            ) {
+
+                $this->logRecommendation(
+                    $borrowingId,
+                    $building->id,
+                    $step,
+                    'invalid',
+                    'rejected',
+                    'PKM_MIN_300_STUDENT',
+                    'PKM hanya dapat digunakan mahasiswa/ormawa dengan minimal 300 peserta'
+                );
+
+                return false;
+            }
         }
 
         // SUCCESS
@@ -211,29 +244,36 @@ class CspService
     /**
      * SOFT CONSTRAINT (SCORING)
      */
-    private function applySoftConstraints(Collection $validBuildings, array $requestData): Collection
-    {
+    private function applySoftConstraints(
+        Collection $validBuildings,
+        array $requestData,
+        ?int $borrowingId = null
+    ): Collection {
         $borrowerType = strtoupper($requestData['borrowing_type'] ?? '');
         $participantCount = (int)($requestData['participant_count'] ?? 0);
 
-        return $validBuildings->map(function ($building) use ($borrowerType, $participantCount) {
+        $rankedBuildings = $validBuildings->map(function ($building) use ($borrowerType, $participantCount) {
 
-            $score = 10; // SC1 baseline
+            $score = 0;
 
             $name = strtoupper($building->building_name);
 
             // SC2
             if (
                 str_contains($name, 'GEDUNG N') ||
-                str_contains($name, 'GEDUNG AC') ||
-                str_contains($name, 'GEDUNG C')
+                str_contains($name, 'GEDUNG AC')
             ) {
-                if ($participantCount >= 60) $score += 5;
+                if ($participantCount >= 60) {
+                    $score += 1;
+                }
             }
 
             // SC3
-            if (str_contains($name, 'PKM') && $participantCount >= 300) {
-                $score += 5;
+            if (
+                str_contains($name, 'PKM') &&
+                $participantCount >= 300
+            ) {
+                $score += 1;
             }
 
             // SC4
@@ -241,13 +281,30 @@ class CspService
                 str_contains($name, 'GEDUNG N') &&
                 in_array($borrowerType, ['JURUSAN', 'DOSEN'])
             ) {
-                $score += 8;
+                $score += 1;
             }
 
             $building->priority_score = $score;
 
             return $building;
         })->sortByDesc('priority_score')->values();
+
+        // simpan ranking
+        if ($borrowingId) {
+
+            foreach ($rankedBuildings as $index => $building) {
+
+                RecommendationLog::where('borrowing_id', $borrowingId)
+                    ->where('building_id', $building->id)
+                    ->where('constraint_result', 'valid')
+                    ->update([
+                        'priority_score' => $building->priority_score,
+                        'ranking' => $index + 1
+                    ]);
+            }
+        }
+
+        return $rankedBuildings;
     }
 
     /**
@@ -273,14 +330,5 @@ class CspService
             'reason_code' => $reasonCode,
             'recommendation_reason' => $reasonText,
         ]);
-    }
-
-    /**
-     * PRECONDITION CHECK (HC4)
-     */
-    public function isPreRequisiteValid(string $startDate): bool
-    {
-        return Carbon::now()->startOfDay()
-            ->diffInDays(Carbon::parse($startDate)->startOfDay(), false) >= 3;
     }
 }

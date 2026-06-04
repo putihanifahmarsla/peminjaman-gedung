@@ -37,7 +37,7 @@
 
                     <td>
                         <span class="badge {{ $b->status === 'active' ? 'bg-success' : 'bg-danger' }}">
-                            {{ $b->status === 'active' ? 'Aktif' : 'Maintenance' }}
+                            {{ $b->status === 'active' ? 'Aktif' : 'Tidak Aktif' }}
                         </span>
                     </td>
 

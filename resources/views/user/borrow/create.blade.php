@@ -278,26 +278,31 @@
                     url: "{{ route('user.borrow.recommendation') }}",
                     type: "POST",
                     data: formData,
+
                     success: function(response) {
+                        renderRecommendations(response.data);
+
+                        $('#step-2-container').removeClass('d-none');
+
+                        $('html, body').animate({
+                            scrollTop: $("#step-2-container").offset().top - 100
+                        }, 500);
+                    },
+
+                    error: function(xhr) {
+
+                        let message = xhr.responseJSON?.message ??
+                            'Terjadi kesalahan pada sistem.';
+
+                        alert(message);
+
+                        $('#step-2-container').addClass('d-none');
+                    },
+
+                    complete: function() {
                         $btn.html(originalText);
                         $btn.prop('disabled', false);
-
-                        if (response.success) {
-                            renderRecommendations(response.data);
-                            $('#step-2-container').removeClass('d-none');
-                            $('html, body').animate({
-                                scrollTop: $("#step-2-container").offset().top - 100
-                            }, 500);
-                        } else {
-                            alert("Sistem Menolak:\n" + response.message);
-                        }
-                    },
-                    error: function(xhr) {
-    console.log(xhr);
-    console.log(xhr.responseText);
-
-    alert(xhr.responseText);
-}
+                    }
                 });
             });
 
