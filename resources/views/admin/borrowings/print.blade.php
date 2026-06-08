@@ -63,7 +63,15 @@
                         <td>{{ $b->borrowing_code }}</td>
                         <td>{{ $b->borrowing_name }}</td>
                         <td>{{ $b->building->building_name ?? '-' }}</td>
-                        <td>{{ \Carbon\Carbon::parse($b->start_date)->translatedFormat('d-m-Y') }}</td>
+                        <td>
+                            @if ($b->start_date == $b->end_date)
+                                {{ \Carbon\Carbon::parse($b->start_date)->translatedFormat('d F Y') }}
+                            @else
+                                {{ \Carbon\Carbon::parse($b->start_date)->translatedFormat('d F Y') }}
+                                -
+                                {{ \Carbon\Carbon::parse($b->end_date)->translatedFormat('d F Y') }}
+                            @endif
+                        </td>
                         <td class="text-center">
                             {{ \Carbon\Carbon::parse($b->start_time)->format('H.i') }} -
                             {{ \Carbon\Carbon::parse($b->end_time)->format('H.i') }}

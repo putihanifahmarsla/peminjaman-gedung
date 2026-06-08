@@ -108,9 +108,20 @@
 
                     $('#v-building').text(data.building ? data.building.building_name : '-');
                     $('#v-event').text(`${data.event_type} (${data.participant_count} Peserta)`);
-                    $('#v-schedule').text(
-                        `${data.start_date} | ${data.start_time.substring(0,5)} - ${data.end_time.substring(0,5)}`
-                    );
+                    let scheduleText = '';
+
+                    if (data.start_date === data.end_date) {
+
+                        scheduleText =
+                            `${data.start_date} | ${data.start_time.substring(0,5)} - ${data.end_time.substring(0,5)}`;
+
+                    } else {
+
+                        scheduleText =
+                            `${data.start_date} s/d ${data.end_date} | ${data.start_time.substring(0,5)} - ${data.end_time.substring(0,5)}`;
+                    }
+
+                    $('#v-schedule').text(scheduleText);
 
                     if (data.document) {
                         $('#v-doc').attr('href', `/storage/${data.document}`).show();
@@ -120,7 +131,7 @@
 
                     $('#action_status').val(data.status === 'pending' ? '' : data.status);
                     $('#information').val(data.information || '');
-                    
+
                     if (data.status !== 'pending') {
 
                         $('#action_status').prop('disabled', true);

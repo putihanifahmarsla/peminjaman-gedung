@@ -116,7 +116,7 @@ class BorrowingController extends Controller
             ]);
         }
 
-         if ($borrowing->status === 'rejected') {
+        if ($borrowing->status === 'rejected') {
             return response()->json([
                 'success' => false,
                 'message' => 'Peminjaman sudah ditolak, tidak dapat diubah.'
@@ -130,17 +130,26 @@ class BorrowingController extends Controller
 
         if ($request->status === 'approved') {
 
-            BuildingSchedule::updateOrCreate(
-                [
-                    'borrowing_id' => $borrowing->id
-                ],
-                [
+            BuildingSchedule::where(
+                'borrowing_id',
+                $borrowing->id
+            )->delete();
+
+            $startDate = Carbon::parse($borrowing->start_date);
+            $endDate   = Carbon::parse($borrowing->end_date);
+
+            while ($startDate->lte($endDate)) {
+
+                BuildingSchedule::create([
+                    'borrowing_id'  => $borrowing->id,
                     'building_id'   => $borrowing->building_id,
-                    'schedule_date' => $borrowing->start_date,
+                    'schedule_date' => $startDate->format('Y-m-d'),
                     'start_time'    => $borrowing->start_time,
                     'end_time'      => $borrowing->end_time,
-                ]
-            );
+                ]);
+
+                $startDate->addDay();
+            }
         } else {
 
             BuildingSchedule::where('borrowing_id', $borrowing->id)
