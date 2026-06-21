@@ -18,16 +18,68 @@
         <div class="col-md-4">
             <!-- Card Detail Gambar & Info Utama -->
             <div class="card border-0 shadow-sm rounded-0 overflow-hidden mb-4">
-                @if ($building->image)
-                    <img src="{{ asset('storage/' . $building->image) }}" class="card-img-top"
-                        alt="{{ $building->building_name }}" style="height: 220px; object-fit: cover;">
+                @if ($building->images->count())
+
+                    <div id="buildingCarousel" class="carousel slide" data-bs-ride="carousel">
+
+                        @if ($building->images->count() > 1)
+
+                            <div class="carousel-indicators">
+
+                                @foreach ($building->images as $index => $image)
+                                    <button type="button" data-bs-target="#buildingCarousel"
+                                        data-bs-slide-to="{{ $index }}" class="{{ $index == 0 ? 'active' : '' }}">
+                                    </button>
+                                @endforeach
+
+                            </div>
+
+                        @endif
+
+                        <div class="carousel-inner">
+
+                            @foreach ($building->images as $index => $image)
+                                <div class="carousel-item {{ $index == 0 ? 'active' : '' }}">
+
+                                    <img src="{{ asset('storage/' . $image->image) }}" class="d-block w-100"
+                                        alt="{{ $building->building_name }}" style="height: 300px; object-fit: cover;">
+
+                                </div>
+                            @endforeach
+
+                        </div>
+
+                        @if ($building->images->count() > 1)
+                            <button class="carousel-control-prev" type="button" data-bs-target="#buildingCarousel"
+                                data-bs-slide="prev">
+
+                                <span class="carousel-control-prev-icon"></span>
+
+                            </button>
+
+                            <button class="carousel-control-next" type="button" data-bs-target="#buildingCarousel"
+                                data-bs-slide="next">
+
+                                <span class="carousel-control-next-icon"></span>
+
+                            </button>
+                        @endif
+
+                    </div>
                 @else
                     <div class="bg-light d-flex flex-column align-items-center justify-content-center text-muted"
-                        style="height: 220px;">
+                        style="height: 300px;">
+
                         <i class="fa-regular fa-image fa-3x mb-2 opacity-50"></i>
-                        <span class="small">Tidak ada foto</span>
+
+                        <span class="small">
+                            Tidak ada foto
+                        </span>
+
                     </div>
+
                 @endif
+
                 <div class="card-body p-4">
                     <h5 class="fw-bold text-dark mb-1">{{ $building->building_name }}</h5>
                     <p class="text-muted small mb-4"><i class="fa-solid fa-location-dot me-1 text-danger"></i>

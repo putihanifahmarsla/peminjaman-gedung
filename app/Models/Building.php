@@ -16,6 +16,8 @@ class Building extends Model
     protected $fillable = [
         'building_name',
         'location',
+        'latitude',
+        'longitude',
         'room_type',
         'capacity',
         'image',
@@ -36,5 +38,10 @@ class Building extends Model
     public function schedules(): HasMany
     {
         return $this->hasMany(BuildingSchedule::class);
+    }
+
+    public function images()
+    {
+        return $this->hasMany(BuildingImage::class);
     }
 }

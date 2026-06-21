@@ -51,6 +51,20 @@
                     <i class="fa-solid fa-clipboard-list"></i> Peminjaman
                 </a>
             </li>
+            <li class="menu-item">
+                <a href="{{ route('admin.reports.index') }}"
+                    class="menu-link {{ request()->routeIs('admin.reports.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-file-lines"></i>
+                    Laporan
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="{{ route('admin.blocked-emails.index') }}"
+                    class="menu-link {{ request()->routeIs('admin.blocked-emails.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-ban"></i>
+                    Manajemen Email
+                </a>
+            </li>
         </ul>
     </div>
 
@@ -116,6 +130,8 @@
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ asset('js/admin.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     @stack('scripts')
 </body>
 

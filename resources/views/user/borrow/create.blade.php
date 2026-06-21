@@ -18,123 +18,240 @@
                 <form id="cspForm" enctype="multipart/form-data">
                     @csrf
 
-                    <!-- Data Pemohon -->
-                    <h6 class="fw-bold mb-4" style="color: #475569; font-size: 1.1rem;">Data Pemohon</h6>
-                    <div class="row g-4 mb-5">
-                        <div class="col-md-6">
-                            <label class="form-label">Nama Lengkap <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" name="borrowing_name"
-                                placeholder="Tuliskan nama lengkap anda" required>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Jenis Peminjam <span class="text-danger">*</span></label>
-                            <select class="form-select" name="borrowing_type" id="borrowing_type" required>
-                                <option value="" disabled selected>Pilih jenis peminjam</option>
-                                <option value="Mahasiswa">Mahasiswa</option>
-                                <option value="Dosen">Dosen</option>
-                                <option value="Umum">Umum</option>
-                            </select>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Nomor Handphone <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" name="phone_number" placeholder="08xxxxxxxxxx"
-                                required>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label" id="identity_label">
-                                Identitas <span class="text-danger">*</span>
-                            </label>
+                    <div class="row g-5">
 
-                            <input type="text" class="form-control" id="identity_number" name="identity_number"
-                                placeholder="Masukkan identitas" required>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Email <span class="text-danger">*</span></label>
-                            <input type="email" class="form-control" name="email" placeholder="nama@gmail.com" required>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Instansi (Opsional Umum)</label>
-                            <input type="text" class="form-control" name="institution"
-                                placeholder="Tuliskan nama instansi / organisasi">
-                        </div>
-                    </div>
+                        <!-- ========================= -->
+                        <!-- KOLOM KIRI : DATA PEMOHON -->
+                        <!-- ========================= -->
+                        <div class="col-lg-6">
 
-                    <!-- Data Kegiatan -->
-                    <h6 class="fw-bold mb-4" style="color: #475569; font-size: 1.1rem;">Data Kegiatan</h6>
-                    <div class="row g-4 mb-4">
-                        <div class="col-md-6">
-                            <label class="form-label">Jenis Kegiatan <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" name="event_type"
-                                placeholder="Tuliskan jenis kegiatan" required>
+                            <h6 class="fw-bold mb-4" style="color:#475569;font-size:1.1rem;">
+                                Data Pemohon
+                            </h6>
 
-                            <label class="form-label mt-4">Jumlah Peserta <span class="text-danger">*</span></label>
-                            <input type="number" class="form-control" name="participant_count"
-                                placeholder="Masukkan jumlah peserta" required>
-                        </div>
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Nama Lengkap <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control" name="borrowing_name"
+                                    placeholder="Tuliskan nama lengkap anda" required>
+                            </div>
 
-                        <div class="col-md-6">
-                            <div class="mb-4">
-                                <label class="form-label">Tanggal <span class="text-danger">*</span></label>
-                                <div class="d-flex gap-2">
-                                    <div class="position-relative w-50">
-                                        <input type="text" onfocus="(this.type='date')"
-                                            onblur="if(!this.value)this.type='text'" class="form-control" name="start_date"
-                                            required placeholder="Tanggal Mulai" style="padding-left: 2rem;">
-                                        <i class="fa-regular fa-calendar position-absolute"
-                                            style="top: 10px; left: 10px; color: #94a3b8;"></i>
-                                    </div>
-                                    <div class="position-relative w-50">
-                                        <input type="text" onfocus="(this.type='date')"
-                                            onblur="if(!this.value)this.type='text'" class="form-control" name="end_date"
-                                            required placeholder="Tanggal Selesai" style="padding-left: 2rem;">
-                                        <i class="fa-regular fa-calendar position-absolute"
-                                            style="top: 10px; left: 10px; color: #94a3b8;"></i>
-                                    </div>
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Email <span class="text-danger">*</span>
+                                </label>
+
+                                <input type="email" class="form-control" name="email" placeholder="nama@gmail.com"
+                                    required>
+                                <div class="small fw-medium mt-1.5" style="color: #1e293b;">
+                                    Catatan:
+                                    <span class="text-muted fw-normal">
+                                        Pastikan email yang dimasukkan benar dan masih aktif. Setelah pengajuan berhasil
+                                        dikirim, sistem akan mengirimkan kode pengajuan melalui email tersebut.</span>
                                 </div>
                             </div>
 
-                            <div>
-                                <label class="form-label">Waktu <span class="text-danger">*</span></label>
-                                <div class="d-flex gap-2">
-                                    <div class="position-relative w-50">
-                                        <input type="text" onfocus="(this.type='time')"
-                                            onblur="if(!this.value)this.type='text'" class="form-control"
-                                            name="start_time" required placeholder="Jam Mulai"
-                                            style="padding-left: 2rem;">
-                                        <i class="fa-regular fa-clock position-absolute"
-                                            style="top: 10px; left: 10px; color: #94a3b8;"></i>
-                                    </div>
-                                    <div class="position-relative w-50">
-                                        <input type="text" onfocus="(this.type='time')"
-                                            onblur="if(!this.value)this.type='text'" class="form-control" name="end_time"
-                                            required placeholder="Jam Selesai" style="padding-left: 2rem;">
-                                        <i class="fa-regular fa-clock position-absolute"
-                                            style="top: 10px; left: 10px; color: #94a3b8;"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Nomor Handphone <span class="text-danger">*</span>
+                                </label>
 
-                        <div class="col-md-6"></div>
-                        <div class="col-md-6 mt-4">
-                            <label class="form-label">Surat Permohonan (PDF) <span class="text-danger">*</span></label>
-                            <div class="file-upload-wrapper" onclick="document.getElementById('documentFile').click()">
-                                <i class="fa-solid fa-cloud-arrow-up"></i>
-                                <p class="mb-1 fw-medium" style="color: #475569;">Seret file ke sini atau pilih file</p>
-                                <small class="text-muted">Hanya file PDF berukuran maksimal 2MB</small>
-                                <input type="file" id="documentFile" name="document" class="d-none" accept=".pdf"
+                                <input type="text" class="form-control" name="phone_number" placeholder="08xxxxxxxxxx"
                                     required>
                             </div>
-                            <div id="fileName" class="mt-2 text-success small fw-bold"></div>
+
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Jenis Peminjam <span class="text-danger">*</span>
+                                </label>
+
+                                <select class="form-select" name="borrowing_type" id="borrowing_type" required>
+                                    <option value="" disabled selected>
+                                        Pilih jenis peminjam
+                                    </option>
+                                    <option value="Mahasiswa">Mahasiswa</option>
+                                    <option value="Dosen">Dosen</option>
+                                    <option value="Umum">Umum</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" id="identity_label">
+                                    Identitas <span class="text-danger">*</span>
+                                </label>
+
+                                <input type="text" class="form-control" id="identity_number" name="identity_number"
+                                    placeholder="Masukkan identitas" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Instansi (Opsional Umum)
+                                </label>
+
+                                <input type="text" class="form-control" name="institution"
+                                    placeholder="Tuliskan nama instansi / organisasi">
+                            </div>
+
+                        </div>
+
+                        <!-- ========================= -->
+                        <!-- KOLOM KANAN : DATA KEGIATAN -->
+                        <!-- ========================= -->
+                        <div class="col-lg-6">
+
+                            <h6 class="fw-bold mb-4" style="color:#475569;font-size:1.1rem;">
+                                Data Kegiatan
+                            </h6>
+
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Jenis Kegiatan <span class="text-danger">*</span>
+                                </label>
+
+                                <input type="text" class="form-control" name="event_type"
+                                    placeholder="Tuliskan jenis kegiatan" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Jumlah Peserta <span class="text-danger">*</span>
+                                </label>
+
+                                <input type="number" class="form-control" name="participant_count"
+                                    placeholder="Masukkan jumlah peserta" required>
+                            </div>
+
+                            <div class="mb-3">
+
+                                <div class="row g-3">
+                                    @php
+                                        $minDate = now()->addDays(3)->format('Y-m-d');
+                                    @endphp
+                                    <div class="col-6">
+                                        <label class="form-label">
+                                            Tanggal Mulai<span class="text-danger">*</span>
+                                        </label>
+
+                                        <input type="date" id="start_date" name="start_date" min="{{ $minDate }}"
+                                            class="form-control" required>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <label class="form-label">
+                                            Tanggal Selesai<span class="text-danger">*</span>
+                                        </label>
+
+                                        <input type="date" id="end_date" name="end_date" min="{{ $minDate }}"
+                                            class="form-control" required>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+
+                                <div class="row g-3">
+
+                                    <div class="col-md-6">
+                                        <label class="form-label">
+                                            Waktu Mulai
+                                        </label>
+
+                                        <select name="start_time" id="start_time" class="form-select" required>
+
+                                            <option value="">
+                                                Pilih Jam Mulai
+                                            </option>
+
+                                            @for ($hour = 7; $hour <= 17; $hour++)
+                                                <option value="{{ sprintf('%02d:00', $hour) }}"
+                                                    {{ old('start_time') == sprintf('%02d:00', $hour) ? 'selected' : '' }}>
+
+                                                    {{ sprintf('%02d.00', $hour) }}
+
+                                                </option>
+                                            @endfor
+
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label">
+                                            Waktu Selesai
+                                        </label>
+
+                                        <select name="end_time" id="end_time" class="form-select" required>
+
+                                            <option value="">
+                                                Pilih Jam Selesai
+                                            </option>
+
+                                            @for ($hour = 8; $hour <= 18; $hour++)
+                                                <option value="{{ sprintf('%02d:00', $hour) }}"
+                                                    {{ old('end_time') == sprintf('%02d:00', $hour) ? 'selected' : '' }}>
+
+                                                    {{ sprintf('%02d.00', $hour) }}
+
+                                                </option>
+                                            @endfor
+
+                                        </select>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Surat Permohonan (PDF)
+                                    <span class="text-danger">*</span>
+                                </label>
+
+                                <div class="file-upload-wrapper"
+                                    onclick="document.getElementById('documentFile').click()">
+
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                                    <p class="mb-1 fw-medium">
+                                        Seret file ke sini atau pilih file
+                                    </p>
+
+                                    <small>
+                                        Hanya file PDF berukuran maksimal 2MB
+                                    </small>
+
+                                    <input type="file" id="documentFile" name="document" class="d-none"
+                                        accept=".pdf" required>
+                                </div>
+
+                                <div id="fileName" class="mt-2 small"></div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- reCAPTCHA -->
+                    <div class="d-flex justify-content-center mt-5">
+                        <div class="g-recaptcha" data-sitekey="{{ config('recaptcha.site_key') }}">
                         </div>
                     </div>
 
-                    <div class="text-end mt-5">
+                    <!-- Tombol -->
+                    <div class="d-flex justify-content-center mt-5">
                         <button type="button" id="btn-get-recommendation" class="btn btn-primary px-4 py-2">
                             Cari Gedung
                             <i class="fa-solid fa-arrow-right ms-2"></i>
                         </button>
                     </div>
+                    {{-- <div class="text-end mt-5">
+                        <button type="button" id="btn-get-recommendation" class="btn btn-primary px-4 py-2">
+                            Cari Gedung
+                            <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </button>
+                    </div> --}}
                 </form>
 
                 <!-- Hasil Rekomendasi CSP -->
@@ -178,20 +295,54 @@
                         onclick="window.location.href='{{ route('user.borrow.status') }}'" aria-label="Close"></button>
                 </div>
                 <div class="modal-body px-5 pb-5 pt-0 text-center">
-                    <h4 class="fw-bold mb-4" style="color: #1e293b;">Pengajuan Berhasil Dikirim!</h4>
+
+                    <h4 class="fw-bold mb-4" style="color: #1e293b;">
+                        Pengajuan Berhasil Dikirim!
+                    </h4>
 
                     <div class="text-start mb-4">
-                        <p class="fw-bold small mb-1" style="color: #334155;">Kode Pengajuan Anda</p>
-                        <h3 class="fw-bold text-success mb-3" id="success-code">PMJ-2026-000123</h3>
-                        <p class="small text-muted mb-0">Simpan kode pengajuan ini. Anda dapat menggunakan kode ini untuk
-                            mengecek status pengajuan kapan saja.</p>
+
+                        <p class="fw-bold small mb-2" style="color: #334155;">
+                            Kode Pengajuan Anda
+                        </p>
+
+                        <div class="d-flex align-items-center gap-2 mb-3">
+
+                            <h3 class="fw-bold text-success mb-0" id="success-code">
+                                PMJ-2026-000123
+                            </h3>
+
+                            {{-- <button type="button" class="btn-copy" onclick="copyCode()" title="Salin kode">
+
+                                <i class="fa-regular fa-copy"></i>
+
+                            </button> --}}
+                            <button type="button" class="btn-copy" onclick="copyCode(this)" title="Salin kode">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+
+                        </div>
+
+                        <p class="small text-muted mb-0">
+                            Simpan kode pengajuan ini. Anda dapat menggunakan kode ini
+                            untuk mengecek status pengajuan kapan saja.
+                        </p>
+
                     </div>
 
-                    <div class="p-3 text-start rounded" style="background-color: #d1fae5; border: 1px solid #a7f3d0;">
+                    <div class="p-3 text-start rounded" style="background-color:#d1fae5;border:1px solid #a7f3d0;">
+
                         <i class="fa-solid fa-circle-info me-2 text-success"></i>
-                        <span class="small" style="color: #065f46;">Status saat ini: <span class="fw-bold">Menunggu
-                                Verifikasi</span></span>
+
+                        <span class="small" style="color:#065f46;">
+                            Status saat ini:
+                            <span class="fw-bold">
+                                Menunggu Verifikasi
+                            </span>
+                        </span>
+
                     </div>
+
                 </div>
             </div>
         </div>
@@ -201,6 +352,30 @@
 
 @push('scripts')
     <script>
+        document
+            .getElementById('start_time')
+            .addEventListener('change', function() {
+
+                const startHour =
+                    parseInt(this.value.split(':')[0]);
+
+                const endSelect =
+                    document.getElementById('end_time');
+
+                Array.from(endSelect.options).forEach(option => {
+
+                    if (!option.value) return;
+
+                    const endHour =
+                        parseInt(option.value.split(':')[0]);
+
+                    option.hidden =
+                        endHour <= startHour;
+                });
+
+                endSelect.value = '';
+            });
+
         $(document).ready(function() {
             $.ajaxSetup({
                 headers: {
@@ -259,6 +434,14 @@
                     return;
                 }
 
+                // Cek reCAPTCHA
+                const recaptchaToken = grecaptcha.getResponse();
+
+                if (recaptchaToken === '') {
+                    alert('Silakan centang reCAPTCHA terlebih dahulu.');
+                    return;
+                }
+
                 let $btn = $(this);
                 let originalText = $btn.html();
                 $btn.html('<i class="fa-solid fa-spinner fa-spin me-2"></i> Mencari...');
@@ -270,8 +453,9 @@
                     participant_count: $('input[name="participant_count"]').val(),
                     start_date: $('input[name="start_date"]').val(),
                     end_date: $('input[name="end_date"]').val(),
-                    start_time: $('input[name="start_time"]').val(),
-                    end_time: $('input[name="end_time"]').val(),
+                    start_time: $('#start_time').val(),
+                    end_time: $('#end_time').val(),
+                    'g-recaptcha-response': recaptchaToken
                 };
 
                 $.ajax({
@@ -354,6 +538,13 @@
         });
 
         function submitSelection(id, btn) {
+            // Pastikan reCAPTCHA masih valid
+            const recaptchaToken = grecaptcha.getResponse();
+
+            if (recaptchaToken === '') {
+                alert('Silakan selesaikan verifikasi reCAPTCHA terlebih dahulu.');
+                return;
+            }
             let originalText = $(btn).html();
             $(btn).html('<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...');
             $(btn).prop('disabled', true);
@@ -361,6 +552,12 @@
             let formElement = $('#cspForm')[0];
             let finalData = new FormData(formElement);
             finalData.append('building_id', id);
+
+            // Tambahkan token reCAPTCHA
+            finalData.append(
+                'g-recaptcha-response',
+                recaptchaToken
+            );
 
             $.ajax({
                 url: "{{ route('user.borrow.store') }}",
@@ -370,19 +567,53 @@
                 processData: false,
                 success: function(response) {
                     if (response.success) {
+
                         $(btn).html('Berhasil <i class="fa-solid fa-check ms-1"></i>');
+
                         $('#success-code').text(response.code);
-                        let successModal = new bootstrap.Modal(document.getElementById('successModal'));
+
+                        $('#borrowingCode').val(response.code);
+
+                        let successModal =
+                            new bootstrap.Modal(
+                                document.getElementById('successModal')
+                            );
+
                         successModal.show();
+
+                        // Reset reCAPTCHA setelah berhasil
+                        grecaptcha.reset();
                     }
                 },
                 error: function(xhr) {
-                    console.log(xhr);
-                    console.log(xhr.responseText);
 
-                    alert(xhr.responseText);
+                    let message = xhr.responseJSON?.message ??
+                        'Terjadi kesalahan pada sistem.';
+
+                    alert(message);
+
+                    // Reset reCAPTCHA jika gagal
+                    grecaptcha.reset();
+
+                    $(btn).html(originalText);
+                    $(btn).prop('disabled', false);
                 }
             });
+        }
+
+        function copyCode(button) {
+
+            const code = document.getElementById('success-code').innerText;
+
+            navigator.clipboard.writeText(code);
+
+            button.innerHTML = '<i class="fa-solid fa-check"></i>';
+            button.classList.add('text-success');
+
+            setTimeout(() => {
+                button.innerHTML = '<i class="fa-regular fa-copy"></i>';
+                button.classList.remove('text-success');
+            }, 2000);
         }
     </script>
 @endpush

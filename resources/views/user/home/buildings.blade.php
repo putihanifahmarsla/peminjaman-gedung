@@ -23,13 +23,71 @@
 
                             <!--  Gambar & Status -->
                             <div class="position-relative bg-light" style="height: 350px;">
-                                @if ($building->image)
+                                {{-- @if ($building->image)
                                     <img src="{{ asset('storage/' . $building->image) }}"
                                         alt="{{ $building->building_name }}" class="w-100 h-100" style="object-fit: cover;">
                                 @else
                                     <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted"
                                         style="background-color: #cbd5e1;">
                                         <i class="fa-solid fa-building fa-4x text-white opacity-50"></i>
+                                    </div>
+                                @endif --}}
+
+                                @if ($building->images->count())
+                                    <div id="carousel{{ $building->id }}" class="carousel slide h-100">
+
+                                        {{-- Indicator --}}
+                                        @if ($building->images->count() > 1)
+                                            <div class="carousel-indicators">
+                                                @foreach ($building->images as $index => $image)
+                                                    <button type="button" data-bs-target="#carousel{{ $building->id }}"
+                                                        data-bs-slide-to="{{ $index }}"
+                                                        class="{{ $index == 0 ? 'active' : '' }}"
+                                                        {{ $index == 0 ? 'aria-current=true' : '' }}>
+                                                    </button>
+                                                @endforeach
+                                            </div>
+                                        @endif
+
+                                        {{-- Gambar --}}
+                                        <div class="carousel-inner h-100">
+
+                                            @foreach ($building->images as $index => $image)
+                                                <div class="carousel-item h-100 {{ $index == 0 ? 'active' : '' }}">
+
+                                                    <img src="{{ asset('storage/' . $image->image) }}"
+                                                        alt="{{ $building->building_name }}" class="d-block w-100 h-100"
+                                                        style="object-fit: cover;">
+
+                                                </div>
+                                            @endforeach
+
+                                        </div>
+
+                                        {{-- Tombol Prev Next --}}
+                                        @if ($building->images->count() > 1)
+                                            <button class="carousel-control-prev" type="button"
+                                                data-bs-target="#carousel{{ $building->id }}" data-bs-slide="prev">
+
+                                                <span class="carousel-control-prev-icon"></span>
+
+                                            </button>
+
+                                            <button class="carousel-control-next" type="button"
+                                                data-bs-target="#carousel{{ $building->id }}" data-bs-slide="next">
+
+                                                <span class="carousel-control-next-icon"></span>
+
+                                            </button>
+                                        @endif
+
+                                    </div>
+                                @else
+                                    <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted"
+                                        style="background-color: #cbd5e1;">
+
+                                        <i class="fa-solid fa-building fa-4x text-white opacity-50"></i>
+
                                     </div>
                                 @endif
 
@@ -46,8 +104,14 @@
 
                             <div class="card-body p-4">
                                 <h4 class="fw-bold text-dark mb-1">{{ $building->building_name }}</h4>
-                                <p class="text-muted small mb-3"><i class="fa-solid fa-location-dot me-1 text-danger"></i>
-                                    {{ $building->location }}</p>
+                                <i class="fa-solid fa-location-dot text-danger"></i>
+
+                                <a href="https://www.google.com/maps?q={{ $building->latitude }},{{ $building->longitude }}"
+                                    target="_blank" class="text-decoration-none">
+
+                                    {{ $building->location }}
+
+                                </a>
 
                                 <p class="small text-muted mb-4">
                                     {{ $building->description ?? 'Tidak ada deskripsi gedung.' }}</p>
@@ -81,12 +145,6 @@
                                     </li>
                                     <li class="nav-item" role="presentation">
                                         <button class="nav-link rounded-3 small fw-medium"
-                                            id="pills-deskripsi-tab-{{ $building->id }}" data-bs-toggle="pill"
-                                            data-bs-target="#pills-deskripsi-{{ $building->id }}" type="button"
-                                            role="tab">Deskripsi</button>
-                                    </li>
-                                    <li class="nav-item" role="presentation">
-                                        <button class="nav-link rounded-3 small fw-medium"
                                             id="pills-jadwal-tab-{{ $building->id }}" data-bs-toggle="pill"
                                             data-bs-target="#pills-jadwal-{{ $building->id }}" type="button"
                                             role="tab">Jadwal Terdekat</button>
@@ -113,21 +171,6 @@
                                         @endif
                                     </div>
 
-                                    <!-- Tab Keterangan -->
-                                    <div class="tab-pane fade" id="pills-deskripsi-{{ $building->id }}" role="tabpanel">
-
-                                        @if (empty($building->description))
-                                            <p class="small text-muted">
-                                                Keterangan gedung belum tersedia.
-                                            </p>
-                                        @else
-                                            <div class="small text-muted">
-                                                {{ $building->description }}
-                                            </div>
-                                        @endif
-
-                                    </div>
-
                                     <!-- Tab Jadwal Terdekat -->
                                     <div class="tab-pane fade" id="pills-jadwal-{{ $building->id }}" role="tabpanel">
                                         @if ($building->schedules->isEmpty())
@@ -141,14 +184,17 @@
                                                     <li class="list-group-item px-0 py-2 bg-transparent border-bottom">
                                                         <div class="d-flex justify-content-between align-items-center">
                                                             <span class="fw-bold" style="color: #475569;">
-                                                                {{ \Carbon\Carbon::parse($schedule->schedule_date)->format('d/m/Y') }}
+                                                                {{ \Carbon\Carbon::parse($schedule->schedule_date)->translatedformat('d F Y') }}
                                                             </span>
-                                                            <span
-                                                                class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25">
+                                                            <span class="fw-bold" style="color: #475569;">
+
                                                                 {{ \Carbon\Carbon::parse($schedule->start_time)->format('H:i') }}
                                                                 -
                                                                 {{ \Carbon\Carbon::parse($schedule->end_time)->format('H:i') }}
                                                             </span>
+                                                            <td class="text-center">
+                                                                <span class="badge bg-success px-2 py-1">Terjadwal</span>
+                                                            </td>
                                                         </div>
                                                     </li>
                                                 @endforeach

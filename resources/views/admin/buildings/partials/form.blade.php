@@ -31,6 +31,34 @@
         </select>
     </div>
 
+    <div class="row">
+
+        <!-- Latitude -->
+        <div class="col-md-6">
+
+            <label class="form-label">
+                Latitude
+            </label>
+
+            <input type="text" name="latitude" class="form-control" value="{{ old('latitude') }}"
+                placeholder="-0.914852">
+
+        </div>
+
+        <!-- Longitude -->
+        <div class="col-md-6">
+
+            <label class="form-label">
+                Longitude
+            </label>
+
+            <input type="text" name="longitude" class="form-control" value="{{ old('longitude') }}"
+                placeholder="100.466242">
+
+        </div>
+
+    </div>
+
     <!-- Kapasitas -->
     <div class="col-md-6">
         <label class="form-label fw-semibold small text-dark mb-2">
@@ -120,11 +148,10 @@
     </div>
 
     <!-- Upload -->
-    <div class="col-12">
-        <label class="form-label fw-semibold small text-dark mb-2">
-            Upload Foto Gedung
+    <div class="mb-3">
+        <label class="form-label d-block fw-semibold small text-dark mb-2"> Upload Foto Gedung
         </label>
 
-        <input type="file" class="form-control bg-light border b_img" name="image">
+        <input id="images" type="file" name="images[]" class="form-control" multiple accept="image/*">
     </div>
 </div>

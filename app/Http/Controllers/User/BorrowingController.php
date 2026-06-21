@@ -3,10 +3,14 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use App\Services\CspService;
+use App\Mail\BorrowingSubmittedMail;
+use App\Models\BlockedEmail;
 use App\Models\Borrowing;
+use App\Services\CspService;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 
 class BorrowingController extends Controller
 {
@@ -33,11 +37,77 @@ class BorrowingController extends Controller
             'participant_count' => 'required|integer|min:1',
             'start_date' => 'required|date',
             'end_date' => 'required|date|after_or_equal:start_date',
-            'start_time' => 'required',
-            'end_time' => 'required',
+            'start_time' => 'required|date_format:H:i',
+            'end_time' => 'required|date_format:H:i|after:start_time',
+            'g-recaptcha-response' => 'required',
         ]);
 
-        // HC4 - Pengajuan minimal H-3
+        // Email diblokir
+        if (BlockedEmail::where('email', $validated['email'])->exists()) {
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Email Anda telah diblokir sehingga tidak dapat mengajukan peminjaman.'
+            ], 403);
+        }
+
+        // Masih memiliki pengajuan pending
+        $pending = Borrowing::where('email', $validated['email'])
+            ->where('status', 'pending')
+            ->exists();
+
+        if ($pending) {
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Anda masih memiliki pengajuan yang sedang diproses. Silakan tunggu hingga pengajuan sebelumnya disetujui atau ditolak.'
+            ], 422);
+        }
+
+        // Durasi peminjaman minimal 1 jam
+        $startTime = Carbon::parse($validated['start_time']);
+        $endTime   = Carbon::parse($validated['end_time']);
+
+        if ($startTime->diffInMinutes($endTime) < 60) {
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Durasi peminjaman minimal 1 jam.'
+            ], 422);
+        }
+
+        // Peminjaman hanya dapat dilakukan pada jam operasional kampus
+        $openTime = Carbon::createFromTimeString('07:00');
+        $closeTime = Carbon::createFromTimeString('18:00');
+
+        if (
+            $startTime->lt($openTime) ||
+            $endTime->gt($closeTime)
+        ) {
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Peminjaman hanya dapat dilakukan pada jam operasional kampus (07.00 - 18.00).'
+            ], 422);
+        }
+
+        // Verifikasi reCAPTCHA
+        $captchaResponse = Http::asForm()->post(
+            'https://www.google.com/recaptcha/api/siteverify',
+            [
+                'secret' => config('recaptcha.secret_key'),
+                'response' => $request->input('g-recaptcha-response'),
+            ]
+        );
+
+        if (! ($captchaResponse->json('success') ?? false)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Verifikasi reCAPTCHA gagal. Silakan coba lagi.',
+            ], 422);
+        }
+
+        // HC7 - Pengajuan minimal H-3
         if (!$this->cspService->isPreRequisiteValid($validated['start_date'])) {
             return response()->json([
                 'success' => false,
@@ -87,16 +157,62 @@ class BorrowingController extends Controller
             'participant_count' => 'required|integer|min:1',
             'start_date' => 'required|date',
             'end_date' => 'required|date|after_or_equal:start_date',
-            'start_time' => 'required',
-            'end_time' => 'required',
+            'start_time' => 'required|date_format:H:i',
+            'end_time' => 'required|date_format:H:i|after:start_time',
             'document' => 'required|file|mimes:pdf|max:2048',
+            'g-recaptcha-response' => 'required',
         ]);
 
+        // Email diblokir
+        if (BlockedEmail::where('email', $validated['email'])->exists()) {
 
-        /**
-         * HC4
-         * Validasi ulang H-3
-         */
+            return response()->json([
+                'success' => false,
+                'message' => 'Email Anda telah diblokir sehingga tidak dapat mengajukan peminjaman.'
+            ], 403);
+        }
+
+        // Masih memiliki pengajuan pending
+        $pending = Borrowing::where('email', $validated['email'])
+            ->where('status', 'pending')
+            ->exists();
+
+        if ($pending) {
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Anda masih memiliki pengajuan yang sedang diproses. Silakan tunggu hingga pengajuan sebelumnya selesai.'
+            ], 422);
+        }
+
+        // Durasi peminjaman minimal 1 jam
+        $startTime = Carbon::parse($validated['start_time']);
+        $endTime   = Carbon::parse($validated['end_time']);
+
+        if ($startTime->diffInMinutes($endTime) < 60) {
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Durasi peminjaman minimal 1 jam.'
+            ], 422);
+        }
+
+        // Peminjaman hanya dapat dilakukan pada jam operasional kampus
+        $openTime = Carbon::createFromTimeString('07:00');
+        $closeTime = Carbon::createFromTimeString('18:00');
+
+        if (
+            $startTime->lt($openTime) ||
+            $endTime->gt($closeTime)
+        ) {
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Peminjaman hanya dapat dilakukan pada jam operasional kampus (07.00 - 18.00).'
+            ], 422);
+        }
+
+        // Verifikasi reCAPTCHA
         if (!$this->cspService->isPreRequisiteValid($validated['start_date'])) {
             return response()->json([
                 'success' => false,
@@ -104,11 +220,7 @@ class BorrowingController extends Controller
             ], 422);
         }
 
-        /**
-         * Jalankan ulang CSP
-         * untuk memastikan building_id yang dipilih
-         * memang hasil rekomendasi sistem
-         */
+        // Validasi gedung dengan CSP
         $recommendations = $this->cspService->getRecommendations($validated);
 
         $isValidBuilding = $recommendations
@@ -122,9 +234,7 @@ class BorrowingController extends Controller
             ], 422);
         }
 
-        /**
-         * Upload Dokumen
-         */
+        // Simpan dokumen
         $documentPath = null;
 
         if ($request->hasFile('document')) {
@@ -132,10 +242,7 @@ class BorrowingController extends Controller
                 ->store('documents/borrowings', 'public');
         }
 
-        /**
-         * Generate Kode Peminjaman
-         * Format: PMJ-2026-000001
-         */
+        // Generate kode peminjaman
         $lastBorrowing = Borrowing::latest('id')->first();
 
         $nextId = $lastBorrowing
@@ -148,9 +255,7 @@ class BorrowingController extends Controller
             '-' .
             str_pad($nextId, 6, '0', STR_PAD_LEFT);
 
-        /**
-         * Simpan Pengajuan
-         */
+        // Simpan peminjaman
         $borrowing = Borrowing::create([
             'building_id' => $validated['building_id'],
             'borrowing_code' => $borrowingCode,
@@ -175,6 +280,13 @@ class BorrowingController extends Controller
             $validated,
             $borrowing->id
         );
+
+        $borrowing->load('building');
+
+        Mail::to($borrowing->email)
+            ->queue(
+                new BorrowingSubmittedMail($borrowing)
+            );
 
         return response()->json([
             'success' => true,
@@ -201,14 +313,13 @@ class BorrowingController extends Controller
         if (empty($keyword)) {
             return response()->json([
                 'success' => false,
-                'message' => 'Kode pengajuan atau email wajib diisi.'
+                'message' => 'Kode pengajuan wajib diisi.'
             ]);
         }
 
         $borrowing = Borrowing::with('building')
             ->where(function ($query) use ($keyword) {
-                $query->where('borrowing_code', $keyword)
-                    ->orWhere('email', $keyword);
+                $query->where('borrowing_code', $keyword);
             })
             ->latest('created_at')
             ->first();

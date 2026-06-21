@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Building;
 use Carbon\Carbon;
 
@@ -16,7 +15,7 @@ class HomeController extends Controller
     public function buildings()
     {
         // Mengambil gedung berserta fasilitas dan jadwal yang masih aktif
-        $buildings = Building::with(['facilities', 'schedules' => function ($query) {
+        $buildings = Building::with(['facilities', 'images', 'schedules' => function ($query) {
             $query->whereDate('schedule_date', '>=', Carbon::today())
                 ->orderBy('schedule_date', 'asc')
                 ->take(5);

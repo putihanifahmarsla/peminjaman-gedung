@@ -14,7 +14,7 @@ class FacilityController extends Controller
         if ($request->has('search')) {
             $query->where('name', 'like', "%{$request->search}%");
         }
-        $facilities = $query->paginate(10)->appends($request->query());
+        $facilities = $query->paginate(5)->appends($request->query());
         return view('admin.facilities.index', compact('facilities'));
     }
 

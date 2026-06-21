@@ -71,7 +71,7 @@ class CspService
     }
 
     /**
-     *(HC4) Pengajuan minimal H-3
+     *(HC7) Pengajuan minimal H-3
      */
     public function isPreRequisiteValid(string $startDate): bool
     {
@@ -121,7 +121,64 @@ class CspService
             return false;
         }
 
-        // HC3 - Gedung C tidak untuk mahasiswa/ormawa
+        // HC3 - Waktu selesai harus lebih besar dari waktu mulai
+        $startTime = Carbon::parse($requestData['start_time']);
+        $endTime   = Carbon::parse($requestData['end_time']);
+
+        if ($endTime->lte($startTime)) {
+
+            $this->logRecommendation(
+                $borrowingId,
+                $building->id,
+                $step,
+                'invalid',
+                'rejected',
+                'INVALID_TIME_RANGE',
+                'Waktu selesai harus lebih besar dari waktu mulai (HC3)'
+            );
+
+            return false;
+        }
+
+        // HC4 - Durasi peminjaman minimal 1 jam
+        if ($startTime->diffInMinutes($endTime) < 60) {
+
+            $this->logRecommendation(
+                $borrowingId,
+                $building->id,
+                $step,
+                'invalid',
+                'rejected',
+                'MIN_DURATION',
+                'Durasi peminjaman minimal 1 jam (HC4)'
+            );
+
+            return false;
+        }
+
+        // HC5 - Jam operasional
+        $openTime = Carbon::createFromTimeString('07:00');
+        $closeTime = Carbon::createFromTimeString('18:00');
+
+        if (
+            $startTime->lt($openTime) ||
+            $endTime->gt($closeTime)
+        ) {
+
+            $this->logRecommendation(
+                $borrowingId,
+                $building->id,
+                $step,
+                'invalid',
+                'rejected',
+                'OUTSIDE_OPERATIONAL_HOURS',
+                'Peminjaman di luar jam operasional kampus (HC5)'
+            );
+
+            return false;
+        }
+
+        // HC6 - Gedung C tidak untuk mahasiswa/ormawa
         if (str_contains(strtoupper($building->building_name), 'GEDUNG C')) {
 
             $borrowerType = strtoupper($requestData['borrowing_type'] ?? '');
@@ -142,7 +199,7 @@ class CspService
             }
         }
 
-        // HC5 - Gedung E dan F hanya akhir pekan
+        // HC8 - Gedung E dan F hanya akhir pekan
         $buildingName = strtoupper($building->building_name);
 
         if (str_contains($buildingName, 'GEDUNG F') || str_contains($buildingName, 'GEDUNG E')) {
@@ -168,7 +225,7 @@ class CspService
             }
         }
 
-        // HC6 - Peminjam umum hanya untuk PKM
+        // HC9 - Peminjam umum hanya untuk PKM
         $borrowerType = strtoupper($requestData['borrowing_type'] ?? '');
 
         if ($borrowerType === 'UMUM' && !str_contains($buildingName, 'PKM')) {
@@ -186,7 +243,7 @@ class CspService
             return false;
         }
 
-        // HC7 - PKM minimal 300 peserta untuk mahasiswa/ormawa
+        // HC10 - PKM minimal 300 peserta untuk mahasiswa/ormawa
         if (str_contains($buildingName, 'PKM')) {
 
             $borrowerType = strtoupper($requestData['borrowing_type'] ?? '');

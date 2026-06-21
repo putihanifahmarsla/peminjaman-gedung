@@ -1,9 +1,14 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\BorrowingController;
+use App\Http\Controllers\Admin\BuildingController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FacilityController;
+use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\User\BorrowingController as UserBorrowingController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/informasi-gedung', [HomeController::class, 'buildings'])->name('buildings.index');
@@ -25,25 +30,44 @@ Route::prefix('user')->name('user.')->group(function () {
 
 // Admin Routes
 Route::prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Facilities CRUD
-    Route::get('/facilities', [\App\Http\Controllers\Admin\FacilityController::class, 'index'])->name('facilities.index');
-    Route::post('/facilities', [\App\Http\Controllers\Admin\FacilityController::class, 'store'])->name('facilities.store');
-    Route::put('/facilities/{facility}', [\App\Http\Controllers\Admin\FacilityController::class, 'update'])->name('facilities.update');
-    Route::delete('/facilities/{facility}', [\App\Http\Controllers\Admin\FacilityController::class, 'destroy'])->name('facilities.destroy');
+    Route::get('/facilities', [FacilityController::class, 'index'])->name('facilities.index');
+    Route::post('/facilities', [FacilityController::class, 'store'])->name('facilities.store');
+    Route::put('/facilities/{facility}', [FacilityController::class, 'update'])->name('facilities.update');
+    Route::delete('/facilities/{facility}', [FacilityController::class, 'destroy'])->name('facilities.destroy');
 
     // Buildings CRUD
-    Route::get('/buildings', [\App\Http\Controllers\Admin\BuildingController::class, 'index'])->name('buildings.index');
-    Route::get('/buildings/{building}', [\App\Http\Controllers\Admin\BuildingController::class, 'show'])->name('buildings.show');
-    Route::post('/buildings', [\App\Http\Controllers\Admin\BuildingController::class, 'store'])->name('buildings.store');
-    Route::put('/buildings/{building}', [\App\Http\Controllers\Admin\BuildingController::class, 'update'])->name('buildings.update');
-    Route::delete('/buildings/{building}', [\App\Http\Controllers\Admin\BuildingController::class, 'destroy'])->name('buildings.destroy');
+    Route::get('/buildings', [BuildingController::class, 'index'])->name('buildings.index');
+    Route::get('/buildings/{building}', [BuildingController::class, 'show'])->name('buildings.show');
+    Route::post('/buildings', [BuildingController::class, 'store'])->name('buildings.store');
+    Route::put('/buildings/{building}', [BuildingController::class, 'update'])->name('buildings.update');
+    Route::delete('/buildings/{building}', [BuildingController::class, 'destroy'])->name('buildings.destroy');
 
     // Borrowings
-    Route::get('/borrowings', [\App\Http\Controllers\Admin\BorrowingController::class, 'index'])->name('borrowings.index');
-    Route::get('/borrowings/print', [\App\Http\Controllers\Admin\BorrowingController::class, 'print'])->name('borrowings.print');
-    Route::get('/borrowings/{id}', [\App\Http\Controllers\Admin\BorrowingController::class, 'show'])->name('borrowings.show');
-    Route::get('/borrowings-events', [\App\Http\Controllers\Admin\BorrowingController::class, 'calendarEvents'])->name('borrowings.calendarEvents');
-    Route::put('/borrowings/{id}/status', [\App\Http\Controllers\Admin\BorrowingController::class, 'updateStatus'])->name('borrowings.updateStatus');
+    Route::get('/borrowings', [BorrowingController::class, 'index'])->name('borrowings.index');
+    Route::get('/borrowings/print', [BorrowingController::class, 'print'])->name('borrowings.print');
+    Route::get('/borrowings/{id}', [BorrowingController::class, 'show'])->name('borrowings.show');
+    Route::get('/borrowings-events', [BorrowingController::class, 'calendarEvents'])->name('borrowings.calendarEvents');
+    Route::put('/borrowings/{id}/status', [BorrowingController::class, 'updateStatus'])->name('borrowings.updateStatus');
+
+    // Reports
+    Route::get('/reports', [ReportController::class, 'index'])
+        ->name('reports.index');
+
+    Route::get(
+        '/reports/export',
+        [ReportController::class, 'print']
+    )->name('reports.print');
+
+    Route::get(
+        'reports/export-excel',
+        [ReportController::class, 'exportExcel']
+    )->name('reports.export.excel');
+
+    // Blocked Emails
+    Route::get('/blocked-emails', [\App\Http\Controllers\Admin\BlockedEmailController::class, 'index'])->name('blocked-emails.index');
+    Route::post('/blocked-emails', [\App\Http\Controllers\Admin\BlockedEmailController::class, 'store'])->name('blocked-emails.store');
+    Route::delete('/blocked-emails/{blockedEmail}', [\App\Http\Controllers\Admin\BlockedEmailController::class, 'destroy'])->name('blocked-emails.destroy');
 });

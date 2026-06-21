@@ -177,6 +177,27 @@ body {
     border-color: var(--primary-hover);
 }
 
+.btn-copy {
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 1.4rem;
+    padding: 0;
+    line-height: 1;
+    transition: 0.2s ease;
+    margin-left: auto;
+}
+
+.btn-copy:hover {
+    color: #276241;
+    transform: scale(1.08);
+}
+
+.btn-copy:focus {
+    outline: none;
+    box-shadow: none;
+}
+
 /* ======================
    FOOTER
 ====================== */
@@ -211,6 +232,22 @@ body {
     box-shadow: 0 0 0 0.2rem rgba(217, 119, 6, 0.15);
 }
 
+.form-control::placeholder {
+    color: #94a3b8;
+}
+
+.form-select {
+    color: #94a3b8;
+}
+
+.form-select:valid {
+    color: #1e293b;
+}
+
+.placeholder-soft::placeholder {
+    color: #94a3b8;
+}
+
 .file-upload-wrapper {
     border: 2px dashed #cbd5e1;
     border-radius: 12px;
@@ -227,9 +264,19 @@ body {
 }
 
 .file-upload-wrapper i {
-    color: var(--primary-color);
+    color: #94a3b8; /* lebih soft */
     font-size: 2.5rem;
     margin-bottom: 1rem;
+}
+
+.file-upload-wrapper p {
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+.file-upload-wrapper small {
+    color: #94a3b8;
+    font-size: 0.8rem;
 }
 
 .form-control:focus,

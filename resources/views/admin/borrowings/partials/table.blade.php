@@ -1,100 +1,116 @@
-<div class="table-responsive">
-    <table class="table align-middle mb-0">
+<div class="card-body">
 
-        <thead style="background-color: #f8fafc;">
-            <tr>
-                <th class="text-center py-3" width="50">No</th>
-                <th class="py-3">Tanggal</th>
-                <th class="py-3">Nama Peminjam</th>
-                <th class="py-3">Ruangan</th>
-                <th class="py-3">Waktu</th>
-                <th class="py-3">Kegiatan</th>
-                <th class="text-center py-3">Status</th>
-                <th class="text-center py-3" width="80">Aksi</th>
-            </tr>
-        </thead>
+    <div class="table-responsive">
 
-        <tbody>
+        <table class="table table-hover align-middle">
 
-            @forelse($borrowings as $index => $b)
-                <tr>
-
-                    <!-- Nomor -->
-                    <td class="text-center">
-                        {{ $borrowings->firstItem() + $index }}
-                    </td>
-
-                    <!-- Tanggal -->
-                    <td>
-                        {{ \Carbon\Carbon::parse($b->start_date)->format('d-m-Y') }}
-                    </td>
-
-                    <!-- Nama -->
-                    <td>
-                        {{ $b->borrowing_name }}
-                    </td>
-
-                    <!-- Gedung -->
-                    <td>
-                        {{ $b->building->building_name ?? '-' }}
-                    </td>
-
-                    <!-- Waktu -->
-                    <td>
-                        {{ \Carbon\Carbon::parse($b->start_time)->format('H.i') }}
-                        -
-                        {{ \Carbon\Carbon::parse($b->end_time)->format('H.i') }}
-                    </td>
-
-                    <!-- Keperluan -->
-                    <td>
-                        {{ $b->event_type }}
-                    </td>
-
-                    <!-- Status -->
-                    <td class="text-center">
-                        @include('admin.borrowings.partials.status-badge', [
-                            'status' => $b->status,
-                        ])
-                    </td>
-
-                    <!-- Aksi -->
-                    <td>
-                        <div class="d-flex justify-content-center">
-                            <button class="btn btn-sm text-primary" onclick="viewDetails({{ $b->id }})">
-
-                                <i class="fa-solid fa-eye"></i>
-
-                            </button>
-                        </div>
-                    </td>
-
-                </tr>
-
-            @empty
+            <thead class="table-light">
 
                 <tr>
-                    <td colspan="8" class="text-center py-4 text-muted">
-                        Belum ada data permohonan peminjaman
-                    </td>
+                    <th class="text-center" width="60">No</th>
+                    <th>Tanggal</th>
+                    <th>Nama Peminjam</th>
+                    <th>Ruangan</th>
+                    <th>Waktu</th>
+                    <th class="text-center">Status</th>
+                    <th class="text-center" width="80">Aksi</th>
                 </tr>
-            @endforelse
 
-        </tbody>
+            </thead>
 
-    </table>
-</div>
+            <tbody>
 
-<div class="d-flex justify-content-between align-items-center mt-3">
+                @forelse ($borrowings as $index => $b)
+                    <tr>
 
-    <div class="small text-muted">
-        Menampilkan {{ $borrowings->firstItem() ?? 0 }}
-        sampai {{ $borrowings->lastItem() ?? 0 }}
-        dari {{ $borrowings->total() }} data
+                        <td class="text-center">
+                            {{ $borrowings->firstItem() + $index }}
+                        </td>
+
+                        <td>
+                            <div>
+                                {{ \Carbon\Carbon::parse($b->start_date)->translatedFormat('d M Y') }}
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="text-dark">
+                                {{ $b->borrowing_name }}
+                            </div>
+                        </td>
+
+                        <td>
+
+                            <div>
+                                {{ $b->building->building_name ?? '-' }}
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-light text-dark border">
+
+                                <i class="fa-regular fa-clock me-1"></i>
+
+                                {{ \Carbon\Carbon::parse($b->start_time)->format('H.i') }}
+                                -
+                                {{ \Carbon\Carbon::parse($b->end_time)->format('H.i') }}
+
+                            </span>
+
+                        </td>
+
+                        <td class="text-center">
+
+                            @include('admin.borrowings.partials.status-badge', [
+                                'status' => $b->status,
+                            ])
+
+                        </td>
+
+                        <td class="text-center">
+
+                            <a href="#" onclick="event.preventDefault(); viewDetails({{ $b->id }})"
+                                class="btn btn-sm text-primary" title="Lihat Detail">
+
+                                <i class="fa-regular fa-eye"></i>
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                @empty
+
+                    <tr>
+
+                        <td colspan="7" class="text-center py-5">
+
+                            <i class="fa-regular fa-folder-open fa-2x text-muted mb-3"></i>
+
+                            <div class="text-muted">
+
+                                Belum ada data permohonan peminjaman.
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+                @endforelse
+
+            </tbody>
+
+        </table>
+
     </div>
 
-    <div>
-        {{ $borrowings->links('pagination::bootstrap-4') }}
+    <div class="d-flex justify-content-end mt-3">
+
+        {{ $borrowings->links() }}
+
     </div>
 
 </div>

@@ -24,15 +24,10 @@
             <!-- Tombol submit tersembunyi agar enter di input text tetap jalan -->
             <button type="submit" class="d-none"></button>
         </div>
-        <div class="d-flex gap-2">
-            <button type="button" class="btn btn-green px-4 shadow-sm fw-medium" data-bs-toggle="modal"
-                data-bs-target="#calendarModal">
-                <i class="fa-regular fa-calendar me-1"></i> Kalender
-            </button>
-            <a href="{{ route('admin.borrowings.print', request()->query()) }}" target="_blank"
-                class="btn btn-outline-danger px-4 shadow-sm fw-medium" style="color:#dc3545;">
-                <i class="fa-solid fa-file-pdf me-1"></i> Export PDF
-            </a>
-        </div>
+        {{-- <div class="d-flex gap-2"> --}}
+        <button type="button" class="btn btn-green px-4 shadow-sm fw-medium" data-bs-toggle="modal"
+            data-bs-target="#calendarModal">
+            <i class="fa-regular fa-calendar me-1"></i> Kalender
+        </button>
     </div>
 </form>

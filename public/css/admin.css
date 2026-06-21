@@ -1,8 +1,17 @@
+/* ==========================
+   GLOBAL
+========================== */
+
 body {
     font-family: "Inter", sans-serif;
-    background-color: #fcfcfc;
+    background: #f8fafc;
     overflow-x: hidden;
+    color: #1e293b;
 }
+
+/* ==========================
+   SIDEBAR
+========================== */
 
 #sidebar {
     width: 260px;
@@ -10,122 +19,286 @@ body {
     position: fixed;
     top: 0;
     left: 0;
-    background-color: #276241;
-    color: white;
-    transition: all 0.3s;
+    background: #276241;
+    color: #fff;
     z-index: 1000;
-}
-
-#content-wrapper {
-    margin-left: 260px;
-    width: calc(100% - 260px);
-    min-height: 100vh;
-    transition: all 0.3s;
 }
 
 .sidebar-brand {
     display: flex;
     align-items: center;
-    font-size: 1.3rem;
+    padding: 18px 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-brand h5 {
+    margin: 0;
     font-weight: 700;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    letter-spacing: 0.5px;
 }
 
 .sidebar-menu {
-    padding: 0.25rem 1rem;
     list-style: none;
+    padding: 18px 14px;
     margin: 0;
 }
 
 .menu-item {
-    margin-bottom: 0.5rem;
+    margin-bottom: 8px;
 }
 
 .menu-link {
     display: flex;
     align-items: center;
+    padding: 14px 18px;
+    border-radius: 12px;
     color: rgba(255, 255, 255, 0.85);
     text-decoration: none;
-    padding: 0.85rem 1.25rem;
-    border-radius: 8px;
-    transition: all 0.2s;
-    font-size: 0.95rem;
+    transition: 0.25s;
+    font-weight: 500;
 }
 
 .menu-link i {
     width: 24px;
-    margin-right: 12px;
-    font-size: 1.1rem;
+    margin-right: 14px;
+    font-size: 1.05rem;
 }
 
 .menu-link:hover {
-    color: white;
-    background-color: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
 }
 
 .menu-link.active {
-    color: white;
-    background-color: #ea580c; /* Orange */
-    font-weight: 500;
+    background: #ea580c;
+    color: #fff;
 }
+
+/* ==========================
+   CONTENT
+========================== */
+
+#content-wrapper {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================
+   TOPBAR
+========================== */
 
 .top-navbar {
-    background-color: white;
-    height: 80px;
+    height: 78px;
+    background: #fff;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 0 2rem;
-    border-bottom: 1px solid #e2e8f0;
+    align-items: center;
+    padding: 0 32px;
+    border-bottom: 1px solid #e5e7eb;
 }
 
-.page-content {
-    padding: 2.5rem;
-}
-
-.input-group .form-control:focus {
-    box-shadow: none;
-    border-color: #ced4da;
-}
-
-.input-group .input-group-text {
-    border-right: 0;
-}
-
-.input-group .form-control {
-    border-left: 0;
+.top-navbar h5 {
+    margin-bottom: 4px;
+    font-weight: 700;
 }
 
 .breadcrumb-link {
-    color: #6c757d; /* warna default (abu-abu) */
-    transition: 0.2s ease;
+    color: #64748b;
+    text-decoration: none;
+    transition: 0.2s;
 }
 
 .breadcrumb-link:hover {
-    color: #10b981; /* hijau saat hover */
+    color: #10b981;
 }
 
-/* Utility */
-.btn-green {
-    background-color: #276241;
-    color: white;
+/* ==========================
+   PAGE
+========================== */
+
+.page-content {
+    padding: 20px 32px 32px;
+    flex: 1;
+}
+
+/* ==========================
+   CARD
+========================== */
+
+.card {
+    border: none;
+    border-radius: 18px;
+    background: #fff;
+    overflow: hidden;
+    box-shadow:
+        0 2px 6px rgba(15, 23, 42, 0.04),
+        0 10px 25px rgba(15, 23, 42, 0.05);
+}
+
+.card-header {
+    background: #fff;
+    border-bottom: 1px solid #eef2f7;
+    padding: 22px 28px;
+}
+
+.card-body {
+    padding: 24px 28px;
+}
+
+/* ==========================
+   TABLE
+========================== */
+
+.table {
+    margin-bottom: 0;
+}
+
+.table thead {
+    background: #f8fafc;
+}
+
+.table thead th {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 16px 14px;
+    vertical-align: middle;
+}
+
+.table tbody td {
+    padding: 18px 14px;
+    vertical-align: middle;
+    border-color: #edf2f7;
+}
+
+.table tbody tr {
+    transition: 0.2s;
+}
+
+.table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* ==========================
+   INPUT
+========================== */
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    border-color: #dbe2ea;
+}
+
+.form-control:focus,
+.form-select:focus {
     border-color: #276241;
+    box-shadow: none;
 }
+
+.input-group-text {
+    background: #fff;
+}
+
+/* ==========================
+   BUTTON
+========================== */
+
+.btn {
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.btn-green {
+    background: #276241;
+    border-color: #276241;
+    color: #fff;
+}
+
 .btn-green:hover {
-    background-color: #1e4d33;
-    color: white;
-    border-color: #1e4d33;
+    background: #1f5135;
+    border-color: #1f5135;
+    color: #fff;
 }
-.text-green {
-    color: #276241;
-}
+
 .btn-outline-danger:hover {
     color: #fff !important;
 }
 
-/* Datatables / Tables style */
-.table > :not(caption) > * > * {
-    padding: 1rem 0.75rem;
-    vertical-align: middle;
+/* ==========================
+   BADGE
+========================== */
+
+.badge {
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-weight: 600;
+    font-size: 0.78rem;
+}
+
+.badge-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-weight: 500;
+}
+
+/* ==========================
+   PAGINATION
+========================== */
+
+.pagination {
+    --bs-pagination-color: #276241;
+    --bs-pagination-border-color: #dee2e6;
+
+    --bs-pagination-hover-color: #fff;
+    --bs-pagination-hover-bg: #276241;
+    --bs-pagination-hover-border-color: #276241;
+
+    --bs-pagination-focus-color: #fff;
+    --bs-pagination-focus-bg: #276241;
+    --bs-pagination-focus-border-color: #276241;
+
+    --bs-pagination-active-color: #fff;
+    --bs-pagination-active-bg: #276241;
+    --bs-pagination-active-border-color: #276241;
+}
+
+.pagination .page-link {
+    border-radius: 10px !important;
+    margin: 0 3px;
+}
+
+.pagination .page-link:focus {
+    box-shadow: none;
+}
+
+/* ==========================
+   ICON BUTTON
+========================== */
+
+.btn-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+footer {
+    background: #fff;
+    border-top: 1px solid #e5e7eb;
 }

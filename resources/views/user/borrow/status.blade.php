@@ -10,7 +10,7 @@
         </div>
 
         <div class="card border-0 shadow-sm rounded-3 mb-4">
-            
+
             <div class="card-body p-4 p-md-5">
                 <form id="searchStatusForm">
 
@@ -24,14 +24,14 @@
                         </span>
 
                         <input type="text" id="searchKeyword" class="form-control border-start-0 ps-0"
-                            placeholder="Contoh: PMJ-2026-000123 atau user@email.com" required>
+                            placeholder="Contoh: PMJ-2026-000123" required>
                     </div>
 
                     <div class="small fw-medium mt-3" style="color: #1e293b;">
                         Catatan:
                         <span class="text-muted fw-normal">
-                            Gunakan kode pengajuan atau email yang digunakan saat mengajukan peminjaman untuk memeriksa
-                            status pengajuan. </span>
+                            Kode pengajuan telah dikirim ke email Anda. Masukkan kode tersebut pada kolom di bawah untuk
+                            memeriksa status pengajuan peminjaman gedung. </span>
                     </div>
 
                     <button type="submit" class="btn btn-primary mt-4 px-4" id="btn-search">
