@@ -53,8 +53,8 @@
                                 </a>
 
                                 <button class="btn btn-sm text-warning"
-                                    onclick="openEditModal({{ $b->id }}, `{{ json_encode($b) }}`)">
-                                    <i class="fa-regular fa-pen-to-square" title="Edit"></i>
+                                    onclick='openEditModal(@json($b->load('images', 'facilities')))'>
+                                    <i class="fa-regular fa-pen-to-square"></i>
                                 </button>
 
                                 <button class="btn btn-sm text-danger" onclick="deleteBuilding({{ $b->id }})">
@@ -80,21 +80,7 @@
 
 @push('scripts')
     <script>
-        function deleteBuilding(id) {
-            if (confirm('Yakin ingin menghapus gedung ini?')) {
-                $.ajax({
-                    url: `/admin/buildings/${id}`,
-                    type: 'DELETE',
-                    success: function(res) {
-                        if (res.success) {
-                            window.location.reload();
-                        }
-                    },
-                    error: function(xhr) {
-                        alert('Gagal menghapus gedung.');
-                    }
-                });
-            }
-        }
+        window.buildingBaseUrl = "{{ url('/admin/buildings') }}";
     </script>
+    <script src="{{ asset('js/admin/buildings/delete.js') }}"></script>
 @endpush

@@ -5,6 +5,7 @@
                 <h5 class="modal-title fw-bold" style="color: #1e293b;">Tambah Gedung</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
+
             <form id="createBuildingForm" enctype="multipart/form-data">
                 <div class="modal-body pt-4">
                     @include('admin.buildings.partials.form')
@@ -20,27 +21,8 @@
 
 @push('scripts')
     <script>
-        $('#createBuildingForm').submit(function(e) {
-            e.preventDefault();
-            let formData = new FormData(this);
-            let btn = $('#btnSaveCreate');
-            let originalText = btn.text();
-            btn.html('<i class="fa-solid fa-spinner fa-spin"></i>').prop('disabled', true);
-
-            $.ajax({
-                url: "{{ route('admin.buildings.store') }}",
-                type: 'POST',
-                data: formData,
-                processData: false,
-                contentType: false,
-                success: function(res) {
-                    if (res.success) window.location.reload();
-                },
-                error: function(xhr) {
-                    alert('Terjadi kesalahan: ' + (xhr.responseJSON?.message || 'Server error'));
-                    btn.html(originalText).prop('disabled', false);
-                }
-            });
-        });
+        window.storeBuildingUrl = "{{ route('admin.buildings.store') }}";
     </script>
+
+    <script src="{{ asset('js/admin/buildings/create.js') }}"></script>
 @endpush

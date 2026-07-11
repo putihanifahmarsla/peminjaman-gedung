@@ -1,0 +1,59 @@
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.brand-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.brand-subtitle {
+    color: var(--muted);
+    font-size: .78rem;
+}
+
+.footer {
+    background: #0f172a;
+    color: #cbd5e1;
+    border-top: none;
+    padding: 32px 0;
+}
+
+.footer-title {
+    color: #fff;
+}
+
+.footer-description {
+    color: var(--muted);
+    max-width: 420px;
+}
+
+.footer-heading {
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #cbd5e1;
+}
+
+.footer-links a:hover {
+    color: #f59e0b;
+}
+
+.footer small {
+    color: #94a3b8;
+}

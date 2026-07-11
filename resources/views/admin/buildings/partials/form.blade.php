@@ -149,9 +149,11 @@
 
     <!-- Upload -->
     <div class="mb-3">
-        <label class="form-label d-block fw-semibold small text-dark mb-2"> Upload Foto Gedung
+        <label class="form-label d-block fw-semibold small text-dark mb-2">
+            Upload Foto Gedung
         </label>
 
         <input id="images" type="file" name="images[]" class="form-control" multiple accept="image/*">
+        <div class="old-images d-flex flex-wrap gap-3 mt-2"></div>
     </div>
 </div>

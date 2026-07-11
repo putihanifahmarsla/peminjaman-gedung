@@ -1,0 +1,52 @@
+/* CARD */
+
+.card {
+    border: none;
+    border-radius: 18px;
+    background: white;
+    overflow: hidden;
+    box-shadow:
+        0 2px 6px rgba(15,23,42,.04),
+        0 10px 25px rgba(15,23,42,.05);
+}
+
+.card-header {
+    background: white;
+    border-bottom: 1px solid #eef2f7;
+    padding: 22px 28px;
+}
+
+.card-body {
+    padding: 24px 28px;
+}
+
+/* BADGE */
+
+.badge {
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-weight: 600;
+    font-size: .78rem;
+}
+
+.badge-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-weight: 500;
+}
+
+/* ICON BUTTON */
+
+.btn-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}

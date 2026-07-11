@@ -17,19 +17,34 @@ body {
 }
 
 .left-panel {
-    background-color: #276241;
-    /* Dark green */
+    background-color: #21643f;
     color: white;
-    padding: 4rem;
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     text-align: center;
+    padding: 40px;
 }
 
 .right-panel {
-    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 50px 70px;
+}
+
+.left-panel img {
+    width: 150px;
+    margin-bottom: 5px;
+}
+
+.left-panel h2 {
+    margin-bottom: 10px !important;
+}
+
+.right-panel .text-center {
+    margin-bottom: 35px !important;
 }
 
 .btn-orange {

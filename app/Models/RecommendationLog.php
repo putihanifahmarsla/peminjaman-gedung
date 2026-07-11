@@ -11,6 +11,7 @@ class RecommendationLog extends Model
     use HasFactory;
 
     protected $fillable = [
+        'recommendation_session_id',
         'borrowing_id',
         'building_id',
         'step',
@@ -19,6 +20,7 @@ class RecommendationLog extends Model
         'reason_code',
         'recommendation_reason',
         'priority_score',
+        'capacity_gap',
         'ranking',
     ];
 
@@ -27,7 +29,12 @@ class RecommendationLog extends Model
         return $this->belongsTo(Borrowing::class);
     }
 
-    public function building(): BelongsTo
+    public function session()
+    {
+        return $this->belongsTo(RecommendationSession::class, 'recommendation_session_id');
+    }
+
+    public function building()
     {
         return $this->belongsTo(Building::class);
     }

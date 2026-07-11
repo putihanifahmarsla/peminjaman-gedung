@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Building;
+use App\Models\BuildingImage;
 use App\Models\BuildingSchedule;
 use App\Models\Facility;
 use Illuminate\Http\Request;
@@ -13,12 +14,18 @@ class BuildingController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Building::with('facilities');
+        $query = Building::with([
+            'facilities',
+            'images'
+        ])->orderBy('building_name', 'asc');
 
         if ($request->has('search')) {
             $search = $request->search;
-            $query->where('building_name', 'like', "%{$search}%")
-                ->orWhere('location', 'like', "%{$search}%");
+
+            $query->where(function ($q) use ($search) {
+                $q->where('building_name', 'like', "%{$search}%")
+                    ->orWhere('location', 'like', "%{$search}%");
+            });
         }
 
         $buildings = $query->paginate(5)->appends($request->query());
@@ -52,7 +59,7 @@ class BuildingController extends Controller
             'status' => 'required|in:active,inactive',
             'description' => 'nullable|string',
             'images' => 'required|array|min:1',
-            'images.*' => 'image|mimes:jpg,jpeg,png,webp|max:2048',
+            'images.*' => 'image|mimes:jpg,jpeg,png,webp,heic|max:2048',
             'facilities' => 'nullable|array',
             'facilities.*' => 'exists:facilities,id'
         ]);
@@ -93,10 +100,25 @@ class BuildingController extends Controller
             'status' => 'required|in:active,inactive',
             'description' => 'nullable|string',
             'images' => 'nullable|array',
-            'images.*' => 'image|mimes:jpg,jpeg,png,webp|max:2048',
+            'images.*' => 'image|mimes:jpg,jpeg,png,webp,heic|max:2048',
             'facilities' => 'nullable|array',
             'facilities.*' => 'exists:facilities,id'
         ]);
+
+        if ($request->filled('delete_images')) {
+
+            foreach ($request->delete_images as $id) {
+
+                $image = BuildingImage::find($id);
+
+                if ($image) {
+
+                    Storage::disk('public')->delete($image->image);
+
+                    $image->delete();
+                }
+            }
+        }
 
         $building->update($validated);
         if ($request->hasFile('images')) {

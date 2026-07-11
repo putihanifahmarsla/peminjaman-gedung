@@ -105,85 +105,10 @@
 
 @push('scripts')
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            const ctx = document.getElementById('monthlyBorrowingsChart').getContext('2d');
-
-            // Premium gradient color for the chart
-            const gradient = ctx.createLinearGradient(0, 0, 0, 300);
-            gradient.addColorStop(0, 'rgba(69, 155, 134, 0.4)');
-            gradient.addColorStop(1, 'rgba(69, 155, 134, 0.0)');
-
-            const chartData = @json($chartData);
-
-            new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov',
-                        'Des'
-                    ],
-                    datasets: [{
-                        label: 'Total Peminjaman',
-                        data: chartData,
-                        borderColor: '#459b86',
-                        borderWidth: 3,
-                        backgroundColor: gradient,
-                        fill: true,
-                        tension: 0.4,
-                        pointBackgroundColor: '#459b86',
-                        pointHoverRadius: 7,
-                        pointHoverBackgroundColor: '#fff',
-                        pointHoverBorderColor: '#459b86',
-                        pointHoverBorderWidth: 3
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            display: false
-                        },
-                        tooltip: {
-                            mode: 'index',
-                            intersect: false,
-                            padding: 12,
-                            backgroundColor: '#1e293b',
-                            titleColor: '#fff',
-                            bodyColor: '#cbd5e1',
-                            borderColor: '#334155',
-                            borderWidth: 1,
-                            usePointStyle: true
-                        }
-                    },
-                    scales: {
-                        y: {
-                            grid: {
-                                color: '#f1f5f9'
-                            },
-                            ticks: {
-                                color: '#64748b',
-                                font: {
-                                    family: 'Inter'
-                                },
-                                stepSize: 1
-                            },
-                            beginAtZero: true
-                        },
-                        x: {
-                            grid: {
-                                display: false
-                            },
-                            ticks: {
-                                color: '#64748b',
-                                font: {
-                                    family: 'Inter'
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-        });
+        window.chartData = @json($chartData);
     </script>
+
+    <script src="{{ asset('js/admin/dashboard/chart.js') }}"></script>
 @endpush

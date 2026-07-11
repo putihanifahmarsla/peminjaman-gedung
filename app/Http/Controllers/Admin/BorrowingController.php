@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Jobs\SendBorrowingApprovedNotification;
+use App\Jobs\SendBorrowingRejectedNotification;
 use App\Mail\BorrowingApprovedMail;
 use App\Mail\BorrowingRejectedMail;
 use App\Models\BlockedEmail;
@@ -132,6 +134,29 @@ class BorrowingController extends Controller
             ]);
         }
 
+        if ($request->status === 'approved') {
+
+            $conflict = BuildingSchedule::where('building_id', $borrowing->building_id)
+                ->whereBetween('schedule_date', [
+                    $borrowing->start_date,
+                    $borrowing->end_date
+                ])
+                ->where(function ($query) use ($borrowing) {
+                    $query->where(function ($q) use ($borrowing) {
+                        $q->where('start_time', '<', $borrowing->end_time)
+                            ->where('end_time', '>', $borrowing->start_time);
+                    });
+                })
+                ->exists();
+
+            if ($conflict) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Gedung sudah digunakan pada tanggal dan jam tersebut. Pengajuan tidak dapat disetujui.'
+                ], 422);
+            }
+        }
+
         $borrowing->update([
             'status' => $request->status,
             'information' => $request->information
@@ -162,31 +187,17 @@ class BorrowingController extends Controller
 
                 $startDate->addDay();
             }
-            try {
+            $borrowing->load('building');
 
-                Mail::to($borrowing->email)
-                    ->send(
-                        new BorrowingApprovedMail($borrowing)
-                    );
-            } catch (\Exception $e) {
-
-                Log::error($e->getMessage());
-            }
+            SendBorrowingApprovedNotification::dispatch($borrowing);
         } else {
 
-            BuildingSchedule::where('borrowing_id', $borrowing->id)
-                ->delete();
+            BuildingSchedule::where(
+                'borrowing_id',
+                $borrowing->id
+            )->delete();
 
-            try {
-
-                Mail::to($borrowing->email)
-                    ->send(
-                        new BorrowingRejectedMail($borrowing)
-                    );
-            } catch (\Exception $e) {
-
-                Log::error($e->getMessage());
-            }
+            SendBorrowingRejectedNotification::dispatch($borrowing);
         }
 
         return response()->json([

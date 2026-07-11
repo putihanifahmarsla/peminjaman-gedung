@@ -1,15 +1,15 @@
-<div class="table-responsive mt-4">
+<div class="table-responsive">
 
-    <table class="table table-hover">
+        <table class="table table-hover align-middle">
 
-        <thead>
+            <thead>
             <tr>
                 <th>No</th>
                 <th>Kode</th>
                 <th>Peminjam</th>
                 <th>Gedung</th>
                 <th>Tanggal</th>
-                <th>Status</th>
+                <th class="text-center" width="80">Aksi</th>
             </tr>
         </thead>
 
@@ -40,14 +40,15 @@
 
                     <td>
 
-                        @if ($report->status == 'approved')
-                            <span class="badge bg-success">
-                                Disetujui
-                            </span>
+                        @if ($report->status == 'pending')
+                            <span class="badge w-100 py-1"
+                                style="background-color: #fef3c7; color: #92400e; border: 1px solid #fde68a;">Pending</span>
+                        @elseif ($report->status == 'approved')
+                            <span class="badge w-100 py-1"
+                                style="background-color: #d1fae5; color: #065f46; border: 1px solid #a7f3d0;">Disetujui</span>
                         @else
-                            <span class="badge bg-danger">
-                                Ditolak
-                            </span>
+                            <span class="badge w-100 py-1"
+                                style="background-color: #fee2e2; color: #b91c1c; border: 1px solid #fecaca;">Ditolak</span>
                         @endif
 
                     </td>

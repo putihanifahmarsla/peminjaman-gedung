@@ -25,26 +25,8 @@
 
 @push('scripts')
     <script>
-        $('#createFacilityForm').submit(function(e) {
-            e.preventDefault();
-            let btn = $('#btnSaveCreate');
-            let originalText = btn.text();
-            btn.html('<i class="fa-solid fa-spinner fa-spin"></i>').prop('disabled', true);
-
-            $.ajax({
-                url: "{{ route('admin.facilities.store') }}",
-                type: "POST",
-                data: {
-                    name: $('#create_facility_name').val()
-                },
-                success: function(res) {
-                    if (res.success) window.location.reload();
-                },
-                error: function(xhr) {
-                    alert('Terjadi kesalahan: ' + (xhr.responseJSON?.message || 'Server error'));
-                    btn.html(originalText).prop('disabled', false);
-                }
-            });
-        });
+        window.facilityStoreUrl = "{{ route('admin.facilities.store') }}";
     </script>
+
+    <script src="{{ asset('js/admin/facilities/create.js') }}"></script>
 @endpush

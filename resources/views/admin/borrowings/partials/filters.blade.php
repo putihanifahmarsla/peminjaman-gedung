@@ -21,10 +21,9 @@
                         class="fa-solid fa-rotate-left"></i> Reset</a>
             @endif
 
-            <!-- Tombol submit tersembunyi agar enter di input text tetap jalan -->
             <button type="submit" class="d-none"></button>
         </div>
-        {{-- <div class="d-flex gap-2"> --}}
+
         <button type="button" class="btn btn-green px-4 shadow-sm fw-medium" data-bs-toggle="modal"
             data-bs-target="#calendarModal">
             <i class="fa-regular fa-calendar me-1"></i> Kalender

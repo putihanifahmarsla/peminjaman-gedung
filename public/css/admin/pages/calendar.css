@@ -1,0 +1,46 @@
+.fc {
+    font-family: "Inter", sans-serif !important;
+}
+
+.fc-header-toolbar {
+    margin-bottom: 1.5rem !important;
+}
+
+.fc-button-primary {
+    background-color: #459b86 !important;
+    border-color: #459b86 !important;
+}
+
+.fc-button-primary:hover {
+    background-color: #377d6c !important;
+    border-color: #377d6c !important;
+}
+
+.fc-col-header-cell {
+    background-color: #f8fafc !important;
+    padding: 10px 0 !important;
+    font-weight: 600 !important;
+    color: #475569 !important;
+}
+
+.fc-event {
+    cursor: pointer;
+    border: none !important;
+}
+
+.fc-daygrid-event {
+    border-radius: 6px !important;
+    padding: 4px 8px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+.fc-event-title {
+    white-space: normal !important;
+    word-break: break-word;
+}
+
+.fc-daygrid-day-number {
+    color: #334155 !important;
+    font-weight: 600;
+}

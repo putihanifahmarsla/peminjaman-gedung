@@ -1,0 +1,59 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+section {
+    position: relative;
+}
+
+.section {
+    padding: 100px 0;
+}
+
+.section-light {
+    background: #fff;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+}
+
+.status-active {
+    background: #dcfce7;
+
+    color: #15803d;
+
+    padding: 8px 18px;
+
+    border-radius: 999px;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+}
+
+.status-inactive {
+    background: #fee2e2;
+
+    color: #dc2626;
+
+    padding: 8px 18px;
+
+    border-radius: 999px;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+}

@@ -1,0 +1,48 @@
+.form-control,
+.form-select {
+    border-radius: 10px;
+    border-color: #dbe2ea;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #276241;
+    box-shadow: none;
+}
+
+.input-group-text {
+    background: white;
+}
+
+.input-group .input-group-text {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+.input-group .form-control {
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+/* BUTTON */
+
+.btn {
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.btn-green {
+    background: #276241;
+    border-color: #276241;
+    color: white;
+}
+
+.btn-green:hover {
+    background: #1f5135;
+    border-color: #1f5135;
+    color: white;
+}
+
+.btn-outline-danger:hover {
+    color: white !important;
+}

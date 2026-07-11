@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Building;
 use App\Models\BuildingSchedule;
 use App\Models\RecommendationLog;
+use App\Models\RecommendationSession;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 
@@ -13,23 +14,121 @@ class CspService
     /**
      * MAIN: CSP Recommendation Engine
      */
-    public function getRecommendations(array $requestData, ?int $borrowingId = null): Collection
-    {
-        $domain = Building::where('status', 'active')->get();
+    public function getRecommendations(
+        array $requestData,
+        ?int $borrowingId = null,
+        bool $saveLog = false
+    ): Collection {
+        /*
+    |--------------------------------------------------------------------------
+    | Start Algorithm
+    |--------------------------------------------------------------------------
+    */
+
+        $startTime = microtime(true);
+
+        $checkedBuildings = 0;
+
+        $backtrackingCount = 0;
+
+        /*
+    |--------------------------------------------------------------------------
+    | Domain CSP
+    |--------------------------------------------------------------------------
+    */
+
+        $domain = Building::with([
+            'facilities',
+            'images'
+        ])
+            ->where('status', 'active')
+            ->get();
+
+        /*
+    |--------------------------------------------------------------------------
+    | Recommendation Session
+    |--------------------------------------------------------------------------
+    */
+
+        $session = null;
+
+        if ($saveLog) {
+
+            $session = RecommendationSession::create([
+
+                'borrowing_id' => $borrowingId,
+
+                'execution_time_ms' => 0,
+
+                'checked_buildings' => 0,
+
+                'valid_candidates' => 0,
+
+                'backtracking_count' => 0,
+
+                'solution_found' => false,
+
+            ]);
+        }
+
+        /*
+    |--------------------------------------------------------------------------
+    | Backtracking
+    |--------------------------------------------------------------------------
+    */
 
         $validBuildings = collect();
 
-        // start backtracking
-        $this->backtrackSearch(
-            $domain,
-            0,
-            $requestData,
-            $borrowingId,
+        $this->backtrackSearch($domain, 0, $requestData, $session, $validBuildings, 1, $checkedBuildings, $backtrackingCount);
+
+        /*
+    |--------------------------------------------------------------------------
+    | Soft Constraint
+    |--------------------------------------------------------------------------
+    */
+
+        $recommendations = $this->applySoftConstraints(
+
             $validBuildings,
-            0
+
+            $requestData,
+
+            $session
+
         );
 
-        return $this->applySoftConstraints($validBuildings, $requestData, $borrowingId);
+        /*
+    |--------------------------------------------------------------------------
+    | Update Recommendation Session
+    |--------------------------------------------------------------------------
+    */
+
+        if ($saveLog && $session) {
+
+            $executionTime = round(
+
+                (microtime(true) - $startTime) * 1000,
+
+                3
+
+            );
+
+            $session->update([
+
+                'execution_time_ms' => $executionTime,
+
+                'checked_buildings' => $checkedBuildings,
+
+                'valid_candidates' => $recommendations->count(),
+
+                'backtracking_count' => $backtrackingCount,
+
+                'solution_found' => $recommendations->isNotEmpty(),
+
+            ]);
+        }
+
+        return $recommendations;
     }
 
     /**
@@ -39,34 +138,69 @@ class CspService
         Collection $domain,
         int $index,
         array $requestData,
-        ?int $borrowingId,
+        ?RecommendationSession $session,
         Collection &$validBuildings,
-        int $step
+        int $step,
+        int &$checkedBuildings,
+        int &$backtrackingCount
     ): void {
+
         if ($index >= $domain->count()) {
             return;
         }
 
         $building = $domain[$index];
 
+        /*
+    |--------------------------------------------------------------------------
+    | Satu gedung diperiksa
+    |--------------------------------------------------------------------------
+    */
+
+        $checkedBuildings++;
+
         $isValid = $this->checkHardConstraints(
+
             $building,
+
             $requestData,
-            $borrowingId,
-            $step
+
+            $session,
+
+            $step,
+
+            $backtrackingCount
+
         );
 
         if ($isValid) {
             $validBuildings->push($building);
         }
 
+        /*
+    |--------------------------------------------------------------------------
+    | Backtracking
+    |--------------------------------------------------------------------------
+    */
+
         $this->backtrackSearch(
+
             $domain,
+
             $index + 1,
+
             $requestData,
-            $borrowingId,
+
+            $session,
+
             $validBuildings,
-            $step + 1
+
+            $step + 1,
+
+            $checkedBuildings,
+
+            $backtrackingCount
+
         );
     }
 
@@ -85,15 +219,17 @@ class CspService
     private function checkHardConstraints(
         Building $building,
         array $requestData,
-        ?int $borrowingId,
-        int $step
+        ?RecommendationSession $session,
+        int $step,
+        int &$backtrackingCount
     ): bool {
 
         // HC1 - Konflik jadwal
         if (!$this->checkScheduleConflict($building, $requestData)) {
 
+            $backtrackingCount++;
             $this->logRecommendation(
-                $borrowingId,
+                $session,
                 $building->id,
                 $step,
                 'invalid',
@@ -108,8 +244,9 @@ class CspService
         // HC2 - Kapasitas
         if ($building->capacity < (int)$requestData['participant_count']) {
 
+            $backtrackingCount++;
             $this->logRecommendation(
-                $borrowingId,
+                $session,
                 $building->id,
                 $step,
                 'invalid',
@@ -127,8 +264,9 @@ class CspService
 
         if ($endTime->lte($startTime)) {
 
+            $backtrackingCount++;
             $this->logRecommendation(
-                $borrowingId,
+                $session,
                 $building->id,
                 $step,
                 'invalid',
@@ -143,8 +281,9 @@ class CspService
         // HC4 - Durasi peminjaman minimal 1 jam
         if ($startTime->diffInMinutes($endTime) < 60) {
 
+            $backtrackingCount++;
             $this->logRecommendation(
-                $borrowingId,
+                $session,
                 $building->id,
                 $step,
                 'invalid',
@@ -165,8 +304,9 @@ class CspService
             $endTime->gt($closeTime)
         ) {
 
+            $backtrackingCount++;
             $this->logRecommendation(
-                $borrowingId,
+                $session,
                 $building->id,
                 $step,
                 'invalid',
@@ -185,8 +325,9 @@ class CspService
 
             if (in_array($borrowerType, ['MAHASISWA'])) {
 
+                $backtrackingCount++;
                 $this->logRecommendation(
-                    $borrowingId,
+                    $session,
                     $building->id,
                     $step,
                     'invalid',
@@ -200,51 +341,60 @@ class CspService
         }
 
         // HC8 - Gedung E dan F hanya akhir pekan
-        $buildingName = strtoupper($building->building_name);
 
-        if (str_contains($buildingName, 'GEDUNG F') || str_contains($buildingName, 'GEDUNG E')) {
+        if (strtolower($building->room_type) == 'kelas') {
 
-            $startDate = Carbon::parse($requestData['start_date']);
-            $endDate = Carbon::parse($requestData['end_date']);
+            $date = Carbon::parse($requestData['start_date']);
 
-            for ($date = $startDate->copy(); $date->lte($endDate); $date->addDay()) {
-                if (!$date->isWeekend()) {
+            if (!$date->isWeekend()) {
 
-                    $this->logRecommendation(
-                        $borrowingId,
-                        $building->id,
-                        $step,
-                        'invalid',
-                        'rejected',
-                        'WEEKEND_ONLY',
-                        'Gedung F/E hanya bisa digunakan saat akhir pekan'
-                    );
+                $backtrackingCount++;
 
-                    return false;
-                }
+                $this->logRecommendation(
+                    $session,
+                    $building->id,
+                    $step,
+                    'invalid',
+                    'rejected',
+                    'WEEKEND_ONLY',
+                    'Ruang kelas hanya dapat digunakan pada hari Sabtu atau Minggu (HC8)'
+                );
+
+                return false;
             }
         }
 
-        // HC9 - Peminjam umum hanya untuk PKM
         $borrowerType = strtoupper($requestData['borrowing_type'] ?? '');
 
-        if ($borrowerType === 'UMUM' && !str_contains($buildingName, 'PKM')) {
+        $allowedBuildings = [
+            'PKM',
+            'THEATER'
+        ];
+
+        $buildingName = strtoupper(trim($building->building_name));
+
+        $isAllowedForPublic = collect($allowedBuildings)
+            ->contains(fn($keyword) => str_contains($buildingName, $keyword));
+
+        if ($borrowerType === 'UMUM' && !$isAllowedForPublic) {
+
+            $backtrackingCount++;
 
             $this->logRecommendation(
-                $borrowingId,
+                $session,
                 $building->id,
                 $step,
                 'invalid',
                 'rejected',
-                'PUBLIC_ONLY_PKM',
-                'Peminjam umum hanya dapat menggunakan Gedung PKM'
+                'PUBLIC_ONLY_ALLOWED_BUILDINGS',
+                'Peminjam umum hanya dapat menggunakan Gedung PKM atau Theater (HC9)'
             );
 
             return false;
         }
 
         // HC10 - PKM minimal 300 peserta untuk mahasiswa/ormawa
-        if (str_contains($buildingName, 'PKM')) {
+        if (str_contains($building->building_name, 'PKM')) {
 
             $borrowerType = strtoupper($requestData['borrowing_type'] ?? '');
 
@@ -253,8 +403,9 @@ class CspService
                 (int)$requestData['participant_count'] < 300
             ) {
 
+                $backtrackingCount++;
                 $this->logRecommendation(
-                    $borrowingId,
+                    $session,
                     $building->id,
                     $step,
                     'invalid',
@@ -269,7 +420,7 @@ class CspService
 
         // SUCCESS
         $this->logRecommendation(
-            $borrowingId,
+            $session,
             $building->id,
             $step,
             'valid',
@@ -304,10 +455,11 @@ class CspService
     private function applySoftConstraints(
         Collection $validBuildings,
         array $requestData,
-        ?int $borrowingId = null
+        ?RecommendationSession $session
     ): Collection {
+
         $borrowerType = strtoupper($requestData['borrowing_type'] ?? '');
-        $participantCount = (int)($requestData['participant_count'] ?? 0);
+        $participantCount = (int) ($requestData['participant_count'] ?? 0);
 
         $rankedBuildings = $validBuildings->map(function ($building) use ($borrowerType, $participantCount) {
 
@@ -315,48 +467,124 @@ class CspService
 
             $name = strtoupper($building->building_name);
 
-            // SC2
-            if (
-                str_contains($name, 'GEDUNG N') ||
-                str_contains($name, 'GEDUNG AC')
-            ) {
-                if ($participantCount >= 60) {
-                    $score += 1;
-                }
-            }
+            /*
+        ===========================================================
+        SC1
+        Hitung Capacity Gap
+        ===========================================================
+        */
+            $building->capacity_gap = abs(
+                $building->capacity - $participantCount
+            );
 
-            // SC3
-            if (
-                str_contains($name, 'PKM') &&
-                $participantCount >= 300
-            ) {
-                $score += 1;
-            }
-
-            // SC4
+            /*
+        ===========================================================
+        SC2
+        Prioritas Gedung N
+        ===========================================================
+        */
             if (
                 str_contains($name, 'GEDUNG N') &&
-                in_array($borrowerType, ['JURUSAN', 'DOSEN'])
+                in_array($borrowerType, ['DOSEN'])
             ) {
-                $score += 1;
+                $score++;
+            }
+
+            /*
+        ===========================================================
+        SC3
+        Prioritas Ruang Kelas
+        ===========================================================
+        */
+            if (
+                $borrowerType == 'MAHASISWA' &&
+                $participantCount <= 50 &&
+                strtolower($building->room_type) == 'kelas'
+            ) {
+                $score++;
             }
 
             $building->priority_score = $score;
 
             return $building;
-        })->sortByDesc('priority_score')->values();
+        })
 
-        // simpan ranking
-        if ($borrowingId) {
+            ->sort(function ($a, $b) {
+
+                /*
+        ===========================================================
+        PRIORITAS SORTING
+
+        1. Capacity Gap terkecil
+        2. Priority Score terbesar
+        3. Nama gedung
+        ===========================================================
+        */
+
+                if ($a->capacity_gap != $b->capacity_gap) {
+                    return $a->capacity_gap <=> $b->capacity_gap;
+                }
+
+                if ($a->priority_score != $b->priority_score) {
+                    return $b->priority_score <=> $a->priority_score;
+                }
+
+                return strcmp($a->building_name, $b->building_name);
+            })
+
+            ->values();
+
+        /*
+    ===========================================================
+    Logger Soft Constraint
+    ===========================================================
+    */
+
+        logger()->info('Hasil Soft Constraint', [
+
+            'ranking' => $rankedBuildings->map(function ($b) {
+
+                return [
+
+                    'gedung' => $b->building_name,
+
+                    'capacity' => $b->capacity,
+
+                    'capacity_gap' => $b->capacity_gap,
+
+                    'priority_score' => $b->priority_score
+
+                ];
+            })->toArray()
+
+        ]);
+
+        /*
+    ===========================================================
+    Update Recommendation Log
+    ===========================================================
+    */
+
+        if ($session) {
 
             foreach ($rankedBuildings as $index => $building) {
 
-                RecommendationLog::where('borrowing_id', $borrowingId)
-                    ->where('building_id', $building->id)
-                    ->where('constraint_result', 'valid')
+                RecommendationLog::where(
+                    'recommendation_session_id',
+                    $session->id
+                )
+                    ->where(
+                        'building_id',
+                        $building->id
+                    )
                     ->update([
+
                         'priority_score' => $building->priority_score,
+
+                        'capacity_gap' => $building->capacity_gap,
+
                         'ranking' => $index + 1
+
                     ]);
             }
         }
@@ -368,7 +596,7 @@ class CspService
      * LOGGER CSP
      */
     private function logRecommendation(
-        ?int $borrowingId,
+        ?RecommendationSession $session,
         int $buildingId,
         int $step,
         string $constraintResult,
@@ -376,16 +604,27 @@ class CspService
         ?string $reasonCode = null,
         ?string $reasonText = null
     ): void {
-        if (!$borrowingId) return;
+
+        if (!$session) {
+            return;
+        }
 
         RecommendationLog::create([
-            'borrowing_id' => $borrowingId,
+
+            'recommendation_session_id' => $session->id,
+
             'building_id' => $buildingId,
+
             'step' => $step,
+
             'constraint_result' => $constraintResult,
+
             'status' => $status,
+
             'reason_code' => $reasonCode,
+
             'recommendation_reason' => $reasonText,
+
         ]);
     }
 }

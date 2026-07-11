@@ -6,207 +6,51 @@
     <title>Laporan Peminjaman Gedung</title>
 
     <style>
-        body {
-            font-family: "Times New Roman", Times, serif;
-            font-size: 11pt;
-            color: #000;
-            margin: 20px;
-        }
-
-        /* ===========================
-           KOP SURAT
-        =========================== */
-
-        .header-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 5px;
-        }
-
-        .header-table td {
-            border: none;
-            vertical-align: middle;
-            /* Tetap middle */
-            padding: 0;
-        }
-
-        .logo-cell {
-            width: 20%;
-            text-align: center;
-        }
-
-        .logo {
-            width: 110px;
-            height: auto;
-        }
-
-        .header-text {
-            width: 80%;
-            text-align: center;
-        }
-
-        .header-text .kementerian {
-            font-size: 14pt;
-            line-height: 1.2;
-            text-transform: uppercase;
-        }
-
-        .header-text .kampus {
-            font-size: 16pt;
-            font-weight: bold;
-            text-transform: uppercase;
-            margin: 4px 0;
-        }
-
-        .header-text .alamat {
-            font-size: 9pt;
-            line-height: 1.3;
-        }
-
-        .header-line {
-            border-top: 2px solid #000;
-            margin: 5px 0 20px 0;
-        }
-
-        /* ===========================
-           JUDUL
-        =========================== */
-
-        .title {
-            text-align: center;
-            margin-bottom: 15px;
-        }
-
-        .title h4 {
-            margin: 0;
-            font-size: 15pt;
-            text-transform: uppercase;
-        }
-
-        .title p {
-            margin-top: 5px;
-            font-size: 10pt;
-        }
-
-        /* ===========================
-           FILTER
-        =========================== */
-
-        .filter-box {
-            margin-bottom: 15px;
-            font-size: 10pt;
-        }
-
-        /* ===========================
-           TABEL
-        =========================== */
-
-        .report-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .report-table th,
-        .report-table td {
-            border: 1px solid #000;
-            padding: 6px;
-            font-size: 10pt;
-        }
-
-        .report-table th {
-            background-color: #f2f2f2;
-            text-align: center;
-            font-weight: bold;
-        }
-
-        .text-center {
-            text-align: center;
-        }
-
-        /* ===========================
-           TANDA TANGAN
-        =========================== */
-
-        .signature {
-            width: 260px;
-            margin-left: auto;
-            margin-top: 50px;
-            text-align: center;
-            line-height: 1.6;
-        }
-
-        .signature-space {
-            height: 70px;
-        }
+        {!! file_get_contents(public_path('css/admin/pages/report.css')) !!}
     </style>
+    @stack('styles')
 </head>
 
 <body>
-
-    {{-- ===================== KOP SURAT ===================== --}}
-
-    <table class="header-table">
-        <tr>
-
-            <td class="logo-cell">
-                <img src="{{ public_path('assets/images/logo.png') }}" class="logo">
-            </td>
-
-            <td class="header-text">
-
-                <div class="kementerian">
-                    KEMENTERIAN PENDIDIKAN TINGGI, SAINS,<br>
-                    DAN TEKNOLOGI
-                </div>
-
-                <div class="kampus">
-                    POLITEKNIK NEGERI PADANG
-                </div>
-
-                <div class="alamat">
-                    Kampus Politeknik Negeri Padang, Limau Manis,
-                    Padang, Sumatera Barat
-                    <br>
-                    Telepon (0751) 72590, Faks. (0751) 72576
-                </div>
-
-            </td>
-
-        </tr>
-    </table>
-
-    <div class="header-line"></div>
-
     {{-- ===================== JUDUL ===================== --}}
 
-    <div class="title">
-        <h4>LAPORAN DATA PEMINJAMAN GEDUNG</h4>
+    <div class="report-header">
 
-        <p>
-            Tanggal Cetak :
-            {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}
-        </p>
+        <h2>LAPORAN DATA PEMINJAMAN GEDUNG
+            <br>POLITEKNIK NEGERI PADANG
+        </h2>
+
     </div>
+
+    <div class="divider"></div>
 
     {{-- ===================== FILTER ===================== --}}
 
-    <div class="filter-box">
-
-        <strong>Filter :</strong>
-
-        @if (!empty($reportType))
-            Jenis Laporan: {{ $reportType }}
-        @endif
-
-        @if (!empty($buildingName))
-            | Gedung: {{ $buildingName }}
-        @endif
-
-        @if (!empty($statusText))
-            | Status: {{ $statusText }}
-        @endif
-
+    <div class="filter-title">
+        Filter Laporan
     </div>
+
+    <table class="filter-table">
+
+        <tr>
+            <td>Jenis Laporan</td>
+            <td>:</td>
+            <td>{{ $reportType }}</td>
+        </tr>
+
+        <tr>
+            <td>Gedung</td>
+            <td>:</td>
+            <td>{{ $buildingName ?: 'Semua Gedung' }}</td>
+        </tr>
+
+        <tr>
+            <td>Status</td>
+            <td>:</td>
+            <td>{{ $statusText ?: 'Semua Status' }}</td>
+        </tr>
+
+    </table>
 
     {{-- ===================== TABEL ===================== --}}
 
@@ -297,30 +141,17 @@
 
     </table>
 
-    {{-- ===================== TANDA TANGAN ===================== --}}
+    {{-- ===================== INFO CETAK ===================== --}}
 
-    <div class="signature">
+    <div class="print-info">
 
-        Padang,
-        {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}
-
-        <br><br>
-
-        Mengetahui,
+        <strong>Dicetak oleh</strong>
+        : {{ $printedBy }}
 
         <br>
 
-        Kepala Sub Bagian Umum
-
-        <div class="signature-space"></div>
-
-        <strong style="font-weight: bold; text-decoration: underline;">
-            Fajri Arianto, SST., MM
-        </strong>
-
-        <br>
-
-        NIP. 1980100520003121002
+        <strong>Waktu cetak</strong>
+        : {{ $printedAt->translatedFormat('d F Y, H:i') }} WIB
 
     </div>
 

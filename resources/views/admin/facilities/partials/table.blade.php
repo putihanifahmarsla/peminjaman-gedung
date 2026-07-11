@@ -49,3 +49,7 @@
 <div class="d-flex justify-content-end mt-3">
     {{ $facilities->links() }}
 </div>
+
+@push('scripts')
+    <script src="{{ asset('js/admin/facilities/delete.js') }}"></script>
+@endpush

@@ -12,12 +12,14 @@ class BuildingFactory extends Factory
     public function definition(): array
     {
         return [
-            'building_name' => $this->faker->company() . ' Building',
-            'location' => $this->faker->address(),
-            'room_type' => $this->faker->randomElement(['Aula', 'Kelas']),
-            'capacity' => $this->faker->numberBetween(50, 1000),
-            'description' => $this->faker->sentence(),
-            'status' => $this->faker->randomElement(['active', 'inactive']),
+            'building_name' => fake()->company() . ' Building',
+            'location' => fake()->address(),
+            'latitude' => '-0.9145',
+            'longitude' => '100.4661',
+            'room_type' => fake()->randomElement(['aula', 'kelas']),
+            'capacity' => fake()->numberBetween(50, 500),
+            'description' => fake()->sentence(),
+            'status' => 'active',
         ];
     }
 }

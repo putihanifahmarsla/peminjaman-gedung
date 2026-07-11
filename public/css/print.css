@@ -82,6 +82,52 @@ body {
 .ttd-space {
     height: 70px;
 }
+
+.signature{
+    margin-top:35px;
+}
+
+.signature-space{
+    height:60px;
+}
+
+.footer-info {
+    margin-top: 20px;
+    font-size: 9pt;
+    text-align: left;
+    line-height: 1.4;
+}
+
+/* ===========================
+   FILTER
+=========================== */
+
+.filter-box {
+    margin-top: 15px;
+    margin-bottom: 10px;
+    font-size: 10pt;
+}
+
+.filter-box table {
+    border-collapse: collapse;
+}
+
+.filter-box td {
+    border: none;
+    padding: 2px 0;
+    vertical-align: top;
+}
+
+/* ===========================
+   INFO CETAK
+=========================== */
+
+.print-info {
+    font-size: 9pt;
+    color: #444;
+    line-height: 1.5;
+}
+
 /* Print rules */
 @media print {
     body {

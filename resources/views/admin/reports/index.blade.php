@@ -85,6 +85,10 @@
                                 Semua Status
                             </option>
 
+                            <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>
+                                Pending
+                            </option>
+
                             <option value="approved" {{ request('status') == 'approved' ? 'selected' : '' }}>
                                 Disetujui
                             </option>
@@ -142,7 +146,24 @@
     @if (request()->filled('report_type'))
         <div class="row mb-4">
 
-            <div class="col-md-6">
+            <div class="col-md-4">
+
+                <div class="card border-0 shadow-sm">
+
+                    <div class="card-body text-center">
+
+                        <h6 class="text-warning">
+                            Total Menunggu
+                        </h6>
+
+                        <h3 class="fw-bold">
+                            {{ $pendingCount }}
+                        </h3>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
 
                 <div class="card border-0 shadow-sm">
 
@@ -162,7 +183,7 @@
 
             </div>
 
-            <div class="col-md-6">
+            <div class="col-md-4">
 
                 <div class="card border-0 shadow-sm">
 

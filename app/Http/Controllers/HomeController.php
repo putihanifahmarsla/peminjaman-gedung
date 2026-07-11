@@ -19,7 +19,11 @@ class HomeController extends Controller
             $query->whereDate('schedule_date', '>=', Carbon::today())
                 ->orderBy('schedule_date', 'asc')
                 ->take(5);
-        }])->get();
+        }])
+
+            ->where('status', 'active')
+            ->orderBy('building_name', 'asc')
+            ->get();
 
         return view('user.home.buildings', compact('buildings'));
     }

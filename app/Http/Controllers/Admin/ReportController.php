@@ -19,12 +19,17 @@ class ReportController extends Controller
 
         $reports = collect();
 
+        $pendingCount = 0;
         $approvedCount = 0;
         $rejectedCount = 0;
 
         if ($request->filled('report_type')) {
 
             $query = $this->filterReports($request);
+
+            $pendingCount = (clone $query)
+                ->where('status', 'pending')
+                ->count();
 
             $approvedCount = (clone $query)
                 ->where('status', 'approved')
@@ -45,6 +50,7 @@ class ReportController extends Controller
             compact(
                 'buildings',
                 'reports',
+                'pendingCount',
                 'approvedCount',
                 'rejectedCount'
             )
@@ -53,8 +59,7 @@ class ReportController extends Controller
 
     private function filterReports(Request $request)
     {
-        $query = Borrowing::with('building')
-            ->whereIn('status', ['approved', 'rejected']);
+        $query = Borrowing::with('building');
 
         switch ($request->report_type) {
 
@@ -170,6 +175,7 @@ class ReportController extends Controller
         }
 
         $statusText = match ($request->status) {
+            'pending'  => 'Menunggu',
             'approved' => 'Disetujui',
             'rejected' => 'Ditolak',
             default => null,

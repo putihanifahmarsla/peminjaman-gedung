@@ -54,8 +54,8 @@ class Borrowing extends Model
         return $this->hasMany(BuildingSchedule::class);
     }
 
-    public function recommendationLogs(): HasMany
+    public function recommendationSessions()
     {
-        return $this->hasMany(RecommendationLog::class);
+        return $this->hasMany(RecommendationSession::class);
     }
 }

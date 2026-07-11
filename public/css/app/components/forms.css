@@ -1,0 +1,34 @@
+.form-control,
+.form-select {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    min-height: 52px;
+    padding: .75rem 1rem;
+    transition: .3s;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #fdba74;
+    box-shadow: 0 0 0 .2rem rgba(217,119,6,.12);
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: .55rem;
+}
+
+.file-upload-wrapper {
+    border: 2px dashed #cbd5e1;
+    border-radius: 20px;
+    background: #fff;
+    padding: 40px;
+    text-align: center;
+    transition: .3s;
+}
+
+.file-upload-wrapper:hover {
+    border-color: var(--primary);
+    background: #fffaf3;
+}

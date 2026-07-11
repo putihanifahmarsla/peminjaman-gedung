@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Jobs\SendBorrowingSubmittedNotification;
 use App\Mail\BorrowingSubmittedMail;
 use App\Models\BlockedEmail;
 use App\Models\Borrowing;
@@ -39,30 +40,8 @@ class BorrowingController extends Controller
             'end_date' => 'required|date|after_or_equal:start_date',
             'start_time' => 'required|date_format:H:i',
             'end_time' => 'required|date_format:H:i|after:start_time',
-            'g-recaptcha-response' => 'required',
+            // 'g-recaptcha-response' => 'required',
         ]);
-
-        // Email diblokir
-        if (BlockedEmail::where('email', $validated['email'])->exists()) {
-
-            return response()->json([
-                'success' => false,
-                'message' => 'Email Anda telah diblokir sehingga tidak dapat mengajukan peminjaman.'
-            ], 403);
-        }
-
-        // Masih memiliki pengajuan pending
-        $pending = Borrowing::where('email', $validated['email'])
-            ->where('status', 'pending')
-            ->exists();
-
-        if ($pending) {
-
-            return response()->json([
-                'success' => false,
-                'message' => 'Anda masih memiliki pengajuan yang sedang diproses. Silakan tunggu hingga pengajuan sebelumnya disetujui atau ditolak.'
-            ], 422);
-        }
 
         // Durasi peminjaman minimal 1 jam
         $startTime = Carbon::parse($validated['start_time']);
@@ -92,20 +71,20 @@ class BorrowingController extends Controller
         }
 
         // Verifikasi reCAPTCHA
-        $captchaResponse = Http::asForm()->post(
-            'https://www.google.com/recaptcha/api/siteverify',
-            [
-                'secret' => config('recaptcha.secret_key'),
-                'response' => $request->input('g-recaptcha-response'),
-            ]
-        );
+        // $captchaResponse = Http::asForm()->post(
+        //     'https://www.google.com/recaptcha/api/siteverify',
+        //     [
+        //         'secret' => config('recaptcha.secret_key'),
+        //         'response' => $request->input('g-recaptcha-response'),
+        //     ]
+        // );
 
-        if (! ($captchaResponse->json('success') ?? false)) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Verifikasi reCAPTCHA gagal. Silakan coba lagi.',
-            ], 422);
-        }
+        // if (! ($captchaResponse->json('success') ?? false)) {
+        //     return response()->json([
+        //         'success' => false,
+        //         'message' => 'Verifikasi reCAPTCHA gagal. Silakan coba lagi.',
+        //     ], 422);
+        // }
 
         // HC7 - Pengajuan minimal H-3
         if (!$this->cspService->isPreRequisiteValid($validated['start_date'])) {
@@ -135,6 +114,9 @@ class BorrowingController extends Controller
                     'room_type' => $building->room_type,
                     'capacity' => $building->capacity,
                     'priority_score' => $building->priority_score ?? 0,
+                    'images' => $building->images->map(function ($img) {
+                        return $img->image;
+                    })->values(),
                 ];
             })->values()
         ]);
@@ -277,16 +259,23 @@ class BorrowingController extends Controller
         ]);
 
         $this->cspService->getRecommendations(
+
             $validated,
-            $borrowing->id
+
+            $borrowing->id,
+
+            true
+
         );
 
         $borrowing->load('building');
 
-        Mail::to($borrowing->email)
-            ->queue(
-                new BorrowingSubmittedMail($borrowing)
-            );
+        SendBorrowingSubmittedNotification::dispatch($borrowing);
+
+        // Mail::to($borrowing->email)
+        //     ->queue(
+        //         new BorrowingSubmittedMail($borrowing)
+        //     );
 
         return response()->json([
             'success' => true,
