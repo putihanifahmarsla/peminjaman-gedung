@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Storage;
 
 class BuildingController extends Controller
 {
+    // Menampilkan daftar gedung
     public function index(Request $request)
     {
         $query = Building::with([
@@ -34,6 +35,7 @@ class BuildingController extends Controller
         return view('admin.buildings.index', compact('buildings', 'facilities'));
     }
 
+    // Menampilkan detail gedung
     public function show(Building $building)
     {
         $building->load('facilities', 'images');
@@ -47,6 +49,7 @@ class BuildingController extends Controller
         return view('admin.buildings.show', compact('building', 'schedules'));
     }
 
+    // Menambahkan gedung
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -88,6 +91,7 @@ class BuildingController extends Controller
         return response()->json(['success' => true, 'message' => 'Gedung berhasil ditambahkan']);
     }
 
+    // Mengubah gedung
     public function update(Request $request, Building $building)
     {
         $validated = $request->validate([
@@ -137,12 +141,14 @@ class BuildingController extends Controller
         return response()->json(['success' => true, 'message' => 'Gedung berhasil diupdate']);
     }
 
+    // Menghapus gedung
     public function destroy(Building $building)
     {
         if ($building->image) {
             Storage::disk('public')->delete($building->image);
         }
         $building->delete();
+
         return response()->json(['success' => true, 'message' => 'Gedung berhasil dihapus']);
     }
 }

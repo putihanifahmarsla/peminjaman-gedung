@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Models\Borrowing;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -13,13 +14,14 @@ class BorrowingSubmittedMail extends Mailable implements ShouldQueue
 {
     use Queueable, SerializesModels;
 
-    public $borrowing;
+    public Borrowing $borrowing;
 
-    public function __construct($borrowing)
+    public function __construct(Borrowing $borrowing)
     {
         $this->borrowing = $borrowing;
     }
 
+    // Menentukan subjek email pengajuan peminjaman
     public function envelope(): Envelope
     {
         return new Envelope(
@@ -27,6 +29,7 @@ class BorrowingSubmittedMail extends Mailable implements ShouldQueue
         );
     }
 
+    // Menentukan konten email pengajuan peminjaman
     public function content(): Content
     {
         return new Content(

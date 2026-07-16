@@ -125,96 +125,96 @@
                 </div>
 
 
-                    <div class="row g-4">
-                        <div class="col-lg-6">
-                            <div class="detail-card">
-                                <h5 class="detail-title">
-                                    Detail Pengajuan
-                                </h5>
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="detail-card">
+                            <h5 class="detail-title">
+                                Detail Pengajuan
+                            </h5>
 
-                                <div class="detail-list">
-                                    <div class="detail-item">
-                                        <span>Kode Pengajuan</span>
-                                        <strong id="res-code"></strong>
-                                    </div>
-
-                                    <div class="detail-item">
-                                        <span>Jenis Kegiatan</span>
-                                        <strong id="res-event"></strong>
-                                    </div>
-
-                                    <div class="detail-item">
-                                        <span>Lokasi</span>
-                                        <strong id="res-location"></strong>
-                                    </div>
-
-                                    <div class="detail-item">
-                                        <span>Ruangan</span>
-                                        <strong id="res-room"></strong>
-                                    </div>
-
-                                    <div class="detail-item">
-                                        <span>Tanggal & Waktu</span>
-                                        <strong id="res-datetime"></strong>
-                                    </div>
-
+                            <div class="detail-list">
+                                <div class="detail-item">
+                                    <span>Kode Pengajuan</span>
+                                    <strong id="res-code"></strong>
                                 </div>
-                            </div>
-                        </div>
 
-                        <div class="col-lg-6">
-                            <div class="detail-card">
-                                <h5 class="detail-title">
-                                    Informasi Pemohon
-                                </h5>
-
-                                <div class="detail-list">
-                                    <div class="detail-item">
-                                        <span>Nama</span>
-                                        <strong id="res-name"></strong>
-                                    </div>
-
-                                    <div class="detail-item">
-                                        <span>Email</span>
-                                        <strong id="res-email"></strong>
-                                    </div>
-
-                                    <div class="detail-item">
-                                        <span>Jenis Peminjam</span>
-                                        <strong id="res-type"></strong>
-                                    </div>
-
-                                    <div class="detail-item">
-                                        <span>Jumlah Peserta</span>
-                                        <strong id="res-participants"></strong>
-                                    </div>
-
-                                    <div class="detail-item">
-                                        <span>Tanggal Pengajuan</span>
-                                        <strong id="res-submit-date"></strong>
-                                    </div>
-
+                                <div class="detail-item">
+                                    <span>Jenis Kegiatan</span>
+                                    <strong id="res-event"></strong>
                                 </div>
+
+                                <div class="detail-item">
+                                    <span>Lokasi</span>
+                                    <strong id="res-location"></strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span>Ruangan</span>
+                                    <strong id="res-room"></strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span>Tanggal & Waktu</span>
+                                    <strong id="res-datetime"></strong>
+                                </div>
+
                             </div>
                         </div>
                     </div>
 
-                    <div class="information-box mt-4" id="res-note-box">
-                        <h6 id="res-note-title">
-                            Catatan Pengelola
-                        </h6>
-                        <p id="res-note" class="mb-0"></p>
+                    <div class="col-lg-6">
+                        <div class="detail-card">
+                            <h5 class="detail-title">
+                                Informasi Pemohon
+                            </h5>
+
+                            <div class="detail-list">
+                                <div class="detail-item">
+                                    <span>Nama</span>
+                                    <strong id="res-name"></strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span>Email</span>
+                                    <strong id="res-email"></strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span>Jenis Peminjam</span>
+                                    <strong id="res-type"></strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span>Jumlah Peserta</span>
+                                    <strong id="res-participants"></strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span>Tanggal Pengajuan</span>
+                                    <strong id="res-submit-date"></strong>
+                                </div>
+
+                            </div>
+                        </div>
                     </div>
+                </div>
+
+                <div class="information-box mt-4" id="res-note-box">
+                    <h6 id="res-note-title">
+                        Catatan Pengelola
+                    </h6>
+                    <p id="res-note" class="mb-0"></p>
                 </div>
             </div>
         </div>
-    @endsection
+    </div>
+@endsection
 
-    @push('scripts')
-        <script>
-            window.searchStatusUrl =
-                "{{ route('user.borrow.status.search') }}";
-        </script>
+@push('scripts')
+    <script>
+        window.searchStatusUrl =
+            "{{ route('user.borrow.status.search') }}";
+    </script>
 
-        <script src="{{ asset('js/user/status/search.js') }}"></script>
-    @endpush
+    <script src="{{ asset('js/user/status/search.js') }}"></script>
+@endpush

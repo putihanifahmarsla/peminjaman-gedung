@@ -2,18 +2,19 @@
 
 namespace Tests\Feature;
 
-use App\Models\User;
-use App\Models\Building;
 use App\Models\Borrowing;
+use App\Models\Building;
 use App\Models\BuildingSchedule;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class BorrowingApprovalTest extends TestCase
 {
     use RefreshDatabase;
 
-
+    #[Test]
     protected function adminLogin()
     {
         $admin = User::factory()->create();

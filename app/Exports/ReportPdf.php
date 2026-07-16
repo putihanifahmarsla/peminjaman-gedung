@@ -4,11 +4,13 @@ namespace App\Exports;
 
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 
 class ReportPdf
 {
-    public static function generate($borrowings, $reportType, $buildingName, $statusText)
+    // Generate PDF report
+    public static function generate(Collection $borrowings, string $reportType, ?string $buildingName, ?string $statusText)
     {
         return Pdf::loadView(
             'admin.reports.pdf',

@@ -2,11 +2,13 @@
 
 namespace App\Services;
 
+use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 
 class FonnteService
 {
-    public function send($phone, $message)
+    // Mengirim pesan WhatsApp melalui API Fonnte.
+    public function send(string $phone, string $message): Response
     {
         return Http::withHeaders([
             'Authorization' => config('fonnte.token'),
@@ -16,10 +18,8 @@ class FonnteService
         ]);
     }
 
-    /**
-     * Format nomor menjadi format internasional (62xxxx)
-     */
-    private function formatPhone($phone)
+    // Mengubah format nomor telepon.
+    private function formatPhone(string $phone): string
     {
         $phone = preg_replace('/[^0-9]/', '', $phone);
 

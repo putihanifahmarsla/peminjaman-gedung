@@ -117,5 +117,5 @@
 @push('scripts')
     <script src="{{ asset('js/admin/borrowings/borrowing-detail.js') }}"></script>
     <script src="{{ asset('js/admin/borrowings/borrowing-status.js') }}"></script>
-    <script src="{{ asset('js/admin/borrowings/blocked-email.js') }}"></script>
+    <script src="{{ asset('js/admin/borrowings/borrowing-email.js') }}"></script>
 @endpush

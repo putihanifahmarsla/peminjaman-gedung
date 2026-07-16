@@ -5,18 +5,15 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Jobs\SendBorrowingApprovedNotification;
 use App\Jobs\SendBorrowingRejectedNotification;
-use App\Mail\BorrowingApprovedMail;
-use App\Mail\BorrowingRejectedMail;
 use App\Models\BlockedEmail;
 use App\Models\Borrowing;
 use App\Models\BuildingSchedule;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Mail;
 
 class BorrowingController extends Controller
 {
+    // Menampilkan daftar peminjaman
     public function index(Request $request)
     {
         $query = Borrowing::with('building')->orderBy('created_at', 'desc');
@@ -40,32 +37,8 @@ class BorrowingController extends Controller
         return view('admin.borrowings.index', compact('borrowings'));
     }
 
-    public function print(Request $request)
-    {
-        $query = Borrowing::with('building')
-            ->whereIn('status', ['approved', 'rejected'])
-            ->orderBy('created_at', 'desc');
-
-        if ($request->has('search') && $request->search != '') {
-            $search = $request->search;
-            $query->where(function ($q) use ($search) {
-                $q->where('borrowing_name', 'like', "%{$search}%")
-                    ->orWhereHas('building', function ($q2) use ($search) {
-                        $q2->where('building_name', 'like', "%{$search}%");
-                    });
-            });
-        }
-
-        if ($request->has('status') && $request->status != '') {
-            $query->where('status', $request->status);
-        }
-
-        $borrowings = $query->get();
-
-        return view('admin.borrowings.print', compact('borrowings'));
-    }
-
-    public function show($id)
+    // Menampilkan detail peminjaman
+    public function show(int $id)
     {
         $borrowing = Borrowing::with('building')->findOrFail($id);
 
@@ -103,6 +76,7 @@ class BorrowingController extends Controller
                     'room_type' => $borrowing->building->room_type ?? '-',
                     'location' => $borrowing->building->location ?? '-',
                 ],
+
                 'is_blocked' => BlockedEmail::where(
                     'email',
                     $borrowing->email
@@ -111,7 +85,8 @@ class BorrowingController extends Controller
         ]);
     }
 
-    public function updateStatus(Request $request, $id)
+    // Mengubah status peminjaman
+    public function updateStatus(Request $request, int $id)
     {
         $request->validate([
             'status' => 'required|in:approved,rejected',
@@ -206,6 +181,7 @@ class BorrowingController extends Controller
         ]);
     }
 
+    // Menampilkan kalender peminjaman
     public function calendarEvents()
     {
         $schedules = BuildingSchedule::with([

@@ -74,7 +74,7 @@ body {
 
 .report-table th {
     border: 1px solid #000;
-    background: #E6E6E6;
+    background: #e6e6e6;
     text-align: center;
     font-weight: bold;
     padding: 6px;
@@ -111,7 +111,6 @@ body {
 ====================================================== */
 
 @media print {
-
     body {
         margin: 0;
         padding: 0;

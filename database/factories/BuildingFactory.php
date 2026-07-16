@@ -22,4 +22,25 @@ class BuildingFactory extends Factory
             'status' => 'active',
         ];
     }
+
+    public function classroom()
+    {
+        return $this->state(fn() => [
+            'room_type' => 'kelas'
+        ]);
+    }
+
+    public function meetingRoom()
+    {
+        return $this->state(fn() => [
+            'room_type' => 'aula'
+        ]);
+    }
+
+    public function inactive()
+    {
+        return $this->state(fn() => [
+            'status' => 'inactive'
+        ]);
+    }
 }

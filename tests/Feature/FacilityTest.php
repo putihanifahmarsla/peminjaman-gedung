@@ -5,12 +5,12 @@ namespace Tests\Feature;
 use App\Models\Facility;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class FacilityTest extends TestCase
 {
     use RefreshDatabase;
-
 
     protected function adminLogin()
     {
@@ -21,21 +21,16 @@ class FacilityTest extends TestCase
         return $admin;
     }
 
-
-    /**
-     * Admin dapat melihat daftar fasilitas
-     */
+    #[Test]
     public function test_admin_dapat_melihat_daftar_fasilitas()
     {
         $this->adminLogin();
 
         Facility::factory()->count(3)->create();
 
-
         $response = $this->get(
             route('admin.facilities.index')
         );
-
 
         $response->assertStatus(200);
 
@@ -43,19 +38,13 @@ class FacilityTest extends TestCase
             'admin.facilities.index'
         );
 
-
         $response->assertViewHas('facilities');
     }
 
-
-
-    /**
-     * Admin dapat menambahkan fasilitas
-     */
+    #[Test]
     public function test_admin_dapat_menambahkan_fasilitas()
     {
         $this->adminLogin();
-
 
         $response = $this->postJson(
             route('admin.facilities.store'),
@@ -64,14 +53,11 @@ class FacilityTest extends TestCase
             ]
         );
 
-
         $response->assertStatus(200);
-
 
         $response->assertJson([
             'success' => true
         ]);
-
 
         $this->assertDatabaseHas(
             'facilities',
@@ -81,22 +67,14 @@ class FacilityTest extends TestCase
         );
     }
 
-
-
-
-    /**
-     * Admin dapat mengubah fasilitas
-     */
+    #[Test]
     public function test_admin_dapat_mengubah_fasilitas()
     {
         $this->adminLogin();
 
-
         $facility = Facility::factory()->create([
             'name' => 'LCD Lama'
         ]);
-
-
 
         $response = $this->putJson(
             route(
@@ -108,34 +86,22 @@ class FacilityTest extends TestCase
             ]
         );
 
-
-
         $response->assertStatus(200);
-
-
 
         $this->assertDatabaseHas(
             'facilities',
             [
-                'name'=>'LCD Baru'
+                'name' => 'LCD Baru'
             ]
         );
     }
 
-
-
-
-    /**
-     * Admin dapat menghapus fasilitas
-     */
+    #[Test]
     public function test_admin_dapat_menghapus_fasilitas()
     {
         $this->adminLogin();
 
-
         $facility = Facility::factory()->create();
-
-
 
         $response = $this->deleteJson(
             route(
@@ -144,18 +110,13 @@ class FacilityTest extends TestCase
             )
         );
 
-
-
         $response->assertStatus(200);
-
-
 
         $this->assertSoftDeleted(
             'facilities',
             [
-                'id'=>$facility->id
+                'id' => $facility->id
             ]
         );
     }
-
 }

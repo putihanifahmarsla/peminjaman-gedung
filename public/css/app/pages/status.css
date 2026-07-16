@@ -228,153 +228,149 @@
 TIMELINE
 ======================================================*/
 
-.status-timeline{
-    display:flex;
-    align-items:center;
-    gap:28px;
-    margin:42px 0 38px;
+.status-timeline {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin: 42px 0 38px;
 }
 
-.timeline-item{
-    flex:1;
-    display:flex;
-    align-items:center;
-    gap:18px;
-    opacity:.45;
-    transition:.35s ease;
+.timeline-item {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    opacity: 0.45;
+    transition: 0.35s ease;
 }
 
-.timeline-item.active{
-    opacity:1;
+.timeline-item.active {
+    opacity: 1;
 }
 
-.timeline-circle{
-    width:66px;
-    height:66px;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    flex-shrink:0;
-
-    background:#E2E8F0;
-    color:#94A3B8;
-
-    font-size:24px;
-    transition:.35s ease;
+.timeline-circle {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #e2e8f0;
+    color: #94a3b8;
+    font-size: 24px;
+    transition: 0.35s ease;
 }
 
-.timeline-content{
-    display:flex;
-    flex-direction:column;
-    gap:4px;
+.timeline-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
 }
 
-.timeline-content h6{
-    margin:0;
-    font-size:1.15rem;
-    font-weight:700;
-    color:#0F172A;
+.timeline-content h6 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0f172a;
 }
 
-.timeline-content small{
-    color:#64748B;
-    font-size:.95rem;
-    line-height:1.7;
+.timeline-content small {
+    color: #64748b;
+    font-size: 0.95rem;
+    line-height: 1.7;
 }
 
-.timeline-line{
-    flex:1;
-    height:4px;
-    min-width:80px;
-    background:#E5E7EB;
-    border-radius:999px;
-    transition:.35s ease;
+.timeline-line {
+    flex: 1;
+    height: 4px;
+    min-width: 80px;
+    background: #e5e7eb;
+    border-radius: 999px;
+    transition: 0.35s ease;
 }
 
 /* ==========================
    ACTIVE
 ========================== */
 
-.timeline-item.active .timeline-circle{
-    background:#16A34A;
-    color:#fff;
-    box-shadow:0 0 0 6px rgba(22,163,74,.10);
+.timeline-item.active .timeline-circle {
+    background: #16a34a;
+    color: #fff;
+    box-shadow: 0 0 0 6px rgba(22, 163, 74, 0.1);
 }
 
-.timeline-line.active{
-    background:#16A34A;
+.timeline-line.active {
+    background: #16a34a;
 }
 
 /* ==========================
    APPROVED
 ========================== */
 
-.timeline-item.approved .timeline-circle{
-    background:#16A34A;
-    color:#fff;
-    box-shadow:0 0 0 6px rgba(22,163,74,.10);
+.timeline-item.approved .timeline-circle {
+    background: #16a34a;
+    color: #fff;
+    box-shadow: 0 0 0 6px rgba(22, 163, 74, 0.1);
 }
 
 /* ==========================
    REJECTED
 ========================== */
 
-.timeline-item.rejected .timeline-circle{
-    background:#DC2626;
-    color:#fff;
-    box-shadow:0 0 0 6px rgba(220,38,38,.10);
+.timeline-item.rejected .timeline-circle {
+    background: #dc2626;
+    color: #fff;
+    box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.1);
 }
 
 /* ==========================
    PENDING
 ========================== */
 
-.timeline-item.pending .timeline-circle{
-    background:#FFF7ED;
-    color:#D97706;
-    border:2px solid #FCD34D;
-    box-shadow:0 0 0 6px rgba(245,158,11,.08);
+.timeline-item.pending .timeline-circle {
+    background: #fff7ed;
+    color: #d97706;
+    border: 2px solid #fcd34d;
+    box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.08);
 }
 
-.timeline-item.active.pending .timeline-circle{
-    background:#FFF7ED;
-    color:#D97706;
-    border:2px solid #FCD34D;
+.timeline-item.active.pending .timeline-circle {
+    background: #fff7ed;
+    color: #d97706;
+    border: 2px solid #fcd34d;
 }
 
-.timeline-item.active.approved .timeline-circle{
-    background:#16A34A;
-    color:#fff;
+.timeline-item.active.approved .timeline-circle {
+    background: #16a34a;
+    color: #fff;
 }
 
-.timeline-item.active.rejected .timeline-circle{
-    background:#DC2626;
-    color:#fff;
+.timeline-item.active.rejected .timeline-circle {
+    background: #dc2626;
+    color: #fff;
 }
 
 /*======================================================
 RESPONSIVE
 ======================================================*/
 
-@media(max-width:992px){
-
-    .status-timeline{
-        flex-direction:column;
-        align-items:flex-start;
-        gap:18px;
+@media (max-width: 992px) {
+    .status-timeline {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
     }
 
-    .timeline-line{
-        width:4px;
-        height:45px;
-        margin-left:31px;
+    .timeline-line {
+        width: 4px;
+        height: 45px;
+        margin-left: 31px;
     }
 
-    .timeline-item{
-        width:100%;
+    .timeline-item {
+        width: 100%;
     }
-
 }
 
 /* ======================================================

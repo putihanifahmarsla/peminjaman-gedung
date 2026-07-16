@@ -13,6 +13,7 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class ReportController extends Controller
 {
+    // Menampilkan daftar laporan
     public function index(Request $request)
     {
         $buildings = Building::orderBy('building_name')->get();
@@ -57,10 +58,12 @@ class ReportController extends Controller
         );
     }
 
+    // Filter laporan
     private function filterReports(Request $request)
     {
         $query = Borrowing::with('building');
 
+        // Filter Tipe Laporan
         switch ($request->report_type) {
 
             case 'daily':
@@ -189,6 +192,7 @@ class ReportController extends Controller
         )->download('laporan-peminjaman-gedung.pdf');
     }
 
+    // Export Excel
     public function exportExcel(Request $request)
     {
         $reports = $this->filterReports($request)

@@ -2,19 +2,21 @@
 
 namespace App\Mail;
 
+use App\Models\Borrowing;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 
 class BorrowingApprovedMail extends Mailable
 {
-    public $borrowing;
+    public Borrowing $borrowing;
 
-    public function __construct($borrowing)
+    public function __construct(Borrowing $borrowing)
     {
         $this->borrowing = $borrowing;
     }
 
+    // Menentukan subjek email persetujuan peminjaman
     public function envelope(): Envelope
     {
         return new Envelope(
@@ -22,6 +24,7 @@ class BorrowingApprovedMail extends Mailable
         );
     }
 
+    // Menentukan konten email persetujuan peminjaman
     public function content(): Content
     {
         return new Content(

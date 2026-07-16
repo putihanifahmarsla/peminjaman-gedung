@@ -18,6 +18,7 @@ class SendBorrowingSubmittedNotification implements ShouldQueue
         public Borrowing $borrowing
     ) {}
 
+    // Menangani pengiriman notifikasi pengajuan peminjaman
     public function handle(FonnteService $fonnte): void
     {
         // Email

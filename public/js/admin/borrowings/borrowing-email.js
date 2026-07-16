@@ -1,87 +1,65 @@
-const blockBtn =
-document.getElementById("btnBlockEmail");
+const blockBtn = document.getElementById("btnBlockEmail");
 
-blockBtn.addEventListener("click",function(){
+blockBtn.addEventListener("click", function () {
+    const email = document.getElementById("v-email").textContent.trim();
 
-    const email =
-        document.getElementById("v-email")
-        .textContent
-        .trim();
+    if (
+        !confirm(
+            `Apakah Anda yakin ingin memblokir email ini?
 
-    if(!confirm(
-`Apakah Anda yakin ingin memblokir email ini?
-
-Pengguna tidak akan dapat mengajukan peminjaman gedung sampai blokir dibuka kembali.`
-    )){
+Pengguna tidak akan dapat mengajukan peminjaman gedung sampai blokir dibuka kembali.`,
+        )
+    ) {
         return;
     }
 
-    blockBtn.disabled=true;
+    blockBtn.disabled = true;
 
-    blockBtn.innerHTML=
-    `<span class="spinner-border spinner-border-sm me-2"></span>Memblokir...`;
+    blockBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Memblokir...`;
 
-    fetch("/admin/blocked-emails",{
+    fetch("/admin/blocked-emails", {
+        method: "POST",
 
-        method:"POST",
+        headers: {
+            "Content-Type": "application/json",
 
-        headers:{
+            Accept: "application/json",
 
-            "Content-Type":"application/json",
-
-            "Accept":"application/json",
-
-            "X-CSRF-TOKEN":
-            document.querySelector('meta[name="csrf-token"]').content
-
+            "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]')
+                .content,
         },
 
-        body:JSON.stringify({
+        body: JSON.stringify({
+            email: email,
 
-            email:email,
+            reason: "Diblokir oleh pengelola",
+        }),
+    })
+        .then(async (res) => {
+            const data = await res.json();
 
-            reason:"Diblokir oleh pengelola"
+            if (!res.ok) {
+                throw data;
+            }
 
+            return data;
         })
 
-    })
+        .then(() => {
+            blockBtn.className = "btn btn-secondary px-4";
 
-    .then(async res=>{
+            blockBtn.innerHTML =
+                '<i class="fa-solid fa-check me-2"></i>Email Sudah Diblokir';
+        })
 
-        const data=await res.json();
+        .catch((err) => {
+            alert(err.message);
 
-        if(!res.ok){
+            blockBtn.disabled = false;
 
-            throw data;
+            blockBtn.className = "btn btn-outline-danger px-4";
 
-        }
-
-        return data;
-
-    })
-
-    .then(()=>{
-
-        blockBtn.className=
-        "btn btn-secondary px-4";
-
-        blockBtn.innerHTML=
-        '<i class="fa-solid fa-check me-2"></i>Email Sudah Diblokir';
-
-    })
-
-    .catch(err=>{
-
-        alert(err.message);
-
-        blockBtn.disabled=false;
-
-        blockBtn.className=
-        "btn btn-outline-danger px-4";
-
-        blockBtn.innerHTML=
-        '<i class="fa-solid fa-ban me-2"></i>Blokir Email';
-
-    });
-
+            blockBtn.innerHTML =
+                '<i class="fa-solid fa-ban me-2"></i>Blokir Email';
+        });
 });

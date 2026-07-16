@@ -4,10 +4,10 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use App\Jobs\SendBorrowingSubmittedNotification;
-use App\Mail\BorrowingSubmittedMail;
+// use App\Mail\BorrowingSubmittedMail;
 use App\Models\BlockedEmail;
 use App\Models\Borrowing;
-use App\Services\CspService;
+use App\Services\CSP\CspService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
@@ -22,14 +22,13 @@ class BorrowingController extends Controller
         $this->cspService = $cspService;
     }
 
+    // Menampilkan halaman pengajuan peminjaman
     public function create()
     {
         return view('user.borrow.create');
     }
 
-    /**
-     * Mendapatkan rekomendasi gedung berdasarkan CSP
-     */
+    // Mendapatkan rekomendasi gedung berdasarkan input pengguna
     public function getRecommendation(Request $request)
     {
         $validated = $request->validate([
@@ -40,7 +39,6 @@ class BorrowingController extends Controller
             'end_date' => 'required|date|after_or_equal:start_date',
             'start_time' => 'required|date_format:H:i',
             'end_time' => 'required|date_format:H:i|after:start_time',
-            // 'g-recaptcha-response' => 'required',
         ]);
 
         // Durasi peminjaman minimal 1 jam
@@ -70,22 +68,6 @@ class BorrowingController extends Controller
             ], 422);
         }
 
-        // Verifikasi reCAPTCHA
-        // $captchaResponse = Http::asForm()->post(
-        //     'https://www.google.com/recaptcha/api/siteverify',
-        //     [
-        //         'secret' => config('recaptcha.secret_key'),
-        //         'response' => $request->input('g-recaptcha-response'),
-        //     ]
-        // );
-
-        // if (! ($captchaResponse->json('success') ?? false)) {
-        //     return response()->json([
-        //         'success' => false,
-        //         'message' => 'Verifikasi reCAPTCHA gagal. Silakan coba lagi.',
-        //     ], 422);
-        // }
-
         // HC7 - Pengajuan minimal H-3
         if (!$this->cspService->isPreRequisiteValid($validated['start_date'])) {
             return response()->json([
@@ -103,6 +85,8 @@ class BorrowingController extends Controller
             ], 422);
         }
 
+        // Mengurutkan rekomendasi berdasarkan skor prioritas
+        $recommendations = $recommendations->sortByDesc('priority_score');
         return response()->json([
             'success' => true,
             'message' => 'Rekomendasi gedung berhasil ditemukan.',
@@ -122,9 +106,7 @@ class BorrowingController extends Controller
         ]);
     }
 
-    /**
-     * Menyimpan pengajuan peminjaman
-     */
+    // Menambahkan peminjaman
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -144,6 +126,22 @@ class BorrowingController extends Controller
             'document' => 'required|file|mimes:pdf|max:2048',
             'g-recaptcha-response' => 'required',
         ]);
+
+        // Verifikasi reCAPTCHA
+        $captchaResponse = Http::asForm()->post(
+            'https://www.google.com/recaptcha/api/siteverify',
+            [
+                'secret'   => config('recaptcha.secret_key'),
+                'response' => $request->input('g-recaptcha-response'),
+            ]
+        );
+
+        if (! ($captchaResponse->json('success') ?? false)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Verifikasi reCAPTCHA gagal. Silakan coba lagi.',
+            ], 422);
+        }
 
         // Email diblokir
         if (BlockedEmail::where('email', $validated['email'])->exists()) {
@@ -194,7 +192,7 @@ class BorrowingController extends Controller
             ], 422);
         }
 
-        // Verifikasi reCAPTCHA
+        // HC7 - Pengajuan minimal H-3
         if (!$this->cspService->isPreRequisiteValid($validated['start_date'])) {
             return response()->json([
                 'success' => false,
@@ -259,23 +257,14 @@ class BorrowingController extends Controller
         ]);
 
         $this->cspService->getRecommendations(
-
             $validated,
-
             $borrowing->id,
-
             true
-
         );
 
         $borrowing->load('building');
 
         SendBorrowingSubmittedNotification::dispatch($borrowing);
-
-        // Mail::to($borrowing->email)
-        //     ->queue(
-        //         new BorrowingSubmittedMail($borrowing)
-        //     );
 
         return response()->json([
             'success' => true,
@@ -284,17 +273,13 @@ class BorrowingController extends Controller
         ]);
     }
 
-    /**
-     * Halaman cek status
-     */
+    // Cek status peminjaman
     public function statusPage()
     {
         return view('user.borrow.status');
     }
 
-    /**
-     * Cek status peminjaman berdasarkan kode
-     */
+    // Cek status peminjaman berdasarkan kode
     public function checkStatus(Request $request)
     {
         $keyword = trim($request->input('keyword'));

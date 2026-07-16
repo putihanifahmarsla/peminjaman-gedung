@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", function () {
-
     const canvas = document.getElementById("monthlyBorrowingsChart");
 
     if (!canvas) return;
@@ -27,50 +26,49 @@ document.addEventListener("DOMContentLoaded", function () {
                 "Sep",
                 "Okt",
                 "Nov",
-                "Des"
+                "Des",
             ],
 
-            datasets: [{
-                label: "Total Peminjaman",
+            datasets: [
+                {
+                    label: "Total Peminjaman",
 
-                data: window.chartData,
+                    data: window.chartData,
 
-                borderColor: "#459b86",
+                    borderColor: "#459b86",
 
-                borderWidth: 3,
+                    borderWidth: 3,
 
-                backgroundColor: gradient,
+                    backgroundColor: gradient,
 
-                fill: true,
+                    fill: true,
 
-                tension: 0.4,
+                    tension: 0.4,
 
-                pointBackgroundColor: "#459b86",
+                    pointBackgroundColor: "#459b86",
 
-                pointHoverRadius: 7,
+                    pointHoverRadius: 7,
 
-                pointHoverBackgroundColor: "#fff",
+                    pointHoverBackgroundColor: "#fff",
 
-                pointHoverBorderColor: "#459b86",
+                    pointHoverBorderColor: "#459b86",
 
-                pointHoverBorderWidth: 3
-            }]
+                    pointHoverBorderWidth: 3,
+                },
+            ],
         },
 
         options: {
-
             responsive: true,
 
             maintainAspectRatio: false,
 
             plugins: {
-
                 legend: {
-                    display: false
+                    display: false,
                 },
 
                 tooltip: {
-
                     mode: "index",
 
                     intersect: false,
@@ -87,38 +85,34 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     borderWidth: 1,
 
-                    usePointStyle: true
-                }
+                    usePointStyle: true,
+                },
             },
 
             scales: {
-
                 y: {
-
                     beginAtZero: true,
 
                     ticks: {
                         color: "#64748b",
-                        stepSize: 1
+                        stepSize: 1,
                     },
 
                     grid: {
-                        color: "#f1f5f9"
-                    }
+                        color: "#f1f5f9",
+                    },
                 },
 
                 x: {
-
                     ticks: {
-                        color: "#64748b"
+                        color: "#64748b",
                     },
 
                     grid: {
-                        display: false
-                    }
-                }
-            }
-        }
+                        display: false,
+                    },
+                },
+            },
+        },
     });
-
 });

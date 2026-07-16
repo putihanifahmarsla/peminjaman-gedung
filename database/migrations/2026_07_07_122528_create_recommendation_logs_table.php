@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('recommendation_logs', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('borrowing_id')->constrained('borrowings')->cascadeOnDelete();
+            $table->foreignId('recommendation_session_id')->constrained('recommendation_sessions')->cascadeOnDelete();
             $table->foreignId('building_id')->constrained('buildings')->cascadeOnDelete();
 
             $table->integer('step')->nullable();
@@ -25,6 +25,9 @@ return new class extends Migration
 
             $table->string('reason_code')->nullable();
             $table->string('recommendation_reason')->nullable();
+            $table->integer('priority_score')->nullable();
+            $table->integer('capacity_gap')->nullable();
+            $table->integer('ranking')->nullable();
 
             $table->timestamps();
         });

@@ -16,7 +16,6 @@ Route::get('/informasi-gedung', [HomeController::class, 'buildings'])->name('bui
 
 // User Routes
 Route::prefix('user')->name('user.')->group(function () {
-    // Informasi Gedung
 
     // Peminjaman
     Route::get('/borrow', [UserBorrowingController::class, 'create'])->name('borrow.create');
@@ -77,4 +76,3 @@ Route::prefix('admin')
         Route::post('/blocked-emails', [BlockedEmailController::class, 'store'])->name('blocked-emails.store');
         Route::delete('/blocked-emails/{blockedEmail}', [BlockedEmailController::class, 'destroy'])->name('blocked-emails.destroy');
     });
-

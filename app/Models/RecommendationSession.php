@@ -26,17 +26,11 @@ class RecommendationSession extends Model
         'solution_found' => 'boolean',
     ];
 
-    /**
-     * Relasi ke Borrowing
-     */
     public function borrowing()
     {
         return $this->belongsTo(Borrowing::class);
     }
 
-    /**
-     * Relasi ke Recommendation Log
-     */
     public function logs()
     {
         return $this->hasMany(

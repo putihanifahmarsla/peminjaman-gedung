@@ -17,11 +17,11 @@ class BorrowingFactory extends Factory
 
         return [
             'building_id' => Building::factory(),
-            'borrowing_code' => 'BRW-' . strtoupper($this->faker->unique()->lexify('?????')),
+            'borrowing_code' => 'PMJ-' . strtoupper($this->faker->unique()->lexify('?????')),
             'borrowing_name' => $this->faker->sentence(3),
             'email' => $this->faker->email(),
             'phone_number' => $this->faker->phoneNumber(),
-            'borrowing_type' => $this->faker->randomElement(['Internal', 'Eksternal']),
+            'borrowing_type' => $this->faker->randomElement(['MAHASISWA', 'DOSEN', 'UMUM']),
             'identity_number' => $this->faker->numerify('################'),
             'institution' => $this->faker->company(),
             'event_type' => $this->faker->word(),

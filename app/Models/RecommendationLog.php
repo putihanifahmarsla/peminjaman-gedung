@@ -12,7 +12,6 @@ class RecommendationLog extends Model
 
     protected $fillable = [
         'recommendation_session_id',
-        'borrowing_id',
         'building_id',
         'step',
         'constraint_result',

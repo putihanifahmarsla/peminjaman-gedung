@@ -69,89 +69,82 @@ $(document).ready(function () {
 
                 let status = data.status.toLowerCase();
                 let badgeClass = "";
-let iconClass = "";
-let title = "";
-let description = "";
+                let iconClass = "";
+                let title = "";
+                let description = "";
 
-// Reset Timeline
-$("#step-submitted").removeClass("active");
-$("#step-review").removeClass("active approved rejected pending");
-$("#line-1").removeClass("active");
+                // Reset Timeline
+                $("#step-submitted").removeClass("active");
+                $("#step-review").removeClass(
+                    "active approved rejected pending",
+                );
+                $("#line-1").removeClass("active");
 
-// Step pertama selalu aktif
-$("#step-submitted").addClass("active");
+                // Step pertama selalu aktif
+                $("#step-submitted").addClass("active");
 
-if (status === "pending") {
+                if (status === "pending") {
+                    badgeClass = "status-pending";
+                    iconClass = "fa-solid fa-clock";
+                    title = "MENUNGGU";
 
-    badgeClass = "status-pending";
-    iconClass = "fa-solid fa-clock";
-    title = "MENUNGGU";
+                    description =
+                        "Pengajuan Anda sedang diproses oleh pengelola. Silakan menunggu hingga proses verifikasi selesai.";
 
-    description =
-        "Pengajuan Anda sedang diproses oleh pengelola. Silakan menunggu hingga proses verifikasi selesai.";
+                    $("#step-review").addClass("active pending");
 
-    $("#step-review")
-        .addClass("active pending");
+                    $("#step-review i")
+                        .removeClass()
+                        .addClass("fa-solid fa-hourglass-half");
 
-    $("#step-review i")
-        .removeClass()
-        .addClass("fa-solid fa-hourglass-half");
+                    $("#step-review h6").text("Verifikasi Pengelola");
 
-    $("#step-review h6").text("Verifikasi Pengelola");
+                    $("#step-review small").text(
+                        "Pengajuan sedang diperiksa oleh pengelola.",
+                    );
+                } else if (status === "approved") {
+                    badgeClass = "status-approved";
+                    iconClass = "fa-solid fa-circle-check";
+                    title = "DISETUJUI";
 
-    $("#step-review small").text(
-        "Pengajuan sedang diperiksa oleh pengelola."
-    );
+                    description =
+                        "Pengajuan telah disetujui. Silakan menggunakan gedung sesuai jadwal yang telah ditetapkan.";
 
-} else if (status === "approved") {
+                    $("#line-1").addClass("active");
 
-    badgeClass = "status-approved";
-    iconClass = "fa-solid fa-circle-check";
-    title = "DISETUJUI";
+                    $("#step-review").addClass("active approved");
 
-    description =
-        "Pengajuan telah disetujui. Silakan menggunakan gedung sesuai jadwal yang telah ditetapkan.";
+                    $("#step-review i")
+                        .removeClass()
+                        .addClass("fa-solid fa-circle-check");
 
-    $("#line-1").addClass("active");
+                    $("#step-review h6").text("Disetujui");
 
-    $("#step-review")
-        .addClass("active approved");
+                    $("#step-review small").text(
+                        "Pengajuan telah disetujui oleh pengelola.",
+                    );
+                } else {
+                    badgeClass = "status-rejected";
+                    iconClass = "fa-solid fa-circle-xmark";
+                    title = "DITOLAK";
 
-    $("#step-review i")
-        .removeClass()
-        .addClass("fa-solid fa-circle-check");
+                    description =
+                        "Pengajuan tidak dapat diproses. Silakan membaca catatan dari pengelola.";
 
-    $("#step-review h6").text("Disetujui");
+                    $("#line-1").addClass("active");
 
-    $("#step-review small").text(
-        "Pengajuan telah disetujui oleh pengelola."
-    );
+                    $("#step-review").addClass("active rejected");
 
-} else {
+                    $("#step-review i")
+                        .removeClass()
+                        .addClass("fa-solid fa-circle-xmark");
 
-    badgeClass = "status-rejected";
-    iconClass = "fa-solid fa-circle-xmark";
-    title = "DITOLAK";
+                    $("#step-review h6").text("Ditolak");
 
-    description =
-        "Pengajuan tidak dapat diproses. Silakan membaca catatan dari pengelola.";
-
-    $("#line-1").addClass("active");
-
-    $("#step-review")
-        .addClass("active rejected");
-
-    $("#step-review i")
-        .removeClass()
-        .addClass("fa-solid fa-circle-xmark");
-
-    $("#step-review h6").text("Ditolak");
-
-    $("#step-review small").text(
-        "Pengajuan ditolak oleh pengelola."
-    );
-
-}
+                    $("#step-review small").text(
+                        "Pengajuan ditolak oleh pengelola.",
+                    );
+                }
 
                 $("#res-badge")
                     .removeClass(

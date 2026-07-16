@@ -1,52 +1,40 @@
 function openEditModal(data) {
-
     deletedImages = [];
 
-    $('#editBuildingForm')[0].reset();
+    $("#editBuildingForm")[0].reset();
 
-    $('#edit_b_id').val(data.id);
+    $("#edit_b_id").val(data.id);
 
-    let form = $('#editBuildingForm');
+    let form = $("#editBuildingForm");
 
-    form.find('.b_name').val(data.building_name);
-    form.find('.b_loc').val(data.location);
-    form.find('.b_type').val(data.room_type);
-    form.find('.b_cap').val(data.capacity);
+    form.find(".b_name").val(data.building_name);
+    form.find(".b_loc").val(data.location);
+    form.find(".b_type").val(data.room_type);
+    form.find(".b_cap").val(data.capacity);
 
     form.find('input[name="latitude"]').val(data.latitude);
     form.find('input[name="longitude"]').val(data.longitude);
 
     form.find('textarea[name="description"]').val(data.description);
 
-    form.find('.b_status[value="' + data.status + '"]')
-        .prop('checked', true);
+    form.find('.b_status[value="' + data.status + '"]').prop("checked", true);
 
-    form.find('input[name="facilities[]"]')
-        .prop('checked', false);
+    form.find('input[name="facilities[]"]').prop("checked", false);
 
     if (data.facilities) {
-
-        let ids = data.facilities.map(f => f.id);
+        let ids = data.facilities.map((f) => f.id);
 
         form.find('input[name="facilities[]"]').each(function () {
-
-            $(this).prop(
-                'checked',
-                ids.includes(parseInt($(this).val()))
-            );
-
+            $(this).prop("checked", ids.includes(parseInt($(this).val())));
         });
-
     }
 
-    let oldImages = form.find('.old-images');
+    let oldImages = form.find(".old-images");
 
     oldImages.empty();
 
     if (data.images) {
-
         data.images.forEach(function (img) {
-
             oldImages.append(`
                 <div class="position-relative image-item">
 
@@ -73,45 +61,39 @@ function openEditModal(data) {
 
                 </div>
             `);
-
         });
-
     }
 
-    $('#editBuildingModal').modal('show');
-
+    $("#editBuildingModal").modal("show");
 }
 
 $(function () {
-
-    $('#editBuildingForm').submit(function (e) {
-
+    $("#editBuildingForm").submit(function (e) {
         e.preventDefault();
 
-        let id = $('#edit_b_id').val();
+        let id = $("#edit_b_id").val();
 
         let formData = new FormData(this);
 
         deletedImages.forEach(function (id) {
-
-            formData.append('delete_images[]', id);
-
+            formData.append("delete_images[]", id);
         });
 
-        formData.append('_method', 'PUT');
+        formData.append("_method", "PUT");
 
-        let btn = $('#btnSaveEdit');
+        let btn = $("#btnSaveEdit");
 
         let originalText = btn.text();
 
-        btn.html('<i class="fa-solid fa-spinner fa-spin"></i>')
-            .prop('disabled', true);
+        btn.html('<i class="fa-solid fa-spinner fa-spin"></i>').prop(
+            "disabled",
+            true,
+        );
 
         $.ajax({
-
             url: `${window.buildingBaseUrl}/${id}`,
 
-            type: 'POST',
+            type: "POST",
 
             data: formData,
 
@@ -120,29 +102,19 @@ $(function () {
             contentType: false,
 
             success: function (res) {
-
                 if (res.success) {
-
                     location.reload();
-
                 }
-
             },
 
             error: function (xhr) {
-
                 alert(
-                    'Terjadi kesalahan : ' +
-                    (xhr.responseJSON?.message || 'Server Error')
+                    "Terjadi kesalahan : " +
+                        (xhr.responseJSON?.message || "Server Error"),
                 );
 
-                btn.html(originalText)
-                    .prop('disabled', false);
-
-            }
-
+                btn.html(originalText).prop("disabled", false);
+            },
         });
-
     });
-
 });

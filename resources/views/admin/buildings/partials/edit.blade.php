@@ -25,7 +25,7 @@
     <script>
         window.buildingBaseUrl = "{{ url('/admin/buildings') }}";
     </script>
-    
+
     <script src="{{ asset('js/admin/buildings/images.js') }}"></script>
 
     <script src="{{ asset('js/admin/buildings/edit.js') }}"></script>

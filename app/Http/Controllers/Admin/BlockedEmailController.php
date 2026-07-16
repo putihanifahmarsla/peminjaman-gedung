@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 
 class BlockedEmailController extends Controller
 {
+    // Menampilkan daftar email yang diblokir
     public function index()
     {
         $blockedEmails = BlockedEmail::latest()->paginate(10);
@@ -18,6 +19,7 @@ class BlockedEmailController extends Controller
         );
     }
 
+    // Menambahkan email yang diblokir
     public function store(Request $request)
     {
         $request->validate([
@@ -36,6 +38,7 @@ class BlockedEmailController extends Controller
         ]);
     }
 
+    // Menghapus email yang diblokir
     public function destroy(BlockedEmail $blockedEmail)
     {
         $blockedEmail->delete();

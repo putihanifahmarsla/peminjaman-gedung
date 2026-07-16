@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
+    // Menampilkan halaman dashboard
     public function index()
     {
         $currentYear = Carbon::now()->year;

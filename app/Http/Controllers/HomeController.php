@@ -7,11 +7,13 @@ use Carbon\Carbon;
 
 class HomeController extends Controller
 {
+    // Menampilkan halaman utama pengguna
     public function index()
     {
         return view('user.home.index');
     }
 
+    // Menampilkan daftar gedung yang tersedia
     public function buildings()
     {
         // Mengambil gedung berserta fasilitas dan jadwal yang masih aktif

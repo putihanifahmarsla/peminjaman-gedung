@@ -39,11 +39,11 @@
 </div>
 
 @push('styles')
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.css">
-<link rel="stylesheet" href="{{ asset('css/admin/pages/calendar.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.css">
+    <link rel="stylesheet" href="{{ asset('css/admin/pages/calendar.css') }}">
 @endpush
 
 @push('scripts')
-<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.js"></script>
-<script src="{{ asset('js/admin/borrowings/calendar.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.js"></script>
+    <script src="{{ asset('js/admin/borrowings/calendar.js') }}"></script>
 @endpush

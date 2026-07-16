@@ -6,8 +6,8 @@
     background: white;
     overflow: hidden;
     box-shadow:
-        0 2px 6px rgba(15,23,42,.04),
-        0 10px 25px rgba(15,23,42,.05);
+        0 2px 6px rgba(15, 23, 42, 0.04),
+        0 10px 25px rgba(15, 23, 42, 0.05);
 }
 
 .card-header {
@@ -26,7 +26,7 @@
     border-radius: 999px;
     padding: 7px 14px;
     font-weight: 600;
-    font-size: .78rem;
+    font-size: 0.78rem;
 }
 
 .badge-time {

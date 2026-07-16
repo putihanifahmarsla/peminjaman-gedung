@@ -1,26 +1,15 @@
-document
-    .getElementById('start_time')
-    ?.addEventListener('change', function () {
+document.getElementById("start_time")?.addEventListener("change", function () {
+    const startHour = parseInt(this.value.split(":")[0]);
 
-        const startHour =
-            parseInt(this.value.split(':')[0]);
+    const endSelect = document.getElementById("end_time");
 
-        const endSelect =
-            document.getElementById('end_time');
+    Array.from(endSelect.options).forEach((option) => {
+        if (!option.value) return;
 
-        Array.from(endSelect.options)
-            .forEach(option => {
+        const endHour = parseInt(option.value.split(":")[0]);
 
-                if (!option.value) return;
-
-                const endHour =
-                    parseInt(
-                        option.value.split(':')[0]
-                    );
-
-                option.hidden =
-                    endHour <= startHour;
-            });
-
-        endSelect.value = '';
+        option.hidden = endHour <= startHour;
     });
+
+    endSelect.value = "";
+});

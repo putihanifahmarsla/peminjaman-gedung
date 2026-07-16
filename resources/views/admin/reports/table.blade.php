@@ -1,8 +1,8 @@
 <div class="table-responsive">
 
-        <table class="table table-hover align-middle">
+    <table class="table table-hover align-middle">
 
-            <thead>
+        <thead>
             <tr>
                 <th>No</th>
                 <th>Kode</th>

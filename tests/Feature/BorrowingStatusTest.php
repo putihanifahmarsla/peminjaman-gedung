@@ -5,13 +5,14 @@ namespace Tests\Feature;
 use App\Models\Borrowing;
 use App\Models\Building;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class BorrowingStatusTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[Test]
     public function pengguna_dapat_melihat_status_peminjaman()
     {
         $building = Building::factory()->create();
@@ -54,7 +55,7 @@ class BorrowingStatusTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function kode_peminjaman_yang_tidak_ada_akan_ditolak()
     {
         $response = $this->postJson(
@@ -71,7 +72,7 @@ class BorrowingStatusTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function kode_peminjaman_tidak_boleh_kosong()
     {
         $response = $this->postJson(

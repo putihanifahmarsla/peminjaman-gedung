@@ -1,41 +1,32 @@
 function renderRecommendations(buildings) {
-
-    let container = $('#recommendation-results');
+    let container = $("#recommendation-results");
 
     container.empty();
 
     if (buildings.length === 0) {
-
-        $('#step-2-container')
-            .addClass('d-none');
+        $("#step-2-container").addClass("d-none");
 
         alert(
-            'Mohon Maaf, Tidak ada gedung yang memenuhi syarat (Jadwal bentrok atau kapasitas kurang).'
+            "Mohon Maaf, Tidak ada gedung yang memenuhi syarat (Jadwal bentrok atau kapasitas kurang).",
         );
 
         return;
     }
 
-    $('#rec-count')
-        .text(buildings.length);
+    $("#rec-count").text(buildings.length);
 
     buildings.forEach(function (b, index) {
-
         let borderBottom =
-            index !== buildings.length - 1
-                ? 'border-bottom'
-                : '';
+            index !== buildings.length - 1 ? "border-bottom" : "";
 
-        let imgHtml = '';
+        let imgHtml = "";
 
         if (b.images && b.images.length > 0) {
-
-            let slides = '';
+            let slides = "";
 
             b.images.forEach(function (img, index) {
-
                 slides += `
-                    <div class="carousel-item ${index === 0 ? 'active' : ''}">
+                    <div class="carousel-item ${index === 0 ? "active" : ""}">
                         <img
                             src="/storage/${img}"
                             class="d-block w-100 rounded"
@@ -53,7 +44,9 @@ function renderRecommendations(buildings) {
                         ${slides}
                     </div>
 
-                    ${b.images.length > 1 ? `
+                    ${
+                        b.images.length > 1
+                            ? `
                         <button
                             class="carousel-control-prev"
                             type="button"
@@ -73,12 +66,12 @@ function renderRecommendations(buildings) {
                             <span class="carousel-control-next-icon"></span>
 
                         </button>
-                    ` : ''}
+                    `
+                            : ""
+                    }
                 </div>
             `;
-
         } else {
-
             imgHtml = `
                 <div
                     class="bg-light rounded d-flex align-items-center justify-content-center text-muted"
@@ -154,12 +147,21 @@ function renderRecommendations(buildings) {
 
                     <button
                         type="button"
-                        class="btn btn-primary px-4 py-2 submit-btn"
-                        onclick="submitSelection(${b.id}, this)">
+                        class="btn btn-primary btn-open-confirmation"
+                        data-id="${b.id}"
+                        data-name="${b.building_name}"
+                        data-location="${b.location}"
+                        data-capacity="${b.capacity}"
+                        data-status="${b.status}"
+                        data-image="${
+                            b.images && b.images.length
+                                ? "/storage/" + b.images[0]
+                                : ""
+                        }">
 
                         Ajukan Peminjaman
 
-                        <i class="fa-solid fa-arrow-right ms-1"></i>
+                        <i class="fa-solid fa-arrow-right ms-2"></i>
 
                     </button>
 

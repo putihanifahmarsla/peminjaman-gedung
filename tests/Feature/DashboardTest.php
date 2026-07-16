@@ -6,13 +6,14 @@ use App\Models\Borrowing;
 use App\Models\Building;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class DashboardTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[Test]
     public function admin_dapat_membuka_dashboard()
     {
         $admin = User::factory()->create();
@@ -33,7 +34,7 @@ class DashboardTest extends TestCase
             ->assertViewHas('currentYear');
     }
 
-    /** @test */
+    #[Test]
     public function dashboard_menampilkan_statistik_peminjaman_dengan_benar()
     {
         $admin = User::factory()->create();

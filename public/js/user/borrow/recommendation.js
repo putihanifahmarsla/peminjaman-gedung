@@ -6,18 +6,6 @@ $(function () {
             return;
         }
 
-        // const recaptchaToken =
-        //     grecaptcha.getResponse();
-
-        // if (recaptchaToken === '') {
-
-        //     alert(
-        //         'Silakan centang reCAPTCHA terlebih dahulu.'
-        //     );
-
-        //     return;
-        // }
-
         let btn = $(this);
 
         let originalText = btn.html();
@@ -40,8 +28,6 @@ $(function () {
             start_time: $("#start_time").val(),
 
             end_time: $("#end_time").val(),
-
-            // "g-recaptcha-response": recaptchaToken,
         };
 
         $.ajax({

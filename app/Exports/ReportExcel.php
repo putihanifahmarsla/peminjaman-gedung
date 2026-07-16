@@ -8,13 +8,16 @@ use Maatwebsite\Excel\Concerns\WithHeadings;
 
 class ReportExcel implements FromCollection, WithHeadings
 {
-    protected $reports;
+    // Data yang akan diexport ke Excel
+    protected Collection $reports;
 
+    // Menerima data laporan dari controller
     public function __construct(Collection $reports)
     {
         $this->reports = $reports;
     }
 
+    // Mengubah data menjadi array
     public function collection()
     {
         return $this->reports->map(function ($item) {

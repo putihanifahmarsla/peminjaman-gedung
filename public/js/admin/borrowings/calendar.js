@@ -1,11 +1,9 @@
 document.addEventListener("DOMContentLoaded", function () {
-
     const calendarEl = document.getElementById("calendar");
 
     if (!calendarEl) return;
 
     const calendar = new FullCalendar.Calendar(calendarEl, {
-
         locale: "id",
 
         initialView: "dayGridMonth",
@@ -17,16 +15,15 @@ document.addEventListener("DOMContentLoaded", function () {
         headerToolbar: {
             left: "prev,next today",
             center: "title",
-            right: "dayGridMonth,timeGridWeek,timeGridDay"
+            right: "dayGridMonth,timeGridWeek,timeGridDay",
         },
 
         buttonText: {
             today: "Hari Ini",
             month: "Bulan",
             week: "Minggu",
-            day: "Hari"
-        }
-
+            day: "Hari",
+        },
     });
 
     const modal = document.getElementById("calendarModal");
@@ -35,5 +32,4 @@ document.addEventListener("DOMContentLoaded", function () {
         calendar.render();
         calendar.updateSize();
     });
-
 });
