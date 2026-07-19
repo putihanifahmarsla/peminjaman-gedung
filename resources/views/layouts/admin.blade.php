@@ -69,21 +69,29 @@
         </ul>
     </div>
 
+    <div id="sidebar-overlay"></div>
+
     <!-- Main Content -->
     <div id="content-wrapper" class="d-flex flex-column">
         <div class="top-navbar">
-            <div>
-                <h5 class="fw-bold mb-1 text-dark">
-                    @yield('page_title', 'Dashboard Admin')
-                </h5>
+            <div class="d-flex align-items-center">
+                <button class="btn d-lg-none me-3" id="sidebarToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h5 class="fw-bold mb-1 text-dark">
+                        @yield('page_title', 'Dashboard Admin')
+                    </h5>
 
-                <small class="text-muted">
-                    <a href="{{ route('admin.dashboard') }}" class="fw-medium text-decoration-none breadcrumb-link">
-                        Home
-                    </a>
-                    /
-                    @yield('breadcrumb', 'Dashboard')
-                </small>
+                    <small class="text-muted">
+                        <a href="{{ route('admin.dashboard') }}"
+                            class="fw-medium text-decoration-none breadcrumb-link">
+                            Home
+                        </a>
+                        /
+                        @yield('breadcrumb', 'Dashboard')
+                    </small>
+                </div>
             </div>
 
             <div class="d-flex align-items-center">

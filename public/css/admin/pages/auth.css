@@ -16,6 +16,10 @@ body {
     width: 100%;
 }
 
+.login-logo {
+    width: 150px;
+}
+
 .left-panel {
     background-color: #21643f;
     color: white;
@@ -58,4 +62,51 @@ body {
     background-color: #c2410c;
     border-color: #c2410c;
     color: white;
+}
+
+@media (max-width: 767px) {
+    body {
+        height: auto;
+        min-height: 100vh;
+        padding: 20px 0;
+    }
+
+    .login-card {
+        border-radius: 16px;
+    }
+
+    .left-panel {
+        padding: 22px;
+    }
+
+    .login-logo {
+        width: 72px;
+    }
+
+    .left-panel h2 {
+        font-size: 1.35rem;
+        margin-bottom: 8px !important;
+    }
+
+    .left-panel p {
+        font-size: 0.9rem !important;
+        line-height: 1.5;
+        margin-top: 6px;
+    }
+
+    .right-panel {
+        padding: 28px 24px;
+    }
+
+    .right-panel h3 {
+        font-size: 1.4rem;
+    }
+
+    .form-control {
+        font-size: 0.95rem;
+    }
+
+    .btn-orange {
+        font-size: 0.95rem;
+    }
 }

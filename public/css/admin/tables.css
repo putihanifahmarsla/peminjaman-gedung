@@ -1,5 +1,6 @@
 .table {
     margin-bottom: 0;
+    font-size: 0.85rem;
 }
 
 .table thead {
@@ -7,18 +8,20 @@
 }
 
 .table thead th {
-    font-size: 0.85rem;
+    font-size: 0.7rem;
     font-weight: 700;
     color: #475569;
     text-transform: uppercase;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.5px;
     border-bottom: 1px solid #e2e8f0;
-    padding: 16px 14px;
+    padding: 14px 12px;
     vertical-align: middle;
 }
 
 .table tbody td {
-    padding: 18px 14px;
+    font-size: 0.8rem;
+    color: #334155;
+    padding: 15px 12px;
     vertical-align: middle;
     border-color: #edf2f7;
 }

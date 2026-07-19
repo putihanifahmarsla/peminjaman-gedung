@@ -31,31 +31,27 @@
         </select>
     </div>
 
-    <div class="row">
+    <!-- Latitude -->
+    <div class="col-md-6">
 
-        <!-- Latitude -->
-        <div class="col-md-6">
+        <label class="form-label">
+            Latitude
+        </label>
 
-            <label class="form-label">
-                Latitude
-            </label>
+        <input type="text" name="latitude" class="form-control" value="{{ old('latitude') }}"
+            placeholder="-0.914852">
 
-            <input type="text" name="latitude" class="form-control" value="{{ old('latitude') }}"
-                placeholder="-0.914852">
+    </div>
 
-        </div>
+    <!-- Longitude -->
+    <div class="col-md-6">
 
-        <!-- Longitude -->
-        <div class="col-md-6">
+        <label class="form-label">
+            Longitude
+        </label>
 
-            <label class="form-label">
-                Longitude
-            </label>
-
-            <input type="text" name="longitude" class="form-control" value="{{ old('longitude') }}"
-                placeholder="100.466242">
-
-        </div>
+        <input type="text" name="longitude" class="form-control" value="{{ old('longitude') }}"
+            placeholder="100.466242">
 
     </div>
 

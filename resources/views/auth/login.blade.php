@@ -18,13 +18,13 @@
         <div class="row justify-content-center">
             <div class="col-12 col-lg-10">
                 <div class="login-card row g-0">
-                    <div class="col-md-6 left-panel d-none d-md-flex">
-                        <img src="{{ asset('assets/images/logo.png') }}" alt="Logo" style="width:150px;">
+                    <div class="col-12 col-md-6 left-panel">
+                        <img src="{{ asset('assets/images/logo.png') }}" alt="Logo" class="login-logo">
                         <h2 class="fw-bold mb-4" style="letter-spacing: 1px;">SIPEGE PNP</h2>
                         <p class="mb-0 fw-medium" style="font-size: 1.05rem; line-height: 1.6;">Sistem Informasi
                             Peminjaman Gedung<br>Politeknik Negeri Padang</p>
                     </div>
-                    <div class="col-md-6 right-panel">
+                    <div class="col-12 col-md-6 right-panel">
                         <div class="text-center">
                             <h3 class="fw-bold text-dark mb-2">Login Pengelola</h3>
                             <p class="text-muted small">

@@ -1,12 +1,20 @@
-/* GLOBAL */
+/* ======================================================
+   GLOBAL
+====================================================== */
+
 body {
     font-family: "Inter", sans-serif;
     background: #f8fafc;
-    overflow-x: hidden;
     color: #1e293b;
+    overflow-x: hidden;
+    font-size: 0.85rem;
+    line-height: 1.5;
 }
 
-/* SIDEBAR */
+/* ======================================================
+   SIDEBAR
+====================================================== */
+
 #sidebar {
     width: 260px;
     height: 100vh;
@@ -16,6 +24,7 @@ body {
     background: #276241;
     color: #fff;
     z-index: 1000;
+    transition: left 0.3s ease;
 }
 
 .sidebar-brand {
@@ -25,8 +34,13 @@ body {
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+.sidebar-brand img {
+    width: 60px;
+}
+
 .sidebar-brand h5 {
     margin: 0;
+    font-size: 1.05rem;
     font-weight: 700;
 }
 
@@ -43,30 +57,34 @@ body {
 .menu-link {
     display: flex;
     align-items: center;
-    padding: 14px 18px;
+    padding: 13px 18px;
     border-radius: 12px;
     color: rgba(255, 255, 255, 0.85);
     text-decoration: none;
     transition: 0.25s;
+    font-size: 0.85rem;
     font-weight: 500;
 }
 
 .menu-link i {
-    width: 24px;
-    margin-right: 14px;
+    width: 22px;
+    margin-right: 12px;
+    font-size: 0.85rem;
 }
 
 .menu-link:hover {
     background: rgba(255, 255, 255, 0.1);
-    color: white;
+    color: #fff;
 }
 
 .menu-link.active {
     background: #ea580c;
-    color: white;
+    color: #fff;
 }
 
-/* CONTENT */
+/* ======================================================
+   CONTENT
+====================================================== */
 
 #content-wrapper {
     margin-left: 260px;
@@ -76,20 +94,28 @@ body {
     flex-direction: column;
 }
 
-/* TOPBAR */
+/* ======================================================
+   TOPBAR
+====================================================== */
+
 .top-navbar {
-    height: 78px;
-    background: white;
+    height: 76px;
+    background: #fff;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 32px;
+    padding: 0 28px;
     border-bottom: 1px solid #e5e7eb;
 }
 
 .top-navbar h5 {
     margin-bottom: 4px;
+    font-size: 1.2rem;
     font-weight: 700;
+}
+
+.top-navbar small {
+    font-size: 0.78rem;
 }
 
 .breadcrumb-link {
@@ -101,14 +127,358 @@ body {
     color: #10b981;
 }
 
-/* PAGE */
+/* ======================================================
+   PAGE
+====================================================== */
+
 .page-content {
-    padding: 20px 32px 32px;
     flex: 1;
+    padding: 20px 28px 28px;
+    font-size: 0.85rem;
 }
 
-/* FOOTER */
+/* ======================================================
+   CARD
+====================================================== */
+
+.card {
+    border-radius: 12px;
+}
+
+.card-header {
+    font-size: 0.9rem;
+}
+
+.card-body {
+    font-size: 0.85rem;
+}
+
+.card-title,
+.card-header h5,
+.card-header h6 {
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+/* ======================================================
+   FORM
+====================================================== */
+
+.form-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    font-size: 0.85rem;
+}
+
+.form-text,
+small {
+    font-size: 0.75rem;
+}
+
+/* ======================================================
+   BUTTON
+====================================================== */
+
+.btn {
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+/* ======================================================
+   BADGE
+====================================================== */
+
+.badge {
+    font-size: 0.72rem;
+}
+
+/* ======================================================
+   FOOTER
+====================================================== */
+
 footer {
-    background: white;
+    background: #fff;
     border-top: 1px solid #e5e7eb;
+}
+
+footer small {
+    font-size: 0.78rem;
+}
+
+/* ======================================================
+   SIDEBAR OVERLAY
+====================================================== */
+
+#sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    z-index: 999;
+}
+
+#sidebar-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ======================================================
+   TABLET
+====================================================== */
+
+@media (max-width: 991.98px) {
+    #sidebar {
+        left: -260px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    #sidebar.show {
+        left: 0;
+    }
+
+    #content-wrapper {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .top-navbar {
+        height: 70px;
+        padding: 0 18px;
+    }
+
+    .page-content {
+        padding: 18px;
+    }
+
+    .card-body,
+    .card-header,
+    .card-footer {
+        padding: 18px !important;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 700px;
+    }
+}
+
+/* ======================================================
+   MOBILE
+====================================================== */
+
+@media (max-width: 767.98px) {
+    body {
+        font-size: 0.82rem;
+    }
+
+    .sidebar-brand {
+        padding: 15px 18px;
+    }
+
+    .sidebar-brand img {
+        width: 48px !important;
+        height: 48px !important;
+    }
+
+    .sidebar-brand h5 {
+        font-size: 0.95rem;
+    }
+
+    .sidebar-menu {
+        padding: 14px 10px;
+    }
+
+    .menu-link {
+        padding: 12px 15px;
+        font-size: 0.82rem;
+        border-radius: 10px;
+    }
+
+    .menu-link i {
+        width: 20px;
+        margin-right: 10px;
+        font-size: 0.82rem;
+    }
+
+    .top-navbar {
+        min-height: 70px;
+        height: auto;
+        padding: 14px 16px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .top-navbar h5 {
+        font-size: 1rem;
+        margin-bottom: 2px;
+    }
+
+    .top-navbar small {
+        font-size: 0.72rem;
+    }
+
+    .page-content {
+        padding: 15px;
+    }
+
+    .card-header,
+    .card-body,
+    .card-footer {
+        padding: 15px !important;
+    }
+
+    .btn {
+        font-size: 0.8rem;
+        padding: 0.45rem 0.85rem;
+    }
+
+    .form-label {
+        font-size: 0.8rem;
+    }
+
+    .form-control,
+    .form-select {
+        font-size: 0.82rem;
+    }
+
+    footer {
+        padding: 12px;
+    }
+
+    footer small {
+        font-size: 0.72rem;
+    }
+
+    table {
+        min-width: 650px;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    h3 {
+        font-size: 1.25rem;
+    }
+
+    h4 {
+        font-size: 1.1rem;
+    }
+
+    h5 {
+        font-size: 1rem;
+    }
+
+    h6 {
+        font-size: 0.9rem;
+    }
+}
+
+/* ======================================================
+   DASHBOARD
+====================================================== */
+
+.dashboard-stat-card {
+    height: 100%;
+}
+
+.dashboard-stat-card .card-body {
+    min-height: 170px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.dashboard-stat-card i {
+    font-size: 2rem;
+}
+
+.dashboard-stat-card h6 {
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.dashboard-stat-card h1 {
+    font-size: 2.3rem;
+    font-weight: 700;
+}
+
+.dashboard-chart {
+    height: 300px;
+}
+
+.dashboard-chart canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* ======================================================
+   DASHBOARD RESPONSIVE
+====================================================== */
+
+@media (max-width: 991.98px) {
+    .dashboard-stat-card .card-body {
+        min-height: 150px;
+        padding: 20px !important;
+    }
+
+    .dashboard-stat-card h1 {
+        font-size: 2rem;
+    }
+
+    .dashboard-chart {
+        height: 260px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .dashboard-stat-card {
+        border-radius: 12px;
+    }
+
+    .dashboard-stat-card .card-body {
+        min-height: 125px;
+        padding: 18px !important;
+    }
+
+    .dashboard-stat-card i {
+        font-size: 1.5rem !important;
+        margin-bottom: 0.75rem !important;
+    }
+
+    .dashboard-stat-card h6 {
+        font-size: 0.8rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .dashboard-stat-card h1 {
+        font-size: 1.8rem;
+    }
+
+    .dashboard-chart {
+        height: 220px;
+    }
+}
+
+/* ======================================================
+   DESKTOP LARGE
+====================================================== */
+
+@media (min-width: 1400px) {
+    .page-content {
+        padding: 24px 36px 36px;
+    }
 }
