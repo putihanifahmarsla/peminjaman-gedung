@@ -36,8 +36,11 @@
                             <!--  Gambar & Status -->
                             <div class="building-image">
                                 @if ($building->images->count())
-                                    <div id="carousel{{ $building->id }}" class="carousel slide h-100">
-                                        {{-- Indicator --}}
+<div id="carousel{{ $building->id }}"
+    class="carousel slide carousel-fade h-100"
+    data-bs-ride="carousel"
+    data-bs-interval="3000"
+    data-bs-pause="false">                                        {{-- Indicator --}}
                                         @if ($building->images->count() > 1)
                                             <div class="carousel-indicators">
                                                 @foreach ($building->images as $index => $image)

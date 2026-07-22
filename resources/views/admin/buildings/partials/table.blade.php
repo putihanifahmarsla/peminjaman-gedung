@@ -28,7 +28,7 @@
                         </td>
 
                         <td>
-                            {{ $b->location }}
+                            {{ $b->campusBuilding->name }}
                         </td>
 
                         <td>

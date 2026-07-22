@@ -1,118 +1,116 @@
 document.addEventListener("DOMContentLoaded", function () {
-    const canvas = document.getElementById("monthlyBorrowingsChart");
 
-    if (!canvas) return;
-
-    const ctx = canvas.getContext("2d");
-
-    const gradient = ctx.createLinearGradient(0, 0, 0, 300);
-
-    gradient.addColorStop(0, "rgba(69,155,134,0.4)");
-    gradient.addColorStop(1, "rgba(69,155,134,0)");
+    const ctx = document
+        .getElementById("buildingBorrowingChart")
+        .getContext("2d");
 
     new Chart(ctx, {
-        type: "line",
+
+        type: "bar",
 
         data: {
-            labels: [
-                "Jan",
-                "Feb",
-                "Mar",
-                "Apr",
-                "Mei",
-                "Jun",
-                "Jul",
-                "Agu",
-                "Sep",
-                "Okt",
-                "Nov",
-                "Des",
-            ],
 
-            datasets: [
-                {
-                    label: "Total Peminjaman",
+            labels: window.chartLabels,
 
-                    data: window.chartData,
+            datasets: [{
 
-                    borderColor: "#459b86",
+                data: window.chartValues,
 
-                    borderWidth: 3,
+                backgroundColor: [
 
-                    backgroundColor: gradient,
+                    "#2563eb",
+                    "#16a34a",
+                    "#f59e0b",
+                    "#ef4444",
+                    "#8b5cf6",
+                    "#06b6d4",
+                    "#ec4899",
+                    "#84cc16",
+                    "#f97316",
+                    "#14b8a6"
 
-                    fill: true,
+                ],
 
-                    tension: 0.4,
+                borderRadius: 10,
 
-                    pointBackgroundColor: "#459b86",
+                barThickness: 22
 
-                    pointHoverRadius: 7,
+            }]
 
-                    pointHoverBackgroundColor: "#fff",
-
-                    pointHoverBorderColor: "#459b86",
-
-                    pointHoverBorderWidth: 3,
-                },
-            ],
         },
 
         options: {
+
+            indexAxis: "y",
+
             responsive: true,
 
             maintainAspectRatio: false,
 
             plugins: {
+
                 legend: {
-                    display: false,
+                    display: false
                 },
 
                 tooltip: {
-                    mode: "index",
 
-                    intersect: false,
+                    callbacks: {
 
-                    padding: 12,
+                        label(context) {
 
-                    backgroundColor: "#1e293b",
+                            return context.raw + " kali digunakan";
 
-                    titleColor: "#fff",
+                        }
 
-                    bodyColor: "#cbd5e1",
+                    }
 
-                    borderColor: "#334155",
+                }
 
-                    borderWidth: 1,
-
-                    usePointStyle: true,
-                },
             },
 
             scales: {
-                y: {
+
+                x: {
+
                     beginAtZero: true,
 
                     ticks: {
-                        color: "#64748b",
-                        stepSize: 1,
-                    },
 
-                    grid: {
-                        color: "#f1f5f9",
-                    },
+                        precision: 0,
+
+                        stepSize: 1
+
+                    }
+
                 },
 
-                x: {
+                y: {
+
                     ticks: {
-                        color: "#64748b",
+
+                        font: {
+
+                            size: 12,
+
+                            weight: "600"
+
+                        }
+
                     },
 
                     grid: {
-                        display: false,
-                    },
-                },
-            },
-        },
+
+                        display: false
+
+                    }
+
+                }
+
+            }
+
+        }
+
     });
+
 });

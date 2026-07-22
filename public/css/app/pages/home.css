@@ -226,17 +226,27 @@
    PROCESS
 ====================================================== */
 
+.section-light {
+    background-color: #ffffff !important;  
+}
 .process-card {
-    background: #fff;
-    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
     border-radius: 20px;
     padding: 28px;
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+    height: 100%;
 }
 
 .process-card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-md);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: #fed7aa;
+}
+
+.process-card h4 {
+    color: var(--dark);
 }
 
 .process-header {
@@ -272,17 +282,6 @@
     padding-left: 38px;
 }
 
-/* .timeline::before {
-    content: "";
-    position: absolute;
-    left: 20px;
-    top: 0;
-    bottom: 0;
-    width: 3px;
-    background: #e5e7eb;
-    border-radius: 10px;
-} */
-
 .timeline-item {
     position: relative;
     display: flex;
@@ -303,42 +302,28 @@
     position: absolute;
     left: -38px;
     top: 2px;
-
     width: 36px;
     height: 36px;
-
     border-radius: 50%;
-
-    background: linear-gradient(135deg, #f59e0b, #d97706);
-
+    background: linear-gradient(135deg, #f59e0b, #d97706) !important;
     color: #fff;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     font-size: 0.95rem;
     font-weight: 700;
-
     border: 3px solid #fff;
-
     box-shadow: 0 5px 15px rgba(217, 119, 6, 0.25);
-
     z-index: 5;
 }
 
 .timeline-item h6 {
-    margin-bottom: 8px;
-    font-size: 1rem;
+    color: var(--dark);
     font-weight: 700;
-    color: #1f2937;
 }
 
 .timeline-item p {
-    margin: 0;
-    font-size: 0.9rem;
-    color: #6b7280;
-    line-height: 1.7;
+    color: var(--text);
 }
 
 /* ======================================================

@@ -9,7 +9,7 @@
                 </span>
 
                 <input type="text" name="search" value="{{ request('search') }}"
-                    class="form-control border-start-0 ps-0" placeholder="Cari peminjam / kegiatan">
+                    class="form-control border-start-0 ps-0" placeholder="Cari peminjam / ruangan">
             </div>
 
             <select name="status" class="form-select shadow-sm" style="width:150px;" onchange="this.form.submit()">

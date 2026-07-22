@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\CampusBuilding;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -14,6 +15,7 @@ class Building extends Model
     use SoftDeletes;
 
     protected $fillable = [
+        'campus_building_id',
         'building_name',
         'location',
         'latitude',
@@ -24,6 +26,11 @@ class Building extends Model
         'description',
         'status',
     ];
+
+    public function campusBuilding()
+    {
+        return $this->belongsTo(CampusBuilding::class);
+    }
 
     public function facilities(): BelongsToMany
     {

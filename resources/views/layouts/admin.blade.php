@@ -41,9 +41,15 @@
                 </a>
             </li>
             <li class="menu-item">
+                <a href="{{ route('admin.campus-buildings.index') }}"
+                    class="menu-link {{ request()->routeIs('admin.campus-buildings.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-building"></i> Gedung
+                </a>
+            </li>
+            <li class="menu-item">
                 <a href="{{ route('admin.buildings.index') }}"
                     class="menu-link {{ request()->routeIs('admin.buildings.*') ? 'active' : '' }}">
-                    <i class="fa-regular fa-building"></i> Gedung
+                    <i class="fa-regular fa-building"></i> Ruangan
                 </a>
             </li>
             <li class="menu-item">
@@ -107,6 +113,15 @@
                             </li>
 
                             <li>
+                                <a class="dropdown-item" href="#" data-bs-toggle="modal"
+                                    data-bs-target="#changePasswordModal">
+
+                                    <i class="fa-solid fa-key me-2"></i>
+                                    Ganti Password
+                                </a>
+                            </li>
+
+                            <li>
                                 <hr class="dropdown-divider">
                             </li>
 
@@ -135,13 +150,21 @@
             <small class="text-muted fw-medium">&copy; 2026 Sistem Peminjaman Gedung - Politeknik Negeri Padang</small>
         </footer>
     </div>
+    @include('admin.password.change-password-modal')
+
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ asset('js/admin.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        window.changePasswordUrl = "{{ route('admin.password.update') }}";
+    </script>
+
+    <script src="{{ asset('js/admin/passwords/change-password.js') }}"></script>
 
     @stack('scripts')
+
 </body>
 
 </html>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Borrowing;
+use App\Models\Building;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -48,19 +49,30 @@ class DashboardController extends Controller
             ->groupBy('buildings.id', 'buildings.building_name')
             ->get();
 
-        // Chart peminjaman per bulan (tahun berjalan)
-        $monthlyBorrowings = Borrowing::selectRaw('MONTH(start_date) as month, COUNT(*) as total')
-            ->whereYear('start_date', $currentYear)
-            ->groupBy('month')
-            ->orderBy('month')
-            ->pluck('total', 'month')
-            ->toArray();
+        // Statistik penggunaan gedung (tahun berjalan)
+        $chartData = Building::withCount([
+            'borrowings as total' => function ($query) use ($currentYear) {
+                $query->where('status', 'approved')
+                    ->whereYear('start_date', $currentYear);
+            }
+        ])
+            ->orderByDesc('total')
+            ->limit(10)
+            ->get();
 
-        $chartData = [];
+        $totalBuildings = Building::count();
 
-        for ($m = 1; $m <= 12; $m++) {
-            $chartData[] = $monthlyBorrowings[$m] ?? 0;
-        }
+        $usedBuildings = Building::withCount([
+            'borrowings as total' => function ($query) use ($currentYear) {
+                $query->where('status', 'approved')
+                    ->whereYear('start_date', $currentYear);
+            }
+        ])
+            ->get()
+            ->where('total', '>', 0)
+            ->count();
+
+        $unusedBuildings = $totalBuildings - $usedBuildings;
 
         return view(
             'admin.dashboard.index',
@@ -71,7 +83,10 @@ class DashboardController extends Controller
                 'rejected',
                 'reports',
                 'chartData',
-                'currentYear'
+                'currentYear',
+                'totalBuildings',
+                'usedBuildings',
+                'unusedBuildings'
             )
         );
     }

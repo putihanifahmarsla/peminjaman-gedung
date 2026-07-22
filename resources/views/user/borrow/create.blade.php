@@ -233,12 +233,6 @@
 
                     </div>
 
-                    {{-- <!-- reCAPTCHA -->
-                    <div class="d-flex justify-content-center mt-5">
-                        <div class="g-recaptcha" data-sitekey="{{ config('recaptcha.site_key') }}">
-                        </div>
-                    </div> --}}
-
                     <!-- Tombol -->
                     <div class="d-flex justify-content-center mt-5">
                         <button type="button" id="btn-get-recommendation" class="btn btn-primary px-4 py-2">

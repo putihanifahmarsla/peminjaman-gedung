@@ -3,9 +3,13 @@
 use App\Http\Controllers\Admin\BlockedEmailController;
 use App\Http\Controllers\Admin\BorrowingController;
 use App\Http\Controllers\Admin\BuildingController;
+use App\Http\Controllers\Admin\CampusBuildingController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FacilityController;
+use App\Http\Controllers\Admin\PasswordController;
 use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\User\BorrowingController as UserBorrowingController;
@@ -29,14 +33,45 @@ Route::prefix('user')->name('user.')->group(function () {
 
 // Login
 Route::middleware('guest')->group(function () {
+
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+
     Route::post('/login', [AuthController::class, 'login']);
+
+    Route::get('/forgot-password',
+        [ForgotPasswordController::class,'create'])
+        ->name('password.request');
+
+    Route::post('/forgot-password',
+        [ForgotPasswordController::class,'store'])
+        ->name('password.email');
+
+    Route::get('/reset-password/{token}',
+        [ResetPasswordController::class,'create'])
+        ->name('password.reset');
+
+    Route::post('/reset-password',
+        [ResetPasswordController::class,'store'])
+        ->name('password.store');
+
 });
 
 // Logout
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
+
+Route::middleware(['auth'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+
+        Route::put(
+            '/password',
+            [PasswordController::class, 'update']
+        )
+            ->name('password.update');
+    });
 
 // Admin Routes
 Route::prefix('admin')
@@ -51,6 +86,12 @@ Route::prefix('admin')
         Route::post('/facilities', [FacilityController::class, 'store'])->name('facilities.store');
         Route::put('/facilities/{facility}', [FacilityController::class, 'update'])->name('facilities.update');
         Route::delete('/facilities/{facility}', [FacilityController::class, 'destroy'])->name('facilities.destroy');
+
+        // Gedung CRUD
+        Route::get('/campus-buildings', [CampusBuildingController::class, 'index'])->name('campus-buildings.index');
+        Route::post('/campus-buildings', [CampusBuildingController::class, 'store'])->name('campus-buildings.store');
+        Route::put('/campus-buildings/{campusBuilding}', [CampusBuildingController::class, 'update'])->name('campus-buildings.update');
+        Route::delete('/campus-buildings/{campusBuilding}', [CampusBuildingController::class, 'destroy'])->name('campus-buildings.destroy');
 
         // Buildings CRUD
         Route::get('/buildings', [BuildingController::class, 'index'])->name('buildings.index');

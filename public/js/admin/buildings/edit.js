@@ -7,6 +7,7 @@ function openEditModal(data) {
 
     let form = $("#editBuildingForm");
 
+    form.find(".b_campusBuilding").val(data.campus_building_id);
     form.find(".b_name").val(data.building_name);
     form.find(".b_loc").val(data.location);
     form.find(".b_type").val(data.room_type);

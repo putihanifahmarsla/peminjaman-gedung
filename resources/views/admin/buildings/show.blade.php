@@ -1,9 +1,9 @@
 @extends('layouts.admin')
-@section('title', 'Detail Gedung - ' . $building->building_name)
+@section('title', 'Detail Ruangan - ' . $building->building_name)
 @section('page_title', 'Detail Ruangan')
 @section('breadcrumb')
     <a href="{{ route('admin.buildings.index') }}" class="fw-medium text-decoration-none breadcrumb-link">
-        Data Gedung
+        Data Ruangan
     </a> / Detail
 @endsection
 
@@ -20,8 +20,11 @@
             <div class="card border-0 shadow-sm rounded-0 overflow-hidden mb-4">
                 @if ($building->images->count())
 
-                    <div id="buildingCarousel" class="carousel slide" data-bs-ride="carousel">
-
+<div id="carousel{{ $building->id }}"
+    class="carousel slide carousel-fade h-100"
+    data-bs-ride="carousel"
+    data-bs-interval="3000"
+    data-bs-pause="false">
                         @if ($building->images->count() > 1)
 
                             <div class="carousel-indicators">

@@ -1,7 +1,7 @@
 @extends('layouts.admin')
-@section('title', 'Kelola Data Gedung')
-@section('page_title', 'Kelola Data Gedung')
-@section('breadcrumb', 'Data Gedung')
+@section('title', 'Kelola Data Ruangan')
+@section('page_title', 'Kelola Data Ruangan')
+@section('breadcrumb', 'Data Ruangan')
 
 @section('content')
     <div class="card border-0 shadow-sm">

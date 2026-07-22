@@ -1,0 +1,83 @@
+/* ==========================
+   Dashboard Statistic Card
+========================== */
+
+.dashboard-stat-card{
+    transition:.25s;
+}
+
+.dashboard-stat-card:hover{
+    transform:translateY(-3px);
+}
+
+.stat-body{
+    padding:18px 16px !important;
+    min-height:125px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.stat-icon{
+    font-size:1.6rem;
+    margin-bottom:.55rem;
+    opacity:.8;
+}
+
+.stat-title{
+    font-size:.82rem;
+    font-weight:600;
+    margin-bottom:.35rem;
+}
+
+.stat-number{
+    font-size:1.9rem;
+    font-weight:700;
+    margin:0;
+    line-height:1;
+}
+
+/* Tablet */
+
+@media (max-width:991px){
+
+    .stat-body{
+        min-height:115px;
+        padding:16px 14px !important;
+    }
+
+    .stat-icon{
+        font-size:1.4rem;
+    }
+
+    .stat-number{
+        font-size:1.6rem;
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width:767px){
+
+    .stat-body{
+        min-height:100px;
+        padding:14px 10px !important;
+    }
+
+    .stat-icon{
+        font-size:1.2rem;
+        margin-bottom:.4rem;
+    }
+
+    .stat-title{
+        font-size:.74rem;
+    }
+
+    .stat-number{
+        font-size:1.35rem;
+    }
+
+}

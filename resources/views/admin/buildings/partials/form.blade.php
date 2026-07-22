@@ -1,7 +1,7 @@
 <div class="row g-3">
 
     <!-- Nama Ruangan -->
-    <div class="col-12">
+    <div class="col-6">
         <label class="form-label fw-semibold small text-dark mb-2">
             Nama Ruangan
         </label>
@@ -10,23 +10,48 @@
             placeholder="Masukkan nama ruangan" required>
     </div>
 
-    <!-- Lokasi Gedung -->
-    <div class="col-12">
+    <!-- Nama Gedung -->
+    <div class="col-md-6">
         <label class="form-label fw-semibold small text-dark mb-2">
-            Lokasi Gedung
+            Nama Gedung
         </label>
 
-        <select class="form-select bg-light border b_loc" name="location" required>
+        <select class="form-select bg-light border" name="campus_building_id" required>
 
-            <option value="">Pilih lokasi gedung</option>
-            <option value="Gedung AC">Gedung AC</option>
-            <option value="Gedung C">Gedung C</option>
-            <option value="Gedung E">Gedung E</option>
-            <option value="Gedung F">Gedung F</option>
-            <option value="Gedung N">Gedung N</option>
-            <option value="Gedung X">Gedung X</option>
-            <option value="Gedung PKM">Gedung PKM</option>
-            <option value="Gedung SBSN">Gedung SBSN</option>
+            <option value="">-- Pilih Gedung --</option>
+
+            @foreach ($campusBuildings as $campusBuilding)
+                <option value="{{ $campusBuilding->id }}">
+                    {{ $campusBuilding->name }}
+                </option>
+            @endforeach
+        </select>
+    </div>
+
+
+
+    <!-- Kapasitas -->
+    <div class="col-md-6">
+        <label class="form-label fw-semibold small text-dark mb-2">
+            Kapasitas (Orang)
+        </label>
+
+        <input type="number" class="form-control bg-light border b_cap" name="capacity"
+            placeholder="Masukkan kapasitas" required>
+    </div>
+
+    <!-- Jenis Ruangan -->
+    <div class="col-md-6">
+        <label class="form-label fw-semibold small text-dark mb-2">
+            Jenis Ruangan
+        </label>
+
+        <select class="form-select bg-light border b_type" name="room_type" required>
+
+            <option value="">Pilih jenis ruangan</option>
+
+            <option value="Kelas">Kelas</option>
+            <option value="Aula">Aula</option>
 
         </select>
     </div>
@@ -53,32 +78,6 @@
         <input type="text" name="longitude" class="form-control" value="{{ old('longitude') }}"
             placeholder="100.466242">
 
-    </div>
-
-    <!-- Kapasitas -->
-    <div class="col-md-6">
-        <label class="form-label fw-semibold small text-dark mb-2">
-            Kapasitas (Orang)
-        </label>
-
-        <input type="number" class="form-control bg-light border b_cap" name="capacity"
-            placeholder="Masukkan kapasitas" required>
-    </div>
-
-    <!-- Jenis Ruangan -->
-    <div class="col-md-6">
-        <label class="form-label fw-semibold small text-dark mb-2">
-            Jenis Ruangan
-        </label>
-
-        <select class="form-select bg-light border b_type" name="room_type" required>
-
-            <option value="">Pilih jenis ruangan</option>
-
-            <option value="Kelas">Kelas</option>
-            <option value="Aula">Aula</option>
-
-        </select>
     </div>
 
     <!-- Status -->
@@ -144,12 +143,18 @@
     </div>
 
     <!-- Upload -->
+    <!-- Upload -->
     <div class="mb-3">
         <label class="form-label d-block fw-semibold small text-dark mb-2">
             Upload Foto Gedung
+            <span class="text-muted">(Maksimal 5 gambar)</span>
         </label>
 
-        <input id="images" type="file" name="images[]" class="form-control" multiple accept="image/*">
+        <input type="file" id="images" name="images[]" class="form-control" multiple accept="image/*">
+        <small class="text-muted">
+            Format: JPG, JPEG, PNG, WEBP, HEIC • Maksimal 2 MB per gambar
+        </small>
+
         <div class="old-images d-flex flex-wrap gap-3 mt-2"></div>
     </div>
 </div>
