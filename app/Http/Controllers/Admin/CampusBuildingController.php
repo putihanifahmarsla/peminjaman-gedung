@@ -11,7 +11,7 @@ class CampusBuildingController extends Controller
     // Menampilkan daftar gedung
     public function index(Request $request)
     {
-        $query = CampusBuilding::query();
+        $query = CampusBuilding::query()->orderBy('name', 'asc');
         if ($request->has('search')) {
             $query->where('name', 'like', "%{$request->search}%");
         }
@@ -36,13 +36,5 @@ class CampusBuildingController extends Controller
         $campusBuilding->update($request->only('name'));
 
         return response()->json(['success' => true, 'message' => 'Gedung berhasil diupdate']);
-    }
-
-    // Menghapus gedung
-    public function destroy(CampusBuilding $campusBuilding)
-    {
-        $campusBuilding->delete();
-
-        return response()->json(['success' => true, 'message' => 'Gedung berhasil dihapus']);
     }
 }

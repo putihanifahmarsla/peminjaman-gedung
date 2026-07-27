@@ -1,25 +1,40 @@
 function deleteFacility(id) {
-    if (
-        !confirm(
-            "Yakin ingin menghapus fasilitas ini? Data yang terhubung dengan gedung mungkin akan terpengaruh.",
-        )
-    ) {
-        return;
-    }
+    Swal.fire({
+        title: "Hapus Fasilitas?",
+        text: "Data yang terhubung dengan gedung mungkin akan terpengaruh.",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#dc3545",
+        cancelButtonColor: "#6c757d",
+        confirmButtonText: "Ya, Hapus",
+        cancelButtonText: "Batal",
+        reverseButtons: true,
+    }).then((result) => {
+        if (!result.isConfirmed) return;
 
-    $.ajax({
-        url: `/admin/facilities/${id}`,
+        $.ajax({
+            url: `/admin/facilities/${id}`,
+            type: "DELETE",
 
-        type: "DELETE",
+            success: function (res) {
+                if (res.success) {
+                    reloadWithToast("success", res.message);
+                }
+            },
 
-        success: function (res) {
-            if (res.success) {
-                window.location.reload();
-            }
-        },
+            error: function (xhr) {
+                btn.html(originalText).prop("disabled", false);
 
-        error: function () {
-            alert("Gagal menghapus fasilitas.");
-        },
+                let message = "Terjadi kesalahan pada sistem.";
+
+                if (xhr.status === 422 && xhr.responseJSON.errors) {
+                    message = Object.values(xhr.responseJSON.errors)[0][0];
+                } else if (xhr.responseJSON?.message) {
+                    message = xhr.responseJSON.message;
+                }
+
+                showToast("error", message);
+            },
+        });
     });
 }

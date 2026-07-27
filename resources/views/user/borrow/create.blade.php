@@ -33,8 +33,13 @@
                                 <label class="form-label">
                                     Nama Lengkap <span class="text-danger">*</span>
                                 </label>
+
                                 <input type="text" class="form-control" name="borrowing_name"
                                     placeholder="Tuliskan nama lengkap anda" required>
+
+                                <div class="invalid-feedback">
+                                    Nama lengkap wajib diisi.
+                                </div>
                             </div>
 
                             <div class="mb-3">
@@ -44,6 +49,11 @@
 
                                 <input type="email" class="form-control" name="email" placeholder="nama@gmail.com"
                                     required>
+
+                                <div class="invalid-feedback">
+                                    Masukkan alamat email yang valid.
+                                </div>
+
                                 <div class="small fw-medium mt-1.5" style="color: #1e293b;">
                                     Catatan:
                                     <span class="text-muted fw-normal">
@@ -59,6 +69,10 @@
 
                                 <input type="text" class="form-control" id="phone_number" name="phone_number"
                                     placeholder="08xxxxxxxxxx" maxlength="13" pattern="[0-9]{10,13}" required>
+
+                                <div class="invalid-feedback">
+                                    Nomor HP harus diawali 08 dan terdiri dari 10-13 digit.
+                                </div>
                             </div>
 
                             <div class="mb-3">
@@ -74,6 +88,10 @@
                                     <option value="Dosen">Dosen</option>
                                     <option value="Umum">Umum</option>
                                 </select>
+
+                                <div class="invalid-feedback">
+                                    Silakan pilih jenis peminjam.
+                                </div>
                             </div>
 
                             <div class="mb-3">
@@ -83,6 +101,10 @@
 
                                 <input type="text" class="form-control" id="identity_number" name="identity_number"
                                     placeholder="Masukkan identitas" required>
+
+                                <div class="invalid-feedback">
+                                    Nomor identitas tidak sesuai.
+                                </div>
                             </div>
 
                             <div class="mb-3">
@@ -112,6 +134,10 @@
 
                                 <input type="text" class="form-control" name="event_type"
                                     placeholder="Tuliskan jenis kegiatan" required>
+
+                                <div class="invalid-feedback">
+                                    Jenis kegiatan wajib diisi.
+                                </div>
                             </div>
 
                             <div class="mb-3">
@@ -121,6 +147,10 @@
 
                                 <input type="number" class="form-control" name="participant_count"
                                     placeholder="Masukkan jumlah peserta" required>
+
+                                <div class="invalid-feedback">
+                                    Jumlah peserta minimal 1 orang.
+                                </div>
                             </div>
 
                             <div class="mb-3">
@@ -136,6 +166,10 @@
 
                                         <input type="date" id="start_date" name="start_date" min="{{ $minDate }}"
                                             class="form-control" required>
+
+                                        <div class="invalid-feedback">
+                                            Pilih tanggal mulai.
+                                        </div>
                                     </div>
 
                                     <div class="col-6">
@@ -145,6 +179,10 @@
 
                                         <input type="date" id="end_date" name="end_date" min="{{ $minDate }}"
                                             class="form-control" required>
+
+                                        <div class="invalid-feedback">
+                                            Pilih tanggal selesai.
+                                        </div>
                                     </div>
 
                                 </div>
@@ -156,7 +194,7 @@
 
                                     <div class="col-md-6">
                                         <label class="form-label">
-                                            Waktu Mulai
+                                            Waktu Mulai<span class="text-danger">*</span>
                                         </label>
 
                                         <select name="start_time" id="start_time" class="form-select" required>
@@ -175,11 +213,15 @@
                                             @endfor
 
                                         </select>
+
+                                        <div class="invalid-feedback">
+                                            Pilih jam mulai.
+                                        </div>
                                     </div>
 
                                     <div class="col-md-6">
                                         <label class="form-label">
-                                            Waktu Selesai
+                                            Waktu Selesai<span class="text-danger">*</span>
                                         </label>
 
                                         <select name="end_time" id="end_time" class="form-select" required>
@@ -198,35 +240,46 @@
                                             @endfor
 
                                         </select>
+
+                                        <div class="invalid-feedback">
+                                            Pilih jam selesai.
+                                        </div>
                                     </div>
 
                                 </div>
                             </div>
 
                             <div class="mb-3">
+
                                 <label class="form-label">
                                     Surat Permohonan (PDF)
                                     <span class="text-danger">*</span>
                                 </label>
 
-                                <div class="file-upload-wrapper"
+                                <input type="file" id="documentFile" name="document" class="d-none" accept=".pdf"
+                                    required>
+
+                                {{-- Upload Box --}}
+                                <div id="uploadBox" class="file-upload-wrapper"
                                     onclick="document.getElementById('documentFile').click()">
 
-                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <i class="fa-solid fa-cloud-arrow-up fs-1 text-primary mb-3"></i>
 
-                                    <p class="mb-1 fw-medium">
-                                        Seret file ke sini atau pilih file
-                                    </p>
+                                    <h6 class="fw-semibold mb-1">
+                                        Seret file ke sini atau klik untuk memilih
+                                    </h6>
 
-                                    <small>
-                                        Hanya file PDF berukuran maksimal 2MB
+                                    <small class="text-muted">
+                                        Format PDF • Maksimal 2 MB
                                     </small>
 
-                                    <input type="file" id="documentFile" name="document" class="d-none"
-                                        accept=".pdf" required>
                                 </div>
 
-                                <div id="fileName" class="mt-2 small"></div>
+                                {{-- Card File Terpilih --}}
+                                <div id="selectedFile" class="d-none mt-3"></div>
+
+                                <div class="invalid-feedback d-block" id="documentError"></div>
+
                             </div>
 
                         </div>
@@ -235,7 +288,7 @@
 
                     <!-- Tombol -->
                     <div class="d-flex justify-content-center mt-5">
-                        <button type="button" id="btn-get-recommendation" class="btn btn-primary px-4 py-2">
+                        <button type="submit" id="btn-get-recommendation" class="btn btn-primary px-4 py-2">
                             Cari Gedung
                             <i class="fa-solid fa-arrow-right ms-2"></i>
                         </button>

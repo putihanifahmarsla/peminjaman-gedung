@@ -4,9 +4,9 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use App\Jobs\SendBorrowingSubmittedNotification;
-// use App\Mail\BorrowingSubmittedMail;
 use App\Models\BlockedEmail;
 use App\Models\Borrowing;
+use App\Models\Building;
 use App\Services\CSP\CspService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -46,7 +46,6 @@ class BorrowingController extends Controller
         $endTime   = Carbon::parse($validated['end_time']);
 
         if ($startTime->diffInMinutes($endTime) < 60) {
-
             return response()->json([
                 'success' => false,
                 'message' => 'Durasi peminjaman minimal 1 jam.'
@@ -61,7 +60,6 @@ class BorrowingController extends Controller
             $startTime->lt($openTime) ||
             $endTime->gt($closeTime)
         ) {
-
             return response()->json([
                 'success' => false,
                 'message' => 'Peminjaman hanya dapat dilakukan pada jam operasional kampus (07.00 - 18.00).'
@@ -76,25 +74,49 @@ class BorrowingController extends Controller
             ], 422);
         }
 
-        $recommendations = $this->cspService->getRecommendations($validated);
+        // Menghitung jumlah domain (gedung aktif)
+        $domainSize = Building::where('status', 'active')->count();
 
-        if ($recommendations->isEmpty()) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Tidak ada gedung yang memenuhi seluruh constraint sistem.'
-            ], 422);
-        }
+        // Mulai Menghitung Waktu Eksekusi Algoritma
+        $executionStart = microtime(true);
+
+        $recommendations = $this->cspService->getRecommendations($validated);
 
         // Mengurutkan rekomendasi berdasarkan skor prioritas
         $recommendations = $recommendations->sortByDesc('priority_score');
+
+        // Selesai Menghitung Waktu Eksekusi
+        $executionTime = round(
+            (microtime(true) - $executionStart) * 1000,
+            3
+        );
+
+        if ($recommendations->isEmpty()) {
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Tidak ada gedung yang memenuhi seluruh constraint sistem.',
+                'execution_time_ms' => $executionTime,
+                'checked_buildings' => $domainSize,
+                'valid_candidates' => 0,
+            ], 422);
+        }
+
         return response()->json([
             'success' => true,
             'message' => 'Rekomendasi gedung berhasil ditemukan.',
+
+            // Informasi pengujian
+            'execution_time_ms' => $executionTime,
+            'domain_size' => $domainSize,
+            'valid_candidates' => $recommendations->count(),
+
+            // Data rekomendasi
             'data' => $recommendations->map(function ($building) {
                 return [
                     'id' => $building->id,
                     'building_name' => $building->building_name,
-                    'location' => $building->location,
+                    'location' => $building->campusBuilding->name ?? '-',
                     'room_type' => $building->room_type,
                     'capacity' => $building->capacity,
                     'priority_score' => $building->priority_score ?? 0,
@@ -256,11 +278,11 @@ class BorrowingController extends Controller
             'information' => '',
         ]);
 
-        $this->cspService->getRecommendations(
-            $validated,
-            $borrowing->id,
-            true
-        );
+        // $this->cspService->getRecommendations(
+        //     $validated,
+        //     $borrowing->id,
+        //     true
+        // );
 
         $borrowing->load('building');
 

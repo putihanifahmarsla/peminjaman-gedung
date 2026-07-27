@@ -74,7 +74,7 @@ class BorrowingController extends Controller
                     'id' => $borrowing->building->id ?? null,
                     'building_name' => $borrowing->building->building_name ?? '-',
                     'room_type' => $borrowing->building->room_type ?? '-',
-                    'location' => $borrowing->building->location ?? '-',
+                    'location' => $borrowing->building?->campusBuilding?->name ?? '-',
                 ],
 
                 'is_blocked' => BlockedEmail::where(

@@ -11,7 +11,7 @@ class FacilityController extends Controller
     // Menampilkan daftar fasilitas
     public function index(Request $request)
     {
-        $query = Facility::query();
+        $query = Facility::query()->orderBy('name', 'asc');
         if ($request->has('search')) {
             $query->where('name', 'like', "%{$request->search}%");
         }

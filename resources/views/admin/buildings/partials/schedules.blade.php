@@ -6,30 +6,30 @@
     <div class="card-body">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
-                <thead style="background-color: #f8fafc;" class="small text-muted">
+                <thead class="table-light">
                     <tr>
-                        <th class="py-3 border-bottom-0">Tanggal</th>
+                        <th class="py-3 border-bottom-0 text-center">Tanggal</th>
                         <th class="py-3 border-bottom-0 text-center">Waktu</th>
-                        <th class="py-3 border-bottom-0">Kegiatan</th>
-                        <th class="py-3 border-bottom-0 text-center">Status</th>
+                        <th class="py-3 border-bottom-0 text-center">Peminjam/Kegiatan</th>
+                        <th class="py-3 border-bottom-0 text-center">Peserta</th>
                     </tr>
                 </thead>
                 <tbody class="small text-muted">
                     @forelse($schedules as $s)
                         <tr>
-                            <td class="fw-medium text-dark">
+                            <td>
                                 {{ \Carbon\Carbon::parse($s->schedule_date)->translatedFormat('d F Y') }}</td>
                             <td class="text-center">{{ \Carbon\Carbon::parse($s->start_time)->format('H.i') }} -
                                 {{ \Carbon\Carbon::parse($s->end_time)->format('H.i') }}</td>
                             <td>
-                                {{ $s->borrowing->event_type ?? '-' }}
-                                <br>
                                 <small class="text-muted">
                                     {{ $s->borrowing->borrowing_name ?? '-' }}
                                 </small>
+                                <br>
+                                {{ $s->borrowing->event_type ?? '-' }}
                             </td>
                             <td class="text-center">
-                                <span class="badge bg-success px-2 py-1">Terjadwal</span>
+                                {{ $s->borrowing->participant_count ?? '-' }}
                             </td>
                         </tr>
                     @empty

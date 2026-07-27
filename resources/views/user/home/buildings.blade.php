@@ -36,11 +36,9 @@
                             <!--  Gambar & Status -->
                             <div class="building-image">
                                 @if ($building->images->count())
-<div id="carousel{{ $building->id }}"
-    class="carousel slide carousel-fade h-100"
-    data-bs-ride="carousel"
-    data-bs-interval="3000"
-    data-bs-pause="false">                                        {{-- Indicator --}}
+                                    <div id="carousel{{ $building->id }}" class="carousel slide carousel-fade h-100"
+                                        data-bs-ride="carousel" data-bs-interval="3000" data-bs-pause="false">
+                                        {{-- Indicator --}}
                                         @if ($building->images->count() > 1)
                                             <div class="carousel-indicators">
                                                 @foreach ($building->images as $index => $image)
@@ -118,19 +116,11 @@
                                     <a href="https://www.google.com/maps?q={{ $building->latitude }},{{ $building->longitude }}"
                                         target="_blank">
 
-                                        {{ $building->location }}
+                                        {{ $building->campusBuilding?->name }} - {{ $building->building_name }}
 
                                     </a>
 
                                 </div>
-                                {{-- <i class="fa-solid fa-location-dot text-danger"></i>
-
-                                    <a href="https://www.google.com/maps?q={{ $building->latitude }},{{ $building->longitude }}"
-                                        target="_blank" class="text-decoration-none">
-
-                                        {{ $building->location }}
-
-                                    </a> --}}
 
                                 <p class="building-description">
                                     {{ $building->description ?? 'Tidak ada deskripsi gedung.' }}</p>

@@ -2,7 +2,6 @@
 
 namespace App\Services\CSP;
 
-use App\Models\RecommendationSession;
 use Illuminate\Support\Collection;
 use App\Services\CSP\ConstraintService;
 
@@ -12,46 +11,49 @@ class BacktrackingService
         protected ConstraintService $constraintService
     ) {}
 
-    // Melakukan pencarian backtracking untuk menemukan gedung yang valid
+    /**
+     * Melakukan pencarian backtracking untuk menemukan
+     * seluruh gedung yang memenuhi hard constraint.
+     */
     public function backtrackSearch(
         Collection $domain,
         int $index,
         array $requestData,
-        ?RecommendationSession $session,
         Collection &$validBuildings,
         int $step,
         int &$checkedBuildings,
         int &$backtrackingCount
     ): void {
 
+        // Basis rekursi
         if ($index >= $domain->count()) {
             return;
         }
 
         $building = $domain[$index];
 
-        // Menambah penghitung setiap kali satu gedung mulai dievaluasi
+        // Menghitung jumlah gedung yang dievaluasi
         $checkedBuildings++;
 
-        $isValid = $this->constraintService
-            ->checkHardConstraints(
-                $building,
-                $requestData,
-                $session,
-                $step,
-                $backtrackingCount
-            );
+        // Evaluasi hard constraint
+        $isValid = $this->constraintService->checkHardConstraints(
+            $building,
+            $requestData,
+            $step,
+            $backtrackingCount
+        );
 
+        // Jika memenuhi seluruh hard constraint,
+        // simpan sebagai kandidat valid
         if ($isValid) {
             $validBuildings->push($building);
         }
 
-        // Melakukan pencarian backtracking
+        // Lanjut ke kandidat berikutnya
         $this->backtrackSearch(
             $domain,
             $index + 1,
             $requestData,
-            $session,
             $validBuildings,
             $step + 1,
             $checkedBuildings,

@@ -21,17 +21,22 @@ $(function () {
 
             success: function (res) {
                 if (res.success) {
-                    window.location.reload();
+                    reloadWithToast("success", res.message);
                 }
             },
 
             error: function (xhr) {
-                alert(
-                    "Terjadi kesalahan: " +
-                        (xhr.responseJSON?.message || "Server error"),
-                );
-
                 btn.html(originalText).prop("disabled", false);
+
+                let message = "Terjadi kesalahan pada sistem.";
+
+                if (xhr.status === 422 && xhr.responseJSON.errors) {
+                    message = Object.values(xhr.responseJSON.errors)[0][0];
+                } else if (xhr.responseJSON?.message) {
+                    message = xhr.responseJSON.message;
+                }
+
+                showToast("error", message);
             },
         });
     });

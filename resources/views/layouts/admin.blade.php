@@ -162,6 +162,7 @@
     </script>
 
     <script src="{{ asset('js/admin/passwords/change-password.js') }}"></script>
+    <script src="{{ asset('js/admin/helpers/alert.js') }}"></script>
 
     @stack('scripts')
 

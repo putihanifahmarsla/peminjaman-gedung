@@ -17,97 +17,152 @@
     <div class="row g-4">
         <div class="col-md-4">
             <!-- Card Detail Gambar & Info Utama -->
-            <div class="card border-0 shadow-sm rounded-0 overflow-hidden mb-4">
+            <div class="card border-0 shadow-sm rounded-3 overflow-hidden mb-4">
+
                 @if ($building->images->count())
 
-<div id="carousel{{ $building->id }}"
-    class="carousel slide carousel-fade h-100"
-    data-bs-ride="carousel"
-    data-bs-interval="3000"
-    data-bs-pause="false">
-                        @if ($building->images->count() > 1)
+                    <div class="p-3 pb-0">
 
-                            <div class="carousel-indicators">
+                        <div id="buildingCarousel" class="carousel slide carousel-fade rounded-3 overflow-hidden shadow-sm"
+                            data-bs-ride="carousel" data-bs-interval="3000">
+
+                            @if ($building->images->count() > 1)
+                                <div class="carousel-indicators">
+                                    @foreach ($building->images as $index => $image)
+                                        <button type="button" data-bs-target="#buildingCarousel"
+                                            data-bs-slide-to="{{ $index }}"
+                                            class="{{ $index == 0 ? 'active' : '' }}">
+                                        </button>
+                                    @endforeach
+                                </div>
+                            @endif
+
+                            <div class="carousel-inner">
 
                                 @foreach ($building->images as $index => $image)
-                                    <button type="button" data-bs-target="#buildingCarousel"
-                                        data-bs-slide-to="{{ $index }}" class="{{ $index == 0 ? 'active' : '' }}">
-                                    </button>
+                                    <div class="carousel-item {{ $index == 0 ? 'active' : '' }}">
+
+                                        <div
+                                            style="
+                        aspect-ratio:16/9;
+                        overflow:hidden;
+                        background:#f8f9fa;
+                    ">
+
+                                            <img src="{{ asset('storage/' . $image->image) }}"
+                                                alt="{{ $building->building_name }}" class="w-100 h-100"
+                                                style="
+                            object-fit:cover;
+                            object-position:center;
+                        ">
+
+                                        </div>
+
+                                    </div>
                                 @endforeach
 
                             </div>
 
-                        @endif
+                            @if ($building->images->count() > 1)
+                                <button class="carousel-control-prev" type="button" data-bs-target="#buildingCarousel"
+                                    data-bs-slide="prev">
 
-                        <div class="carousel-inner">
+                                    <span class="carousel-control-prev-icon"></span>
 
-                            @foreach ($building->images as $index => $image)
-                                <div class="carousel-item {{ $index == 0 ? 'active' : '' }}">
+                                </button>
 
-                                    <img src="{{ asset('storage/' . $image->image) }}" class="d-block w-100"
-                                        alt="{{ $building->building_name }}" style="height: 300px; object-fit: cover;">
+                                <button class="carousel-control-next" type="button" data-bs-target="#buildingCarousel"
+                                    data-bs-slide="next">
 
-                                </div>
-                            @endforeach
+                                    <span class="carousel-control-next-icon"></span>
+
+                                </button>
+                            @endif
 
                         </div>
 
-                        @if ($building->images->count() > 1)
-                            <button class="carousel-control-prev" type="button" data-bs-target="#buildingCarousel"
-                                data-bs-slide="prev">
-
-                                <span class="carousel-control-prev-icon"></span>
-
-                            </button>
-
-                            <button class="carousel-control-next" type="button" data-bs-target="#buildingCarousel"
-                                data-bs-slide="next">
-
-                                <span class="carousel-control-next-icon"></span>
-
-                            </button>
-                        @endif
-
                     </div>
                 @else
-                    <div class="bg-light d-flex flex-column align-items-center justify-content-center text-muted"
-                        style="height: 300px;">
+                    <div class="p-3 pb-0">
 
-                        <i class="fa-regular fa-image fa-3x mb-2 opacity-50"></i>
+                        <div class="bg-light rounded-3 d-flex flex-column justify-content-center align-items-center"
+                            style="height:250px;">
 
-                        <span class="small">
-                            Tidak ada foto
-                        </span>
+                            <i class="fa-regular fa-image fa-3x text-secondary mb-2"></i>
+
+                            <span class="text-muted small">
+                                Tidak ada foto
+                            </span>
+
+                        </div>
 
                     </div>
 
                 @endif
 
-                <div class="card-body p-4">
-                    <h5 class="fw-bold text-dark mb-1">{{ $building->building_name }}</h5>
-                    <p class="text-muted small mb-4"><i class="fa-solid fa-location-dot me-1 text-danger"></i>
-                        {{ $building->location }}</p>
+                <div class="card-body px-4 pb-4">
 
-                    <div class="border-top pt-3">
-                        <div class="row g-3">
-                            <div class="col-6">
-                                <small class="text-muted d-block">Kategori Ruangan</small>
-                                <span class="fw-semibold text-dark small">{{ $building->room_type }}</span>
-                            </div>
-                            <div class="col-6">
-                                <small class="text-muted d-block">Kapasitas</small>
-                                <span class="fw-semibold text-dark small">{{ $building->capacity }} Orang</span>
-                            </div>
-                            <div class="col-6">
-                                <small class="text-muted d-block">Status</small>
-                                <span
-                                    class="badge {{ $building->status === 'active' ? 'bg-success' : 'bg-danger' }} px-2 py-1 mt-1 small">
-                                    {{ $building->status === 'active' ? 'Aktif' : 'Maintenance' }}
-                                </span>
-                            </div>
-                        </div>
+                    <h6 class="fw-bold mb-1">
+                        {{ $building->building_name }}
+                    </h6>
+
+                    <div class="mb-4 small">
+                        <i class="fa-solid fa-location-dot text-danger me-1"></i>
+
+                        <a href="https://www.google.com/maps?q={{ $building->latitude }},{{ $building->longitude }}"
+                            target="_blank" class="text-decoration-none text-muted">
+
+                            {{ $building->building_name }}
+
+                        </a>
                     </div>
+
+                    <div class="border-top pt-4">
+
+                        <div class="row text-center">
+
+                            <div class="col-4">
+
+                                <small class="text-muted d-block mb-1">
+                                    Kategori
+                                </small>
+
+                                <div class="fw-semibold">
+                                    {{ $building->room_type }}
+                                </div>
+
+                            </div>
+
+                            <div class="col-4">
+
+                                <small class="text-muted d-block mb-1">
+                                    Kapasitas
+                                </small>
+
+                                <div class="fw-semibold">
+                                    {{ $building->capacity }} Orang
+                                </div>
+
+                            </div>
+
+                            <div class="col-4">
+
+                                <small class="text-muted d-block mb-1">
+                                    Status
+                                </small>
+
+                                <span class="badge {{ $building->status == 'active' ? 'bg-success' : 'bg-danger' }}">
+                                    {{ $building->status == 'active' ? 'Aktif' : 'Maintenance' }}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
                 </div>
+
             </div>
 
             <!-- Card Fasilitas -->

@@ -4,8 +4,6 @@ namespace App\Services\CSP;
 
 use App\Models\Building;
 use App\Models\BuildingSchedule;
-use App\Models\RecommendationLog;
-use App\Models\RecommendationSession;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 
@@ -15,7 +13,6 @@ class ConstraintService
     public function checkHardConstraints(
         Building $building,
         array $requestData,
-        ?RecommendationSession $session,
         int $step,
         int &$backtrackingCount
     ): bool {
@@ -24,15 +21,6 @@ class ConstraintService
         if (!$this->checkScheduleConflict($building, $requestData)) {
 
             $backtrackingCount++;
-            $this->logRecommendation(
-                $session,
-                $building->id,
-                $step,
-                'invalid',
-                'rejected',
-                'SCHEDULE_CONFLICT',
-                'Jadwal gedung bentrok (HC1)'
-            );
 
             return false;
         }
@@ -41,15 +29,6 @@ class ConstraintService
         if ($building->capacity < (int)$requestData['participant_count']) {
 
             $backtrackingCount++;
-            $this->logRecommendation(
-                $session,
-                $building->id,
-                $step,
-                'invalid',
-                'rejected',
-                'CAPACITY_LIMIT',
-                'Kapasitas gedung tidak mencukupi (HC2)'
-            );
 
             return false;
         }
@@ -61,15 +40,6 @@ class ConstraintService
         if ($endTime->lte($startTime)) {
 
             $backtrackingCount++;
-            $this->logRecommendation(
-                $session,
-                $building->id,
-                $step,
-                'invalid',
-                'rejected',
-                'INVALID_TIME_RANGE',
-                'Waktu selesai harus lebih besar dari waktu mulai (HC3)'
-            );
 
             return false;
         }
@@ -78,15 +48,6 @@ class ConstraintService
         if ($startTime->diffInMinutes($endTime) < 60) {
 
             $backtrackingCount++;
-            $this->logRecommendation(
-                $session,
-                $building->id,
-                $step,
-                'invalid',
-                'rejected',
-                'MIN_DURATION',
-                'Durasi peminjaman minimal 1 jam (HC4)'
-            );
 
             return false;
         }
@@ -101,15 +62,6 @@ class ConstraintService
         ) {
 
             $backtrackingCount++;
-            $this->logRecommendation(
-                $session,
-                $building->id,
-                $step,
-                'invalid',
-                'rejected',
-                'OUTSIDE_OPERATIONAL_HOURS',
-                'Peminjaman di luar jam operasional kampus (HC5)'
-            );
 
             return false;
         }
@@ -122,15 +74,6 @@ class ConstraintService
             if (in_array($borrowerType, ['MAHASISWA'])) {
 
                 $backtrackingCount++;
-                $this->logRecommendation(
-                    $session,
-                    $building->id,
-                    $step,
-                    'invalid',
-                    'rejected',
-                    'BUILDING_C_RESTRICTED',
-                    'Gedung C tidak untuk mahasiswa'
-                );
 
                 return false;
             }
@@ -144,16 +87,6 @@ class ConstraintService
             if (!$date->isWeekend()) {
 
                 $backtrackingCount++;
-
-                $this->logRecommendation(
-                    $session,
-                    $building->id,
-                    $step,
-                    'invalid',
-                    'rejected',
-                    'WEEKEND_ONLY',
-                    'Ruang kelas hanya dapat digunakan pada hari Sabtu atau Minggu (HC8)'
-                );
 
                 return false;
             }
@@ -176,16 +109,6 @@ class ConstraintService
 
             $backtrackingCount++;
 
-            $this->logRecommendation(
-                $session,
-                $building->id,
-                $step,
-                'invalid',
-                'rejected',
-                'PUBLIC_ONLY_ALLOWED_BUILDINGS',
-                'Peminjam umum hanya dapat menggunakan Gedung PKM atau Theater (HC9)'
-            );
-
             return false;
         }
 
@@ -200,30 +123,10 @@ class ConstraintService
             ) {
 
                 $backtrackingCount++;
-                $this->logRecommendation(
-                    $session,
-                    $building->id,
-                    $step,
-                    'invalid',
-                    'rejected',
-                    'PKM_MIN_300_STUDENT',
-                    'PKM hanya dapat digunakan mahasiswa dengan minimal 300 peserta'
-                );
 
                 return false;
             }
         }
-
-        // SUCCESS
-        $this->logRecommendation(
-            $session,
-            $building->id,
-            $step,
-            'valid',
-            'approved',
-            'ALL_HARD_CONSTRAINT_PASSED',
-            'Memenuhi seluruh hard constraint'
-        );
 
         return true;
     }
@@ -246,8 +149,7 @@ class ConstraintService
     // Memeriksa soft constraint
     public function applySoftConstraints(
         Collection $validBuildings,
-        array $requestData,
-        ?RecommendationSession $session
+        array $requestData
     ): Collection {
 
         $borrowerType = strtoupper($requestData['borrowing_type'] ?? '');
@@ -305,76 +207,7 @@ class ConstraintService
 
             ->values();
 
-        // LOGGER HASIL SOFT CONSTRAINT
-        logger()->info('Hasil Soft Constraint', [
-
-            'ranking' => $rankedBuildings->map(function ($b) {
-
-                return [
-                    'gedung' => $b->building_name,
-                    'capacity' => $b->capacity,
-                    'capacity_gap' => $b->capacity_gap,
-                    'priority_score' => $b->priority_score
-                ];
-            })->toArray()
-
-        ]);
-
-        // UPDATE LOG REKOMENDASI
-        if ($session) {
-
-            foreach ($rankedBuildings as $index => $building) {
-
-                RecommendationLog::where(
-                    'recommendation_session_id',
-                    $session->id
-                )
-                    ->where(
-                        'building_id',
-                        $building->id
-                    )
-                    ->update([
-                        'priority_score' => $building->priority_score,
-                        'capacity_gap' => $building->capacity_gap,
-                        'ranking' => $index + 1
-                    ]);
-            }
-        }
 
         return $rankedBuildings;
-    }
-
-    // LOGGER REKOMENDASI GEDUNG
-    private function logRecommendation(
-        ?RecommendationSession $session,
-        int $buildingId,
-        int $step,
-        string $constraintResult,
-        string $status,
-        ?string $reasonCode = null,
-        ?string $reasonText = null
-    ): void {
-
-        logger()->info('LOG DIPANGGIL');
-
-        if (!$session) {
-            logger()->info('SESSION NULL');
-            return;
-        }
-
-        logger()->info('CREATE LOG', [
-            'session' => $session->id,
-            'building' => $buildingId
-        ]);
-
-        RecommendationLog::create([
-            'recommendation_session_id' => $session->id,
-            'building_id' => $buildingId,
-            'step' => $step,
-            'constraint_result' => $constraintResult,
-            'status' => $status,
-            'reason_code' => $reasonCode,
-            'recommendation_reason' => $reasonText,
-        ]);
     }
 }

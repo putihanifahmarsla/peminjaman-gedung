@@ -32,3 +32,24 @@
     border-color: var(--primary);
     background: #fffaf3;
 }
+
+.custom-file-input{
+    position:absolute;
+    width:1px;
+    height:1px;
+    opacity:0;
+    overflow:hidden;
+}
+
+@media(max-width:768px){
+
+    .file-card .card-body>div{
+        flex-direction:column;
+    }
+
+    .file-card .d-flex.gap-2{
+        margin-top:15px;
+        margin-left:70px;
+    }
+
+}

@@ -57,3 +57,25 @@
     justify-content: center;
     border-radius: 50%;
 }
+
+/* Alert */
+.swal-small {
+    border-radius: 14px;
+}
+
+.swal-title {
+    font-size: 1.8rem !important;
+    font-weight: 700 !important;
+}
+
+.swal-text {
+    font-size: 1rem !important;
+    color: #64748b;
+}
+
+.swal2-actions .swal2-confirm,
+.swal2-actions .swal2-cancel {
+    border-radius: 8px !important;
+    padding: 10px 22px !important;
+    font-weight: 600;
+}

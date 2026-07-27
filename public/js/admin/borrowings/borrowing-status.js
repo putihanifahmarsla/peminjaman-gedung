@@ -4,14 +4,12 @@ approvalForm.addEventListener("submit", function (e) {
     e.preventDefault();
 
     const btn = document.getElementById("btnSaveStatus");
-
     const id = document.getElementById("borrow_id").value;
-
-    const original = btn.innerHTML;
+    const originalHtml = btn.innerHTML;
 
     btn.disabled = true;
-
-    btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Menyimpan...`;
+    btn.innerHTML =
+        '<span class="spinner-border spinner-border-sm me-2"></span>Menyimpan...';
 
     fetch(`/admin/borrowings/${id}/status`, {
         method: "PUT",
@@ -25,7 +23,6 @@ approvalForm.addEventListener("submit", function (e) {
 
         body: JSON.stringify({
             status: document.getElementById("action_status").value,
-
             information: document.getElementById("information").value,
         }),
     })
@@ -39,22 +36,27 @@ approvalForm.addEventListener("submit", function (e) {
             return data;
         })
 
-        .then(() => {
-            btn.innerHTML =
-                '<i class="fa-solid fa-check me-2"></i>Sudah Diverifikasi';
+        .then((res) => {
+            btn.disabled = false;
+            btn.innerHTML = originalHtml;
 
-            btn.className = "btn btn-secondary px-5 py-2";
+            // Tutup modal
+            const modal = bootstrap.Modal.getInstance(
+                document.getElementById("borrowModal"),
+            );
 
-            setTimeout(() => {
-                location.reload();
-            }, 500);
+            if (modal) {
+                modal.hide();
+            }
+
+            // Reload + Toast
+            reloadWithToast("success", res.message);
         })
 
         .catch((err) => {
-            alert(err.message);
-
             btn.disabled = false;
+            btn.innerHTML = originalHtml;
 
-            btn.innerHTML = original;
+            showToast("error", err.message || "Terjadi kesalahan pada sistem.");
         });
 });
