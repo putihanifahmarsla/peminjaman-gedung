@@ -13,6 +13,7 @@ class Borrowing extends Model
 
     protected $fillable = [
         'building_id',
+        'verified_by',
         'borrowing_code',
         'borrowing_name',
         'email',
@@ -39,9 +40,9 @@ class Borrowing extends Model
         ];
     }
 
-    public function user(): BelongsTo
+    public function verifier(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'verified_by');
     }
 
     public function building(): BelongsTo
@@ -54,8 +55,4 @@ class Borrowing extends Model
         return $this->hasMany(BuildingSchedule::class);
     }
 
-    public function recommendationSessions()
-    {
-        return $this->hasMany(RecommendationSession::class);
-    }
 }

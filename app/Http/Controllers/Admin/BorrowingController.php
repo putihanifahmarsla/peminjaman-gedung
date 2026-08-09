@@ -10,6 +10,7 @@ use App\Models\Borrowing;
 use App\Models\BuildingSchedule;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class BorrowingController extends Controller
 {
@@ -134,7 +135,8 @@ class BorrowingController extends Controller
 
         $borrowing->update([
             'status' => $request->status,
-            'information' => $request->information
+            'information' => $request->information,
+            'verified_by' => Auth::id(),
         ]);
 
         $borrowing->refresh();

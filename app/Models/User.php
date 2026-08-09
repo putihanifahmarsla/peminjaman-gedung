@@ -46,8 +46,8 @@ class User extends Authenticatable
         ];
     }
 
-    public function borrowings()
+    public function verifiedBorrowings()
     {
-        return $this->hasMany(Borrowing::class);
+        return $this->hasMany(Borrowing::class, 'verified_by');
     }
 }
